@@ -11,6 +11,20 @@ section. Its styles are the ABOUT PAGE block at the end of site.css.
 Upload the whole folder as it is: index.html, games.html, site.css,
 screenshots/, video/.
 
+MAKE GAME MUSIC (added 29 November 2026): two free chiptune tools for games
+students, in their own top-level folders, each one self-contained index.html
+with thumb.jpg (card picture) and share.jpg (link preview):
+  bit-pocket/   Bit Pocket: 4-channel step sequencer, browser saves, seamless
+                WAV export. gamesdevni.site/bit-pocket/
+  jingle-bits/  Jingle Bits: the Christmas edition with a sound-effects
+                workshop and a Jingle Bells demo. gamesdevni.site/jingle-bits/
+The front page has a "Make your own game music" section (#music, between Silly
+stuff and About; styles in the MAKE GAME MUSIC block at the end of site.css)
+and a footer link. Each tool ends with a "Made by 3BL_Indie" panel linking
+back to the Steam wishlist and the games. The master copies live in the
+private repo jamesbell2021/music (index.html and xmas/index.html); to update,
+copy them over and keep the share <meta> lines at the top of each page here.
+
 SPECTRUM LOADING INTRO (added 17 November 2026): spectrum-intro.js plays a ZX
 Spectrum tape-loading screen over the front page, once per browser visit (about
 11 s; first tap turns the tape sound on, second tap or any key skips; never for

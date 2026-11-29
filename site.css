@@ -697,3 +697,15 @@ footer small{display:block;color:var(--muted);margin-top:12px;font-size:12px}
 .about-grid{gap:56px}
 .about-sign{margin-top:26px;color:var(--accent-2);letter-spacing:.06em}
 .about-page .btn{margin-top:4px}
+
+/* ============ MAKE GAME MUSIC (index.html #music; the tools live in bit-pocket/ and jingle-bits/) ============ */
+.tools{background:linear-gradient(180deg,rgba(255,79,163,.07),transparent 60%),var(--bg);border-top:1px solid var(--line)}
+.tools .eyebrow{color:#ff7ab8}
+.tools h2 .hl{color:#ff4fa3;display:inline-block;transform:rotate(-2deg)}
+.tool-card{background:#f3eaff;color:#1d1430;border-color:#1d1430;box-shadow:6px 6px 0 #ff4fa3}
+.tool-card:hover{color:#1d1430;box-shadow:8px 10px 0 #ff4fa3}
+.tool-card .silly-pics{border-color:#1d1430}
+.tool-card h3{color:#b0287a}
+.tool-card p{color:#3a2c52}
+.tool-card .silly-btn{border-color:#1d1430;color:#1d1430}
+.tool-card:hover .silly-btn{background:#ff4fa3;border-color:#ff4fa3;color:#fff}
