@@ -12,10 +12,10 @@ Upload the whole folder as it is: index.html, games.html, site.css,
 screenshots/, video/.
 
 MAKE GAME MUSIC (added 29 November 2026): two free chiptune tools for games
-students, Bit Pocket and Jingle Bits. They live in their own public repo,
+students, Bit Pocket, Jingle Bits and Grave Bits (horror). They live in their own public repo,
 jamesbell2021/free_music_makers, served at
-https://jamesbell2021.github.io/free_music_makers/ (bit-pocket/ and
-jingle-bits/ under it). The front page has a "Make your own game music"
+https://jamesbell2021.github.io/free_music_makers/ (bit-pocket/,
+jingle-bits/ and grave-bits/ under it). The front page has a "Make your own game music"
 section (#music, between Silly stuff and About; styles in the MAKE GAME MUSIC
 block at the end of site.css) whose cards and pictures point there, and a
 footer link. bit-pocket/ and jingle-bits/ here are only redirect pages, so

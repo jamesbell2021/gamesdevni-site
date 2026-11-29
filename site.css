@@ -709,3 +709,4 @@ footer small{display:block;color:var(--muted);margin-top:12px;font-size:12px}
 .tool-card p{color:#3a2c52}
 .tool-card .silly-btn{border-color:#1d1430;color:#1d1430}
 .tool-card:hover .silly-btn{background:#ff4fa3;border-color:#ff4fa3;color:#fff}
+.tools .silly-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
