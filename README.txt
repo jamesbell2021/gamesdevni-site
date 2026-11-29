@@ -18,7 +18,10 @@ https://jamesbell2021.github.io/free_music_makers/ (bit-pocket/,
 jingle-bits/ and grave-bits/ under it). The front page has a "Make your own game music"
 section (#music, between Silly stuff and About; styles in the MAKE GAME MUSIC
 block at the end of site.css) whose cards and pictures point there, and a
-footer link. bit-pocket/ and jingle-bits/ here are only redirect pages, so
+footer link. Every page's menu (index, games, about) has a highlighted pink
+"♪ Free Music" button (class nav-music, styles at the end of site.css) that
+jumps to #music; a small spacing rule there keeps the games page menu on one
+line between 1241px and 1420px. bit-pocket/ and jingle-bits/ here are only redirect pages, so
 links shared before the move still work.
 
 SPECTRUM LOADING INTRO (added 17 November 2026): spectrum-intro.js plays a ZX
