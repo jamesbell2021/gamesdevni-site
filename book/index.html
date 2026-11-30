@@ -1,0 +1,1985 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the Line: The Making of Forged in Formation | 3BL_Indie</title>
+<meta name="description" content="How a dad and his twin sons in County Down took a game from an idea to Steam: a free illustrated guide to making an indie game, with downloadable templates for students.">
+<meta property="og:title" content="Hold the Line: The Making of Forged in Formation">
+<meta property="og:description" content="A free illustrated guide to making an indie game, from idea to release, with templates for students.">
+<meta property="og:image" content="https://gamesdevni.site/book/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Caslon';src:url(fonts/LibreCaslonText-Regular.ttf)}
+@font-face{font-family:'Caslon';src:url(fonts/LibreCaslonText-Italic.ttf);font-style:italic}
+@font-face{font-family:'Caslon';src:url(fonts/LibreCaslonText-Bold.ttf);font-weight:700}
+@font-face{font-family:'Cinzel';src:url(fonts/Cinzel.ttf);font-weight:400 900}
+@font-face{font-family:'Caveat';src:url(fonts/Caveat-Regular.ttf)}
+@font-face{font-family:'Caveat';src:url(fonts/Caveat-Bold.ttf);font-weight:700}
+:root{--paper:#f4ecdc;--paper2:#efe4cf;--ink:#2b231b;--dim:#6b5a49;--gold:#c9a24a;--red:#9a2b1e;--blue:#264c8c;--s:1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1712 radial-gradient(1200px 700px at 50% 40%,#3a2f22,#14110d);color:var(--ink);font-family:'Caslon',Georgia,serif;overflow:hidden}
+#stage{position:absolute;inset:56px 0 0 0;display:flex;align-items:center;justify-content:center}
+#book{margin:0 auto;position:relative}
+.page{background:var(--paper);overflow:hidden}
+.page .inner{position:absolute;left:0;top:0;width:600px;height:850px;transform:scale(var(--s));transform-origin:0 0}
+.page.left .inner{box-shadow:inset -18px 0 30px -18px rgba(60,40,20,.35)}
+.page.right .inner{box-shadow:inset 18px 0 30px -18px rgba(60,40,20,.35)}
+.paperbg{background:linear-gradient(90deg,var(--paper2),var(--paper) 12%,var(--paper) 88%,var(--paper2))}
+.content{position:absolute;left:58px;right:52px;top:64px;bottom:62px;font-size:14.2px;line-height:1.52;hyphens:auto;overflow:hidden}
+.left .content{left:52px;right:58px}
+.runhead{position:absolute;top:28px;left:58px;right:52px;font-family:'Cinzel';font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;border-bottom:1px solid rgba(107,90,73,.25);padding-bottom:6px}
+.folio{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-family:'Cinzel';font-size:11px;color:var(--dim);letter-spacing:.1em}
+.content p{margin:0 0 .7em;text-align:justify}
+.content h1,.content h2{font-family:'Cinzel';font-weight:700;color:var(--ink);line-height:1.15;margin:0 0 .6em}
+.content h2{font-size:25px;padding-top:70px;border-bottom:2px solid var(--gold);padding-bottom:12px;margin-bottom:22px}
+.content h2.small{padding-top:0;font-size:22px}
+.content h2 .num{display:block;font-size:12px;letter-spacing:.3em;color:var(--red);margin-bottom:8px;font-weight:600}
+.content h3{font-family:'Cinzel';font-size:15px;font-weight:700;margin:1.1em 0 .45em;color:#4a3523;letter-spacing:.02em}
+.content h4{font-size:14px;margin:.9em 0 .3em}
+.content ul,.content ol{margin:0 0 .8em;padding-left:1.4em}
+.content li{margin:.15em 0}
+.content li.task{list-style:none;margin-left:-1.2em}
+.content li.task::before{content:'\2610  ';font-size:15px}
+.content blockquote{margin:.6em 0 .9em;padding:.4em 1em;border-left:3px solid var(--gold);font-style:italic;background:rgba(201,162,74,.08)}
+.content a{color:var(--blue)}
+.content table{width:100%;border-collapse:collapse;font-size:11.6px;line-height:1.35;margin:.4em 0 1em}
+.content th{background:#e4d4b4;font-family:'Caslon';font-weight:700;text-align:left}
+.content th,.content td{border:1px solid #cdb994;padding:4px 6px;vertical-align:top}
+.content tr:nth-child(even) td{background:rgba(255,255,255,.25)}
+.content pre{background:#fbf7ee;border:1px dashed #b59c74;padding:10px 12px;font-family:'Caveat',cursive;font-size:16px;line-height:1.3;white-space:pre-wrap;margin:.4em 0 1em;color:#3a2d20}
+.content .form{background:#fbf7ee;border:1px dashed #b59c74;padding:10px 14px 4px;margin:.4em 0 1em;font-size:13px;box-shadow:0 1px 4px rgba(60,40,20,.12)}
+.content .form h1,.content .form h2{font-family:'Caveat';font-size:24px;border:0;padding:0;margin:.2em 0 .3em;color:#3a2d20;font-weight:700}
+.content .form h2{font-size:20px}
+.content .form p{text-align:left;margin:0 0 .5em}
+.content .form table{font-size:11px}
+.content .form li{min-height:1.4em}
+.content .formula{text-align:center!important;font-family:'Caveat';font-size:21px;background:#fbf7ee;border:1px dashed #b59c74;padding:8px}
+.content code{font-family:'Caveat',cursive;font-size:16px}
+.content figure{margin:.6em 0 1em;text-align:center}
+.content figure img{max-width:100%;max-height:520px;width:auto;height:auto;box-shadow:0 2px 8px rgba(60,40,20,.25);background:#fff}
+.content figure.tall img{max-height:610px}
+.content figcaption{font-family:'Caveat',cursive;font-size:17px;color:var(--dim);margin-top:5px;line-height:1.15}
+.refwall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6em 0 .6em}
+.refwall figure{margin:0}
+.refwall img{width:100%;height:118px;object-fit:cover;box-shadow:0 2px 6px rgba(60,40,20,.3);background:#d9cbb0}
+.refwall figcaption{font-family:'Caslon';font-size:10.5px;line-height:1.25;text-align:left}
+.credit{font-size:10.5px;color:var(--dim)}
+.dlbox{display:flex;gap:10px;flex-wrap:wrap;margin:.6em 0 1em}
+.dl{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-family:'Cinzel';font-size:11.5px;letter-spacing:.06em;padding:9px 14px;border-radius:3px}
+.dl.alt{background:var(--blue)}
+.dlone a{display:inline-block;border:1px solid var(--blue);border-radius:3px;padding:4px 10px;font-size:12px;text-decoration:none}
+/* covers and front matter */
+.cover .inner{background:#120e0a}
+.cover img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,4,.92) 0%,rgba(10,7,4,.55) 30%,rgba(10,7,4,.1) 55%,rgba(10,7,4,.75) 88%,rgba(10,7,4,.95))}
+.cover .frame{position:absolute;inset:18px;border:1.5px solid rgba(201,162,74,.75);outline:1px solid rgba(201,162,74,.35);outline-offset:-7px}
+.cover .title{position:absolute;top:70px;left:0;right:0;text-align:center;color:#f2e2b8}
+.cover .kicker{font-family:'Cinzel';letter-spacing:.42em;font-size:12px;color:var(--gold)}
+.cover h1{font-family:'Cinzel';font-weight:800;font-size:66px;line-height:.98;margin:18px 0 10px;letter-spacing:.04em;color:#f4d98c;text-shadow:0 3px 0 #5a3d12,0 8px 24px rgba(0,0,0,.8)}
+.cover .sub{font-family:'Caslon';font-style:italic;font-size:21px;color:#f2e6cc}
+.cover .rule{width:150px;height:2px;background:var(--gold);margin:16px auto}
+.cover .blurb{font-family:'Caslon';font-size:14px;color:#e6d7b6;letter-spacing:.04em}
+.cover .author{position:absolute;bottom:66px;left:0;right:0;text-align:center;color:#f2e2b8}
+.cover .author .name{font-family:'Cinzel';font-size:24px;letter-spacing:.2em}
+.cover .author img{height:34px;margin-top:12px;opacity:.95}
+.back .text{position:absolute;left:52px;right:52px;top:60px;color:#efe2c3;font-size:14px;line-height:1.55}
+.back .text h3{font-family:'Cinzel';color:#f4d98c;font-size:20px;margin:0 0 12px}
+.back .text p{margin:0 0 .8em}
+.back .text .quote{font-family:'Caveat';font-size:24px;color:#f4d98c;line-height:1.15}
+.back .url{position:absolute;bottom:50px;left:0;right:0;text-align:center;font-family:'Cinzel';color:var(--gold);letter-spacing:.2em;font-size:12px}
+.end{background:#3a2717}
+.end .inner{background:#3a2717 repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 2px,transparent 2px 6px)}
+.titlepage{text-align:center}
+.titlepage .t1{font-family:'Cinzel';font-weight:800;font-size:44px;margin-top:170px;letter-spacing:.05em}
+.titlepage .t2{font-style:italic;font-size:20px;margin-top:8px}
+.titlepage .orn{margin:34px auto;width:120px;border-top:2px solid var(--gold)}
+.titlepage .t3{font-family:'Cinzel';font-size:17px;letter-spacing:.2em}
+.titlepage .t4{font-size:13px;color:var(--dim);margin-top:6px}
+.titlepage img{height:48px;margin-top:150px}
+.imprint{font-size:11.5px;line-height:1.55;color:#4a3b2d}
+.imprint p{text-align:left!important}
+.toc h2{padding-top:0!important}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;align-items:baseline;gap:6px;margin:.38em 0;font-size:13.6px;cursor:pointer}
+.toc li .dots{flex:1;border-bottom:1px dotted #a89170;transform:translateY(-4px)}
+.toc li.sub{font-size:12.2px;padding-left:16px;color:#4a3b2d;margin:.2em 0}
+.toc li:hover{color:var(--red)}
+.parttitle{text-align:center}
+.parttitle .pt{font-family:'Cinzel';font-size:34px;font-weight:800;margin-top:300px}
+.parttitle .ps{font-style:italic;margin-top:10px;color:var(--dim)}
+/* chrome */
+#bar{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 14px;background:rgba(14,11,8,.92);border-bottom:1px solid #3a3024;z-index:5;color:#e9dcc0;font-family:'Cinzel';font-size:13px}
+#bar a,#bar button{color:#e9dcc0;background:none;border:1px solid #5b4a36;border-radius:4px;padding:7px 11px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+#bar button:hover,#bar a:hover{border-color:var(--gold);color:#fff}
+#bar .grow{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.08em}
+#bar .dlbtn{background:var(--red);border-color:var(--red)}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e9dcc0;font-family:'Cinzel';letter-spacing:.2em;z-index:9;background:#14110d}
+#loading .bar{width:220px;height:3px;background:#3a3024;margin-top:16px}#loading .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+#measure{position:absolute;left:-9999px;top:0;visibility:hidden}
+.hint{position:fixed;bottom:10px;left:0;right:0;text-align:center;color:#8f7d64;font-family:'Caveat';font-size:18px;pointer-events:none}
+@media (max-width:700px){.hint{font-size:14px}#bar .hide-s{display:none}#bar{gap:5px;padding:0 6px;font-size:12px}#bar a,#bar button{padding:6px 8px}}
+</style>
+</head>
+<body>
+<div id="bar">
+  <a href="../index.html" title="Back to gamesdevni.site">&#8592; <span class="hide-s">3BL_Indie</span></a>
+  <button id="prev" aria-label="Previous page">&#9664;</button>
+  <button id="next" aria-label="Next page">&#9654;</button>
+  <span class="grow" id="where">Hold the Line</span>
+  <button id="toc" class="hide-s">Contents</button>
+  <a class="dlbtn" href="templates/Hold_the_Line_templates.zip" download>Templates<span class="hide-s"> (Word)</span></a>
+  <button id="fs" class="hide-s" aria-label="Full screen">&#x26F6;</button>
+</div>
+<div id="stage"><div id="book"></div></div>
+<div class="hint" id="hint">Drag a corner, tap the edges or use the arrow keys to turn the page</div>
+<div id="loading">BINDING THE BOOK<div class="bar"><i id="lbar"></i></div></div>
+<div id="measure"></div>
+<template id="src"><h2>How to use this book</h2>
+<p>This is the true story of how one small studio took a game from an idea in a notebook to a Steam store page, mistakes included. From tomorrow until mid-May you will do the same thing at a smaller scale: design, build, test and release your own indie game on itch.io.</p>
+<p>Each chapter follows one stage of making a game. Read the chapter before you start that stage of your own project, then use the checklist at the end of the book to plan your weeks.</p>
+<p>A few things to know before you start:</p>
+<ul>
+<li><strong>Forged in Formation</strong> is a top-down tactics game: lead a squad of rebels of 1798, snap them into Column, Line or Square, and get them off a Crown-held Caribbean island alive. It is made in Unreal Engine 5 by 3BL_Indie, a studio of one dad and his two sons in County Down.</li>
+<li><strong>The illustrations are reconstructions.</strong> The sketches, moodboards and charts in this book were recreated for it from the finished game, the project's files and my notes. They show the kind of work each stage needs; they are not the original drawings from 2024.</li>
+<li><strong>On AI.</strong> This book was put together with help from AI tools, and AI coding tools helped me finish the game. You are not allowed to use AI on your project. The process in this book is the same either way: the ideas, the decisions, the testing and the hard calls are the part nobody can do for you.</li>
+</ul>
+<p><em>James Bell, 3BL_Indie</em></p>
+<h2>The indie game pipeline, step by step</h2>
+<p>Every game, from a two-week jam game to Forged in Formation, goes through the same stages in the same order. Skipping one does not save time; it moves the problem to a later stage, where it costs more to fix.</p>
+<figure class=""><img src="img/pipeline.jpg" width="1600" height="1000" alt="The indie pipeline: eleven stages and two loops back." loading="lazy"><figcaption>The indie pipeline: eleven stages and two loops back.</figcaption></figure>
+
+<p>The stages below are the sequence. The table after them shows what each one produced for Forged in Formation, so you can see a real example of every deliverable.</p>
+<ol>
+<li><strong>Idea and pitch.</strong> Write the game in one sentence (the elevator pitch) and three design pillars: the things the game must always be. If you can't say it in one sentence, you don't know what you're making yet.
+   - <em>You produce:</em> a one-page pitch.</li>
+<li><strong>Research.</strong> Find the games your idea is closest to. Play them, read their reviews, check how well they sold and who bought them. Decide what you will do differently.
+   - <em>You produce:</em> a competitor table and a short market summary.</li>
+<li><strong>Pre-production.</strong> Plan the whole game on paper before you build it: a mind map of the ideas, moodboards for the look, concept sketches, a game design document (GDD), a scope list and a schedule.
+   - <em>You produce:</em> GDD, mind map, moodboards, concept art, Gantt chart, risk list.</li>
+<li><strong>Prototype.</strong> Build only the core mechanic, with grey boxes and no art. Play it. Is the one thing the player does over and over actually fun? If not, change it now, while it's cheap.
+   - <em>You produce:</em> a playable grey-box build.</li>
+<li><strong>Vertical slice.</strong> One small piece of the game finished to release quality: one level with real art, sound, UI and feedback. It proves the whole game can look and feel the way you planned.
+   - <em>You produce:</em> one polished level.</li>
+<li><strong>Production.</strong> Build the rest: levels, characters, code, audio, menus. Save to version control every day and make a playable build every week.
+   - <em>You produce:</em> the content, built level by level.</li>
+<li><strong>Alpha.</strong> Every feature is in, even if rough. Now other people play it. Watch them without helping, and write down where they get stuck.
+   - <em>You produce:</em> a test plan and a bug list.</li>
+<li><strong>Beta.</strong> All content is in. No new features from here: you only fix bugs, balance and polish.
+   - <em>You produce:</em> a release candidate build.</li>
+<li><strong>Release preparation.</strong> The store page, trailer, screenshots, description and tags, plus your social media posts. Start this weeks before launch, not the night before.
+   - <em>You produce:</em> a store page and a launch plan.</li>
+<li><strong>Launch.</strong> Publish, announce it, answer every comment and fix anything that breaks on day one.</li>
+<li><strong>Post-launch.</strong> Patch bugs, read reviews, post devlogs and decide what to add next.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it was for Forged in Formation</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idea and pitch</td>
+<td>"Pikmin meets Holdfast": recruit followers, switch formations to survive</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>Research</td>
+<td>Pikmin, Holdfast and other squad and formation games studied (chapter 2)</td>
+<td>2024 to 2026</td>
+</tr>
+<tr>
+<td>Pre-production</td>
+<td>Notebook designs, the 1798 story, the design document</td>
+<td>2024 to summer 2026</td>
+</tr>
+<tr>
+<td>Prototype</td>
+<td>Followers join, the squad snaps between Column, Line and Square</td>
+<td>Summer 2026</td>
+</tr>
+<tr>
+<td>Vertical slice</td>
+<td>Level 1, the Cove Landing, with the first hazard and redcoat volleys</td>
+<td>September 2026</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Ten story levels, Skirmish, 2 Player Battle, Bonnie the dog</td>
+<td>September to November 2026</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td>The school playtest of the 14 October build</td>
+<td>18 October 2026</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td>Bug fixing, balance, Steam achievements</td>
+<td>November 2026</td>
+</tr>
+<tr>
+<td>Release preparation</td>
+<td>Steam page, trailers, capsules, TikTok shorts</td>
+<td>October to December 2026</td>
+</tr>
+<tr>
+<td>Launch</td>
+<td>Steam</td>
+<td>December 2026</td>
+</tr>
+</tbody>
+</table>
+<h2>Chapter 1: The spark</h2>
+<p>Forged in Formation started with my dad, Eddie Bell. He was fascinated by the 1798 rebellion, and he was the one who first told me the stories of Betsy Gray and the rising in County Down.</p>
+<h3>An overlooked story</h3>
+<p>In the summer of 1798 the United Irishmen rose against the Crown. In County Down they fought at Saintfield and then at Ballynahinch on 12 and 13 June, where the rebels were beaten. The Ards peninsula, where we live, was part of that rising.</p>
+<p>Growing up, I hardly heard about it. My own view is that this was political. In 1798 Catholics and Protestants in the north fought side by side against oppression, and that story didn't suit the hate politics of the 1970s on either side. Historians have written a lot about how each community remembered 1798 differently. Either way, it is a part of our history that a lot of young people here have never been taught.</p>
+<p>I wanted to make a game that would make young people ask questions about 1798 and go and look it up. Forged in Formation doesn't lecture. The history is a seasoning, not the meal: a few lines on the store page, the voices, the accents, a song. My next, bigger game about 1798 tells the history in much more detail.</p>
+<h3>From idea to pitch</h3>
+<p>The idea is about two years old. It began as notes and sketches: what if you could lead a crowd of rebels like Pikmin leads its little plant creatures, and switch them between the formations soldiers really used, like in Holdfast? The one-sentence pitch never changed:</p>
+<blockquote>
+<p><em>Pikmin meets Holdfast: walk the island recruiting followers into a growing squad, snap them into formations to survive the hazards and the redcoats' volley fire, and gather enough people to found your own nation.</em></p>
+</blockquote>
+<p>The story came next. The Founder led the rising and fell at Ballynahinch. The survivors were hanged, jailed, transported or fled, and some ended up on the Crown's sugar islands in the Caribbean. On one of those islands, the Founder lives on in every rebel who takes up the fight. That became the game's main rule too: <strong>every follower is a spare life.</strong></p>
+<h3>Design pillars</h3>
+<ul>
+<li><strong>One button, a real decision.</strong> Column, Line and Square each beat one threat and lose to another. No formation is always right.</li>
+<li><strong>Your crowd is your life.</strong> Followers are spare lives and they also work the world: enough people turn a capstan, open a gate or man a pump.</li>
+<li><strong>A Northern Irish voice.</strong> Local accents and real local history, treated with care.</li>
+</ul>
+<h3>The unique selling point</h3>
+<p>A unique selling point (USP) is the one thing about your game that nobody else has. Lots of games have squads, but almost no games tell the story of the United Irishmen. That history is our USP, and it gives us an audience beyond Ireland.</p>
+<p>About 30.5 million people in the United States claimed Irish ancestry in 2023, according to the US Census Bureau (<a href="https://www.census.gov/newsroom/facts-for-features/2025/irish-american-heritage.html">source</a>). Pew Research counted nearly 3 million more who describe themselves as Scotch-Irish, the descendants of Ulster Presbyterians (<a href="https://www.pewresearch.org/short-reads/2017/03/17/the-fading-of-the-green/">source</a>). Many of the United Irishmen in Down and Antrim came from that Presbyterian community. That is a big audience with a real interest in where their families came from, and a reason to write the store page with American players in mind.</p>
+<p><strong>Try it on your game:</strong> write your pitch in one sentence, three pillars and one USP. If your USP could describe a hundred other games, keep going until it couldn't.</p>
+<h2>Chapter 2: Market research</h2>
+<p>Both games in our pitch are proven sellers, but they sell to different players for different reasons. Market research means finding out who buys games like yours, how many there are, and what they expect, before you spend months building.</p>
+<h3>The two games we borrowed from</h3>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>What it is</th>
+<th>Platform and price</th>
+<th>How well it did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gamingbolt.com/?p=578081">Pikmin 4</a> (Nintendo, 2023)</td>
+<td>Lead a crowd of small creatures, throw them at tasks and enemies</td>
+<td>Nintendo Switch, full price</td>
+<td>3.33 million copies by 31 December 2023, the best-selling game in the series</td>
+</tr>
+<tr>
+<td><a href="https://steambase.io/apps/589290">Holdfast: Nations At War</a> (Anvil Game Studios, 2020)</td>
+<td>Online Napoleonic and WW1 battles with 150 players a server, firing in lines</td>
+<td>PC, PlayStation, Xbox; $19.99 on Steam</td>
+<td>29,674 Steam reviews, 90% positive; all-time peak of 3,235 players at once (15 March 2026)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What Pikmin taught us.</strong> Pikmin 4 sold 2.61 million copies in its first two and a half months, more than Pikmin 3 Deluxe managed in two years (<a href="https://gamingbolt.com/pikmin-4-has-sold-2-61-million-units-since-launch/amp">source</a>). In Japan it sold 401,853 physical copies in its first week, more than the first three games' launch weeks combined (<a href="https://www.videogameschronicle.com/news/pikmin-4s-first-week-sales-in-japan-were-more-than-the-previous-three-games-combined">source</a>). Leading a crowd is a loved mechanic. But Nintendo had a huge console audience and a big advertising push behind it; we have neither.</p>
+<p><strong>What Holdfast taught us.</strong> There is a loyal PC audience for musket lines and historical battles, and they stay for years: Holdfast is still getting record player numbers six years after release. But Holdfast needs dozens of people online to work. Our game is single-player and couch co-op, so it suits players who like the period but don't want to play online with strangers.</p>
+<h3>Estimating sales from reviews</h3>
+<p>Steam does not publish sales figures. Developers estimate them with the review multiplier: each Steam review usually stands for somewhere between 30 and 60 copies sold. For Holdfast that gives:</p>
+<p class="formula">29,674 reviews &times; 30 to 60 &asymp; 0.9 to 1.8 million copies on Steam</p>
+
+<p>This is a rough estimate, not an official figure. Always say so when you use it.</p>
+<h3>The hard truth about indie sales</h3>
+<ul>
+<li><strong>Most games earn very little.</strong> Analysts estimate the median Steam release in 2025 earned about $249 gross (<a href="https://levvvel.com/statistics/indie-gaming/">source</a>).</li>
+<li><strong>There are a lot of games.</strong> Of 20,282 games released on Steam in 2025, only 608 reached 1,000 reviews (<a href="https://voxbooster.com/blog/indie-game-statistics-2026">source</a>).</li>
+<li><strong>Wishlists don't all turn into sales.</strong> For games with 25,000 or more wishlists, first-week sales were a median 0.15 times the wishlist count, and 0.10 times for games over $10 (<a href="https://rec0ded88.com/?p=29989">source</a>).</li>
+<li><strong>Our own start:</strong> in its first full week (22 to 28 November 2026) the Forged in Formation store page got 794 visits and 21 wishlists. That is a slow start; chapters 9 and 10 cover what we're changing.</li>
+</ul>
+<h3>What we decided</h3>
+<ol>
+<li>Single-player first, with local co-op and Steam Remote Play Together, because Holdfast already owns online battles.</li>
+<li>A low price, because our team and our game are small next to the games we borrowed from.</li>
+<li>Lead with the formations in every screenshot and trailer, and keep the history to a line or two.</li>
+<li>Write for Irish-American and Scotch-Irish players as well as players here.</li>
+</ol>
+<p><strong>Try it on your game:</strong> find three games like yours on itch.io or Steam. For each, write down the price, the number of reviews or ratings, what players praise and what they complain about. Your game should fix one of those complaints.</p>
+<h2>Chapter 3: Pre-production</h2>
+<p>Pre-production is where you make the game on paper, so that when you start building you already know what you're building. It took the longest of any stage for Forged in Formation: most of two years, in notebooks and in my head, before any of it was built.</p>
+<h3>The mind map</h3>
+<p>A mind map gets every idea out of your head and shows how they connect. Start with the game in the middle, branch out to the big areas (mechanics, story, look, sound, audience), then keep branching. Nothing is too silly at this stage; you cut later.</p>
+<figure class=""><img src="img/mindmap.jpg" width="1600" height="1080" alt="Mind map, reconstructed from the design document." loading="lazy"><figcaption>Mind map, reconstructed from the design document.</figcaption></figure>
+
+<h3>Moodboards</h3>
+<p>A moodboard is a page of pictures, colours and words that sets the look and feel. Ours aimed for a Caribbean island in 1798: warm sun, dark jungle, redcoat red against rebel blue, smoke and gunpowder. We took the palette straight from our key art so every screen would match.</p>
+<p>One image on our moodboard is a warning. The skull bust was from an early idea where the Founder came back from the dead as an undead rebel. We dropped it on 2 October 2026. The story now says he lives on in the people who take up the fight, which fits the history better and became the spare-lives rule.</p>
+<figure class=""><img src="img/moodboard.jpg" width="1600" height="1100" alt="Our moodboard, built from the game&#x27;s own screenshots and key art." loading="lazy"><figcaption>Our moodboard, built from the game's own screenshots and key art.</figcaption></figure>
+
+<h3>Real-world references</h3>
+<p>A moodboard should also include the real world. We looked at prints of Jamaica and Antigua drawn by artists who travelled there in the generation after 1798: the harbours, the towns, the rivers, the sugar estates. They told us what the buildings, ships and roads should look like, and they are a reminder that the island's wealth came from enslaved people's labour, which the game treats seriously, never as scenery.</p>
+<div class="refwall"><figure><a href="https://commons.wikimedia.org/wiki/File:Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_03.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_03.jpg/800px-Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_03.jpg" alt="Kingston and Port Royal from Windsor Farm" loading="lazy"></a><figcaption><b>Kingston and Port Royal from Windsor Farm</b><br>Our final level, Kingston Harbour</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_04.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_04.jpg/800px-Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_04.jpg" alt="Harbour Street, Kingston" loading="lazy"></a><figcaption><b>Harbour Street, Kingston</b><br>Town streets, flags, carts</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_02.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_02.jpg/800px-Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_02.jpg" alt="Bridge over the Rio Cobre, Spanish Town" loading="lazy"></a><figcaption><b>Bridge over the Rio Cobre, Spanish Town</b><br>The River Crossing</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_18.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_18.jpg/800px-Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_18.jpg" alt="Montego Bay, from Reading Hill" loading="lazy"></a><figcaption><b>Montego Bay, from Reading Hill</b><br>Coast, hills and palms</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_20.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_20.jpg/800px-Hakewill%2C_A_Picturesque_Tour_of_the_Island_of_Jamaica%2C_Plate_20.jpg" alt="Rose Hall, St. James&#x27;" loading="lazy"></a><figcaption><b>Rose Hall, St. James&#x27;</b><br>A planter&#x27;s great house</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Slaves_cutting_the_sugar_cane_-_Ten_Views_in_the_Island_of_Antigua_%281823%29%2C_plate_IV_-_BL.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Slaves_cutting_the_sugar_cane_-_Ten_Views_in_the_Island_of_Antigua_%281823%29%2C_plate_IV_-_BL.jpg/800px-Slaves_cutting_the_sugar_cane_-_Ten_Views_in_the_Island_of_Antigua_%281823%29%2C_plate_IV_-_BL.jpg" alt="Cutting the sugar cane, Antigua" loading="lazy"></a><figcaption><b>Cutting the sugar cane, Antigua</b><br>The cane fields and the people forced to work them</figcaption></figure></div>
+
+<p class="credit">Real-world references: James Hakewill, <i>A Picturesque Tour of the Island of Jamaica</i> (drawn 1820 to 1821, published 1825), and William Clark, <i>Ten Views in the Island of Antigua</i> (1823), British Library. Both are in the public domain; images from Wikimedia Commons. They come from a generation after 1798, close enough to show the buildings, ships, roads and landscape.</p>
+
+<h3>Concept art</h3>
+<p>Concept sketches answer "what does this look like?" before anyone makes a 3D model. Draw your main character, your enemies, one hazard and one key moment of gameplay. Ours had to show the Founder, the squad in each formation, Bonnie the dog, the boar, the dragoons and the redcoat line.</p>
+<figure class=""><img src="img/concept_sheet.jpg" width="1600" height="1133" alt="Concept sketch sheet: the Founder and his men, the formations, Bonnie, the boar, dragoons and the redcoat line." loading="lazy"><figcaption>Concept sketch sheet: the Founder and his men, the formations, Bonnie, the boar, dragoons and the redcoat line.</figcaption></figure>
+
+<h3>The cast, sketched and annotated</h3>
+<p>Every character in the game has one job, and one formation or move that beats them. That rule keeps the formation button a real decision. These pencil studies show each character with its mechanic written beside it.</p>
+<figure class="tall"><img src="img/cast_people.jpg" width="1600" height="2222" alt="The people of the island: the Founder, followers, redcoats, the commander, the rifleman and the gaoler." loading="lazy"><figcaption>The people of the island: the Founder, followers, redcoats, the commander, the rifleman and the gaoler.</figcaption></figure>
+
+<figure class="tall"><img src="img/cast_animals.jpg" width="1600" height="2222" alt="Animals and wildlife: Bonnie, the dragoons, the boar, the alligator, the eagle and the fer-de-lance." loading="lazy"><figcaption>Animals and wildlife: Bonnie, the dragoons, the boar, the alligator, the eagle and the fer-de-lance.</figcaption></figure>
+
+<h3>The real Bonnie</h3>
+<p>Bonnie in the game is our own dog. Her character sketch was based on photos like this one. Players can pat her, and a second player can control her.</p>
+<figure class=""><img src="img/bonnie_real.jpg" width="1400" height="788" alt="The real Bonnie, the family dog the in-game Bonnie is based on." loading="lazy"><figcaption>The real Bonnie, the family dog the in-game Bonnie is based on.</figcaption></figure>
+
+<h3>The game design document</h3>
+<p>The game design document (GDD) is the rulebook for your game. Ours starts with the pitch, the core loop and the controls, then the most important table in the whole project: what each formation is good and bad at.</p>
+<table>
+<thead>
+<tr>
+<th>Formation</th>
+<th>Shape</th>
+<th>Strong against</th>
+<th>Weak against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Column</td>
+<td>Single file behind the Founder</td>
+<td>Narrow gaps, bridges, gateways; shots from the side</td>
+<td>A volley from the front</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>One rank side by side</td>
+<td>Fords and open ground (fast); volleys from the side</td>
+<td>A volley from the front</td>
+</tr>
+<tr>
+<td>Square</td>
+<td>Hollow square, every man facing out</td>
+<td>Charging horses, bayonets, the boar; volleys from any side</td>
+<td>Narrow ground (too wide to fit), cannon</td>
+</tr>
+</tbody>
+</table>
+<p>The rule written under that table is the whole design in one line: <strong>no formation dominates.</strong> If one shape were always best, the formation button would stop being a decision.</p>
+<p><strong>The core loop</strong>, from the GDD:</p>
+<ol>
+<li>Land on a part of the island.</li>
+<li>Find wanderers and walk close to recruit them.</li>
+<li>Meet hazards, wildlife and redcoat squads.</li>
+<li>Press the formation button to match the shape to the threat.</li>
+<li>Watch the squad grow and shrink; reach the level's follower target.</li>
+<li>Get your people out by boat, cart or gate.</li>
+</ol>
+<p><strong>Try it on your game:</strong> make a mind map, one moodboard, five concept sketches and a GDD of no more than five pages. Put your own version of the formation table in it: the strengths and weaknesses of your main choices.</p>
+<h2>Chapter 4: Planning, scope and the Gantt chart</h2>
+<p>The Gantt chart below is what really happened, not what I planned. The plan said Halloween; the game launches in December. Comparing the two is the most useful thing in this chapter.</p>
+<figure class=""><img src="img/gantt.jpg" width="1600" height="1000" alt="Gantt chart: what really happened, September to December 2026." loading="lazy"><figcaption>Gantt chart: what really happened, September to December 2026.</figcaption></figure>
+
+<p>The building itself took about twelve weeks, from 10 September to early December 2026, alongside a full-time teaching job. Most tasks overlapped: levels were being built while the Steam paperwork dragged on and while the playtest fixes went in.</p>
+<h3>Scope: decide what you won't make</h3>
+<p>Scope is how much game you promise. Every extra feature costs building time, testing time and bug-fixing time. Our scope grew a lot: ten story levels, a procedural Skirmish mode, a 2 Player Battle mode, a second player as the dog, pikes, Steam achievements and three stars on every level. Each was worth it, but each pushed the finish line back.</p>
+<p>We also cut and parked things:</p>
+<ul>
+<li><strong>Parked:</strong> redcoat squads that patrol and hunt you were planned early and only added once the core was finished.</li>
+<li><strong>Cut:</strong> a Linux version. Linux and Steam Deck players run the Windows build through Steam's Proton instead, because building and testing a second version wasn't worth it for one person.</li>
+<li><strong>Cut:</strong> pikes in story mode. Pikes are Skirmish only, so the story levels stay about the formations.</li>
+</ul>
+<h3>Plan your weeks</h3>
+<ol>
+<li>List every feature. Mark each as <strong>must have</strong>, <strong>should have</strong> or <strong>nice to have</strong>.</li>
+<li>Build all the must-haves first, as a rough version, before you polish any of them.</li>
+<li>Put your hand-in date on the chart first and work backwards. Leave the last three weeks for testing, bug fixing and your itch.io page.</li>
+<li>Add a buffer. Something will go wrong that you can't control. For us it was Steam's tax forms.</li>
+<li>Update the chart every week and compare it with the plan. A task that's running late tells you early what to cut.</li>
+</ol>
+<p><strong>Try it on your game:</strong> draw a Gantt chart from tomorrow to mid-May with your stages, a playtest in February and a release week. Mark the date you'll stop adding features.</p>
+<h2>Chapter 5: Level design</h2>
+<p>Every level teaches the player one new thing, then tests it. The campaign runs from the cove where the rebels land to Kingston Harbour, ten levels in all, and each one adds a threat that needs a different formation.</p>
+<h3>Planning the levels</h3>
+<p>I planned each level on paper first: a top-down plan with the start, the exit, where the recruits wait, where the danger is and which formation it needs. Only then did I block it out in the engine with plain shapes, play it, and dress it with art last.</p>
+<figure class=""><img src="img/level1_plan.jpg" width="1600" height="1018" alt="Level 1, The Cove Landing: overhead plan with design notes." loading="lazy"><figcaption>Level 1, The Cove Landing: overhead plan with design notes.</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>What it teaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The Cove Landing</td>
+<td>Recruiting, the first hazard, getting out by boat</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Smugglers' Harbour</td>
+<td>Crowd power: enough men turn the capstan</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Sugar Mill</td>
+<td>Reading the ground; the wagon exit</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The Cane Road</td>
+<td>Riflemen and their watch areas</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The Powder Magazine</td>
+<td>Powder kegs: punch one and run</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The River Crossing</td>
+<td>Fords, alligators and the pump</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The Redoubt</td>
+<td>Manning a gun</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The Mountain Pass</td>
+<td>Rope bridges, eagles and falling rock</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Garrison Town</td>
+<td>Barracks that turn out more redcoats</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Kingston Harbour</td>
+<td>Everything at once, then the final charge</td>
+</tr>
+</tbody>
+</table>
+<h3>Every level, sketched</h3>
+<p>Here are the plans of the other levels, each with what it teaches and what the playtest changed. Level 8 has its own page after the playtest table.</p>
+<figure class=""><img src="img/level02.jpg" width="1600" height="945" alt="Level 2 plan." loading="lazy"><figcaption>Level 2 plan.</figcaption></figure>
+
+<figure class=""><img src="img/level03.jpg" width="1600" height="945" alt="Level 3 plan." loading="lazy"><figcaption>Level 3 plan.</figcaption></figure>
+
+<figure class=""><img src="img/level04.jpg" width="1600" height="945" alt="Level 4 plan." loading="lazy"><figcaption>Level 4 plan.</figcaption></figure>
+
+<figure class=""><img src="img/level05.jpg" width="1600" height="945" alt="Level 5 plan." loading="lazy"><figcaption>Level 5 plan.</figcaption></figure>
+
+<figure class=""><img src="img/level06.jpg" width="1600" height="945" alt="Level 6 plan." loading="lazy"><figcaption>Level 6 plan.</figcaption></figure>
+
+<figure class=""><img src="img/level07.jpg" width="1600" height="945" alt="Level 7 plan." loading="lazy"><figcaption>Level 7 plan.</figcaption></figure>
+
+<figure class=""><img src="img/level09.jpg" width="1600" height="945" alt="Level 9 plan." loading="lazy"><figcaption>Level 9 plan.</figcaption></figure>
+
+<figure class=""><img src="img/level10.jpg" width="1600" height="945" alt="Level 10 plan." loading="lazy"><figcaption>Level 10 plan.</figcaption></figure>
+
+<h3>How the playtest changed the levels</h3>
+<p>The school playtest on 18 October changed more than any plan did. Players found problems I had stopped seeing because I knew where everything was. These are some of the changes, straight from the feedback notes:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What testers found</th>
+<th>What we changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A tree hid the exit</td>
+<td>Tree moved; each man now leaves in a puff of cloud with a sound</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Too many squads; a path ran under a building; you could walk through the exit cart</td>
+<td>One squad removed, the building moved back, solid carts with a horse</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sloping ground killed you if you were in the wrong formation</td>
+<td>Removed: slopes look harmless, so they shouldn't kill you</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Shadows made the level hard to read</td>
+<td>Sun angle changed</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The dog couldn't help in 2-player</td>
+<td>Bonnie can now light kegs and bark loose men back to the Founder</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Followers fell off the world at the start; a restart could leave you with no followers</td>
+<td>Start moved onto flat ground; the escort is set when the run starts</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Too easy</td>
+<td>Eagles dive at the Founder too; rope bridges collapse if overloaded; a rockfall area</td>
+</tr>
+<tr>
+<td>9</td>
+<td>A group of soldiers stuck in a corner</td>
+<td>Squad moved; two gaps under the floor closed</td>
+</tr>
+</tbody>
+</table>
+<p>Level 8 got the harshest note of all: "the worst level of all, it looks good but" it was broken. It looked finished, but nobody had played it right through from a restart. I played it again on 19 and 20 October after the fixes and signed them off. The playtest had told us exactly what was wrong.</p>
+<figure class=""><img src="img/level8_changes.jpg" width="1600" height="1178" alt="Level 8, The Mountain Pass: the five playtest changes." loading="lazy"><figcaption>Level 8, The Mountain Pass: the five playtest changes.</figcaption></figure>
+
+<p><strong>Try it on your game:</strong> draw every level as a top-down plan before you build it. Mark the start, the exit, the one new thing it teaches and where the player could get stuck. After your playtest, draw the plan again with the changes in red.</p>
+<h2>Chapter 6: Testing</h2>
+<p>Testing is not something you do at the end. It's how you find out whether your game works and whether it's fun, and the earlier you do it the cheaper the fixes are.</p>
+<h3>How we ran the school playtest</h3>
+<ol>
+<li><strong>Froze a build.</strong> The playtest used the build of 14 October, zipped for Windows, so every tester played exactly the same version.</li>
+<li><strong>Wrote a playtest guide.</strong> A four-page PDF went in the zip: how to install, the controls, what each level is for and exactly what to look out for.</li>
+<li><strong>Watched, didn't help.</strong> Testers played on their own. When someone got stuck, that went in the notes as a finding; explaining it would have hidden the problem.</li>
+<li><strong>Wrote it all down, word for word.</strong> Every note went into one feedback file the same day.</li>
+<li><strong>Sorted the notes.</strong> Each item got a letter: <strong>A</strong> for blockers (the game can't be finished), <strong>B</strong> for bugs, <strong>C</strong> for combat tuning and <strong>D</strong> for new feature ideas.</li>
+<li><strong>Fixed and checked.</strong> Each fix was recorded, filmed and replayed. By 20 October all but three items were done; the three left needed more detail to reproduce.</li>
+</ol>
+<h3>A test plan you can copy</h3>
+<p>A test plan lists what you will check, how, and what should happen. Write it before testers arrive.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>How to check</th>
+<th>Expected result</th>
+<th>Passed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start a new game</td>
+<td>Launch the game, press Play</td>
+<td>Level 1 loads in under 30 seconds</td>
+<td></td>
+</tr>
+<tr>
+<td>Finish level 1</td>
+<td>Play from start to exit</td>
+<td>Exit is easy to find; level complete screen shows</td>
+<td></td>
+</tr>
+<tr>
+<td>Change formation</td>
+<td>Press the formation key 3 times</td>
+<td>Column, Line, Square, then back to Column</td>
+<td></td>
+</tr>
+<tr>
+<td>Lose all followers</td>
+<td>Let the squad die</td>
+<td>Game over screen with a restart button</td>
+<td></td>
+</tr>
+<tr>
+<td>Restart a level</td>
+<td>Press restart after losing</td>
+<td>Level starts fresh with the right number of followers</td>
+<td></td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Play level 1 with a pad only</td>
+<td>Every action works without a mouse</td>
+<td></td>
+</tr>
+<tr>
+<td>Volume settings</td>
+<td>Change music and effects volume</td>
+<td>Saved after quitting and reopening</td>
+<td></td>
+</tr>
+<tr>
+<td>Two players</td>
+<td>Plug in a second pad</td>
+<td>Player 2 controls the dog</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>A bug report template</h3>
+<div class="form"><p><strong>Bug:</strong> Followers fall through the floor at the start of Level 8
+<strong>Steps:</strong> Start Level 8, wait 5 seconds
+<strong>Expected:</strong> Squad stands on the trailhead
+<strong>Actual:</strong> 2 or 3 followers fall off the world
+<strong>How often:</strong> 3 times out of 5
+<strong>Build:</strong> 14 October
+<strong>Priority:</strong> A (blocks finishing the level)</p></div>
+
+<h3>What testers taught us</h3>
+<ul>
+<li><strong>If players can't see it, it isn't there.</strong> A tree hiding an exit, shadows hiding a path, a big green circle nobody understood.</li>
+<li><strong>Unfair deaths feel worse than hard ones.</strong> Dying on a slope that looks harmless feels like the game cheating; dying to a volley you saw coming makes you want another go.</li>
+<li><strong>Students had better ideas than me.</strong> They asked to punch the alligators and stun them with circling stars. That went in.</li>
+</ul>
+<p><strong>Try it on your game:</strong> write a test plan of at least ten tests. Run your first playtest in February with people who have never seen your game. Sort every note into A, B, C or D, and fix every A before you add anything new.</p>
+<h2>Chapter 7: Tough decisions and graphics changes</h2>
+<p>The hardest part of making a game isn't adding things; it's deciding what to change, cut or throw away after you've worked on it. These are the big calls we made, newest first, with the reason for each.</p>
+<table>
+<thead>
+<tr>
+<th>Date (2026)</th>
+<th>Decision</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18 Nov, then late Nov</td>
+<td>Full release instead of Early Access, then back to Early Access for launch</td>
+<td>Our plans changed as the game grew. Each switch meant rewriting the store page, the trailer's end card and the website</td>
+</tr>
+<tr>
+<td>15 Nov</td>
+<td>No Linux version</td>
+<td>Steam Deck and Linux players can run the Windows build through Proton. Building and testing a second version wasn't worth it for one person</td>
+</tr>
+<tr>
+<td>15 Nov</td>
+<td>Pikes in Skirmish only</td>
+<td>Story levels stay about the three formations</td>
+</tr>
+<tr>
+<td>13 Oct</td>
+<td>Removed auto-attack; the Founder hits only when you press attack</td>
+<td>Players should choose when to fight. His real weapon is the formation</td>
+</tr>
+<tr>
+<td>7 Oct</td>
+<td>Replaced every character with a new faceted low-poly cast</td>
+<td>The box models looked like toys and were hard to read from above</td>
+</tr>
+<tr>
+<td>5 Oct</td>
+<td>Removed click-to-move; keyboard and controller only</td>
+<td>Controls that work like other games players know, and that work on a controller or Steam Deck</td>
+</tr>
+<tr>
+<td>2 Oct</td>
+<td>Dropped the undead Founder</td>
+<td>"He lives on in others" fits the history, and it became the spare-lives rule</td>
+</tr>
+<tr>
+<td>23 to 25 Sep</td>
+<td>Replaced AI-generated music with licensed tracks</td>
+<td>Licensed music for the release, with a track that ships with the project</td>
+</tr>
+<tr>
+<td>20 to 21 Sep</td>
+<td>Replaced bought asset packs with our own models</td>
+<td>Some packs were huge and barely used (one was 382 MB with nothing in the game using it), and a fresh copy of the project loaded characters with no mesh</td>
+</tr>
+<tr>
+<td>11 Sep</td>
+<td>The Founder can't die; volleys knock him down and he gets back up</td>
+<td>The followers are the lives, so the cost of a mistake is men lost, not the run</td>
+</tr>
+</tbody>
+</table>
+<h3>The big graphics change</h3>
+<p>The biggest visual decision was the cast. In early October every character was a simple box model: quick to make, fine for testing, but they looked like toys. I approved a new faceted low-poly Founder, and on 7 October we rebuilt every character in that style, about 3,500 triangles each.</p>
+<figure class=""><img src="img/graphics_change.jpg" width="1600" height="866" alt="Before and after: the box cast of 4 October and the faceted cast." loading="lazy"><figcaption>Before and after: the box cast of 4 October and the faceted cast.</figcaption></figure>
+
+<p>The important part: <strong>we kept a switch to go back.</strong> The old box cast stayed in the project and one setting swapped between the two. If the new style had failed in testing, we could have reverted in seconds. It didn't fail, though the playtest did find that the boar looked "inside out", and it was remade on 20 October.</p>
+<h3>How to make a tough decision</h3>
+<ol>
+<li>Write down what the change fixes and what it costs in time.</li>
+<li>Test it with a player, not just yourself.</li>
+<li>Keep a way back (a copy, a branch, a switch) until you're sure.</li>
+<li>Decide, write the reason down and move on. Our changelog records every change with the reason, so months later we still know why.</li>
+</ol>
+<p><strong>Try it on your game:</strong> keep a decision log, a simple table with the date, the decision and why. You'll need it for your evaluation, and it stops you arguing with yourself about the same thing twice.</p>
+<h2>Chapter 8: Deadlines that moved</h2>
+<p>The launch date moved three times, and only once because of the game itself. Most of the delay came from publishing: paperwork, waiting periods and my own changes of plan.</p>
+<table>
+<thead>
+<tr>
+<th>When it changed</th>
+<th>Launch date</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early plan</td>
+<td>Halloween, 31 October 2026</td>
+<td>A gunpowder-and-ghosts marketing angle for late October</td>
+</tr>
+<tr>
+<td>11 October</td>
+<td>Thursday 3 December 2026</td>
+<td>I was away until 31 October, so a Halloween launch couldn't be supported. 3 December is a Thursday, away from weekends and from Steam's big Autumn and Winter Sales</td>
+</tr>
+<tr>
+<td>8 November</td>
+<td>Delayed, no date</td>
+<td>Steam had not accepted my tax forms, so the store side couldn't go ahead</td>
+</tr>
+<tr>
+<td>14 November</td>
+<td>Back on</td>
+<td>Steamworks was sorted and I created the game's Steam page</td>
+</tr>
+<tr>
+<td>Late November</td>
+<td>3 December, Early Access</td>
+<td>But the public store page still said Q1 2027, so players saw two different dates</td>
+</tr>
+</tbody>
+</table>
+<h3>What went wrong</h3>
+<ul>
+<li><strong>I announced a date before the paperwork was finished.</strong> The website had a countdown to Halloween while Steam still hadn't verified my identity and tax details.</li>
+<li><strong>Tax forms are slow and fussy.</strong> As a UK developer selling through a US company, you fill in a US tax form (a W-8BEN) to avoid 30% of your earnings being withheld. Mine wasn't accepted the first time, and fixing it cost weeks.</li>
+<li><strong>I changed the plan in public.</strong> Early Access in March, then a full release, then Early Access in December. Each change meant rewriting the website, the store page and the trailer, and it confuses players.</li>
+<li><strong>The dates didn't match.</strong> A player who saw "Q1 2027" on Steam and "3 December" on TikTok had no idea which was true.</li>
+</ul>
+<h3>What to do instead</h3>
+<ol>
+<li>Set up your store account and paperwork <strong>before</strong> you announce anything.</li>
+<li>Announce "coming soon" until every box is ticked, then give one date.</li>
+<li>Keep one source of truth (one document) for the date, and update everything from it at once.</li>
+<li>Leave weeks of buffer before any date you can't move, like a hand-in deadline.</li>
+</ol>
+<p><strong>Try it on your game:</strong> your hand-in date in May can't move. Put your itch.io page up as a draft in March, so any problems with your account or upload happen while you still have time.</p>
+<h2>Chapter 9: Getting onto Steam</h2>
+<p>Getting a game onto Steam costs $100 and at least a month of waiting, and the paperwork is harder than the upload. Our store page is at <a href="https://store.steampowered.com/app/5622490/Forged_in_Formation/">store.steampowered.com/app/5622490</a>.</p>
+<figure class=""><img src="img/steam_capsule.jpg" width="1232" height="706" alt="Our main Steam capsule, the picture players see first. We&#x27;re redoing it to show a squad in formation." loading="lazy"><figcaption>Our main Steam capsule, the picture players see first. We're redoing it to show a squad in formation.</figcaption></figure>
+
+<h3>The steps, in order</h3>
+<ol>
+<li><strong>Make a Steamworks account</strong> and agree to Valve's distribution agreement.</li>
+<li><strong>Pay the Steam Direct fee:</strong> $100 for each game. You get it back once the game has made $1,000 (<a href="https://partner.steamgames.com/doc/gettingstarted/appfee">source</a>).</li>
+<li><strong>Do the paperwork:</strong> bank details, a tax interview and identity verification. Valve says this takes 15 to 30 days (<a href="https://partner.steamgames.com/steamdirect/news/app/250820">source</a>). This is where we lost weeks.</li>
+<li><strong>Wait 30 days.</strong> New developers must wait 30 days between paying the fee and releasing their first game, so Valve can check who they're doing business with (<a href="https://partner.steamgames.com/steamdirect">source</a>).</li>
+<li><strong>Build the store page:</strong> capsule images in several sizes, at least five screenshots, a trailer, a short and a long description, tags and a price.</li>
+<li><strong>Get the store page reviewed.</strong> Valve checks it, which takes a few days.</li>
+<li><strong>Go "Coming Soon"</strong> for at least two weeks, so players can find it and wishlist it (<a href="https://partner.steamgames.com/steamdirect?l=english">source</a>).</li>
+<li><strong>Upload the build and get it reviewed.</strong> Valve checks the game runs and matches the page.</li>
+<li><strong>Press release.</strong> Valve takes a share of every sale (normally 30%).</li>
+</ol>
+<h3>What it cost us</h3>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steam Direct fee</td>
+<td>$100, returned after $1,000 of sales</td>
+</tr>
+<tr>
+<td>Time from paperwork to a live store page</td>
+<td>About five weeks, longer than planned because of the tax form</td>
+</tr>
+<tr>
+<td>Store art</td>
+<td>Our own time: capsules, more than a dozen screenshots, trailers, achievement icons</td>
+</tr>
+<tr>
+<td>Valve's share of each sale</td>
+<td>Normally 30%</td>
+</tr>
+</tbody>
+</table>
+<h3>Our store page's first week</h3>
+<p>From 22 to 28 November 2026 the page had 794 visits from people who don't own it. 246 of those were bots and 327 came straight to the page from a link. It earned 21 wishlists. In Steam search, people saw the game 735 times and clicked it 22 times, a click-through rate of 2.99%. The 153 times it showed on tag pages brought no clicks at all.</p>
+<p>The lesson: a store page is a shop window. If the small capsule image doesn't say what the game is in one second, people scroll past. We're redoing ours so it shows a squad in formation facing a threat, not a battlefield after the fight.</p>
+<h3>Steam compared with itch.io</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Steam</th>
+<th>itch.io</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost to list a game</td>
+<td>$100 per game</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Waiting time</td>
+<td>At least 30 days for a new developer, plus reviews</td>
+<td>Upload and publish the same day</td>
+</tr>
+<tr>
+<td>Paperwork</td>
+<td>Bank, tax interview, identity check before release</td>
+<td>Only needed when you take payments</td>
+</tr>
+<tr>
+<td>Share of each sale</td>
+<td>Normally 30%</td>
+<td>You choose (default 10%)</td>
+</tr>
+<tr>
+<td>Audience</td>
+<td>Huge, but very crowded</td>
+<td>Smaller, friendly to student and experimental games</td>
+</tr>
+</tbody>
+</table>
+<p>For your project, itch.io is the right place: free, instant and made for games like yours. If you go on to make a commercial game, start the Steam paperwork months before you want to launch.</p>
+<p><strong>Try it on your game:</strong> make your itch.io account this week. Look at five itch.io pages you like and note what makes you want to click: the cover image, the GIFs, the first line of text.</p>
+<h2>Chapter 10: Marketing on social media</h2>
+<p>Marketing was the most stressful part of the whole project, more than any bug. You can spend a year on a game and have a stranger dismiss it in four words under your video.</p>
+<h3>What it felt like</h3>
+<p>I posted on TikTok, Instagram, X and Facebook alongside a full-time job. Some posts got comments calling the game "AI slop" from people who had never played it. That hurt, because years of my own ideas and design are in this game.</p>
+<p>What helped:</p>
+<ul>
+<li><strong>Telling people who we are.</strong> Our website now has an About page: a 53-year-old dad from County Down and his twin sons, not a big company. We're also honest that AI tools helped finish the code. Being open first takes the sting out of the accusation.</li>
+<li><strong>Not arguing in the comments.</strong> Reply to real questions. Ignore or delete abuse. An argument only shows the comment to more people.</li>
+<li><strong>Keeping family safe.</strong> The boys are never named or pictured online. Think hard before putting anything personal on a public account.</li>
+<li><strong>Counting what matters.</strong> Views feel good, but wishlists pay. Check which posts actually led to wishlists.</li>
+</ul>
+<h3>Getting help</h3>
+<p>You don't have to do it all alone. Megan joined 3BL_Indie as our social media marketing intern and helped with our posts. Sharing the work makes it easier to post regularly and takes some of the pressure off. If you can, team up with a classmate and swap: you test their game, they help with your devlog.</p>
+<h3>What worked</h3>
+<ul>
+<li><strong>Show the one decision.</strong> The best short clip idea came from a viewer: the same squad meets the same threat twice, once in the wrong formation and once in the right one. Three seconds of that explains the whole game.</li>
+<li><strong>The dog.</strong> A short of Bonnie being patted, seeing off redcoats and played by a second player. People love dogs, and "you can play as the dog" stops the scroll.</li>
+<li><strong>Captions on everything.</strong> Most people watch with the sound off.</li>
+<li><strong>Vertical video for TikTok and Instagram</strong>, made specially, not a cropped trailer.</li>
+<li><strong>Links in the bio.</strong> Links in TikTok captions can't be clicked, so every post says "link in bio". We use Steam's short link, s.team/a/5622490.</li>
+</ul>
+<h3>What didn't work</h3>
+<ul>
+<li><strong>Dropping a bare store link</strong> into Facebook groups. People don't click a link with no reason to.</li>
+<li><strong>Posting without a plan.</strong> Random posts at random times. A weekly plan with a hook for each post works better.</li>
+<li><strong>Starting too late.</strong> Marketing should start the day you have something that looks good, months before launch, not the week before.</li>
+</ul>
+<p><strong>Try it on your game:</strong> start a devlog on itch.io in January and post every two weeks: a GIF, two lines about what changed and one question for your readers. By May you'll have an audience waiting for your release.</p>
+<h2>Chapter 11: Lessons for your itch.io game</h2>
+<p>If you remember one thing from this book: plan small, test early, and be honest about what you're making. Here are the ten lessons that cost me the most to learn.</p>
+<ol>
+<li><strong>Write the one-sentence pitch first</strong> and check every feature against it.</li>
+<li><strong>Build the core mechanic before anything else</strong> and make sure it's fun with grey boxes.</li>
+<li><strong>Scope small, then smaller.</strong> A short game that's finished beats a big one that isn't.</li>
+<li><strong>Playtest with strangers early.</strong> They see what you can't.</li>
+<li><strong>Keep a way back</strong> before every big change: save a copy or use version control.</li>
+<li><strong>Write down every decision and why.</strong> Your evaluation will thank you.</li>
+<li><strong>Never announce a date you don't control.</strong></li>
+<li><strong>Start your store page and your devlog early.</strong> People can't wishlist or follow what they can't find.</li>
+<li><strong>Your cover image matters more than your description.</strong> Most people decide in a second.</li>
+<li><strong>Look after yourself.</strong> Marketing can be brutal. Your worth isn't a comment under a video.</li>
+</ol>
+<h3>Your checklist, December to May</h3>
+<ul>
+<li class="task"><strong>December:</strong> one-sentence pitch, three pillars, USP, competitor research on three games</li>
+<li class="task"><strong>December:</strong> mind map, moodboard, five concept sketches</li>
+<li class="task"><strong>January:</strong> game design document (five pages maximum), Gantt chart, must/should/nice list</li>
+<li class="task"><strong>January:</strong> grey-box prototype of the core mechanic; first devlog post</li>
+<li class="task"><strong>February:</strong> vertical slice (one finished level); first playtest with a test plan</li>
+<li class="task"><strong>February:</strong> fix every A item from the playtest</li>
+<li class="task"><strong>March:</strong> production; itch.io page up as a draft with cover image and screenshots</li>
+<li class="task"><strong>April:</strong> feature freeze (alpha), second playtest, bug fixing (beta)</li>
+<li class="task"><strong>April:</strong> trailer or GIFs, final description and tags</li>
+<li class="task"><strong>May:</strong> release on itch.io, announce it, answer every comment; write your evaluation</li>
+</ul>
+<h2>Gallery: the finished game</h2>
+<p>These are screenshots from the finished game, taken in the game itself for the Steam store page. Compare them with the sketches and plans earlier in the book.</p>
+<figure class=""><img src="img/shot_01.jpg" width="1400" height="595" alt="The hundred charge." loading="lazy"><figcaption>The hundred charge.</figcaption></figure>
+
+<figure class=""><img src="img/shot_02.jpg" width="1400" height="787" alt="Column, Line and Square." loading="lazy"><figcaption>Column, Line and Square.</figcaption></figure>
+
+<figure class=""><img src="img/shot_08.jpg" width="1400" height="787" alt="The Cove Landing." loading="lazy"><figcaption>The Cove Landing.</figcaption></figure>
+
+<figure class=""><img src="img/shot_07.jpg" width="1400" height="787" alt="A redcoat volley." loading="lazy"><figcaption>A redcoat volley.</figcaption></figure>
+
+<figure class=""><img src="img/shot_03.jpg" width="1400" height="787" alt="The boar charges." loading="lazy"><figcaption>The boar charges.</figcaption></figure>
+
+<figure class=""><img src="img/shot_13.jpg" width="1400" height="787" alt="The boar meets the Square." loading="lazy"><figcaption>The boar meets the Square.</figcaption></figure>
+
+<figure class=""><img src="img/shot_15.jpg" width="1400" height="787" alt="Dragoons charge." loading="lazy"><figcaption>Dragoons charge.</figcaption></figure>
+
+<figure class=""><img src="img/shot_16.jpg" width="1400" height="787" alt="Bonnie brings down a dragoon." loading="lazy"><figcaption>Bonnie brings down a dragoon.</figcaption></figure>
+
+<figure class=""><img src="img/shot_04.jpg" width="1400" height="787" alt="A grenade in the Square." loading="lazy"><figcaption>A grenade in the Square.</figcaption></figure>
+
+<figure class=""><img src="img/shot_06.jpg" width="1400" height="787" alt="Manning the gun." loading="lazy"><figcaption>Manning the gun.</figcaption></figure>
+
+<figure class=""><img src="img/shot_09.jpg" width="1400" height="787" alt="Rain on the Cane Road." loading="lazy"><figcaption>Rain on the Cane Road.</figcaption></figure>
+
+<figure class=""><img src="img/shot_14.jpg" width="1400" height="787" alt="The eagle strikes." loading="lazy"><figcaption>The eagle strikes.</figcaption></figure>
+
+<figure class=""><img src="img/shot_05.jpg" width="1400" height="787" alt="The brawler." loading="lazy"><figcaption>The brawler.</figcaption></figure>
+
+<figure class=""><img src="img/shot_11.jpg" width="1400" height="787" alt="Two Player Battle." loading="lazy"><figcaption>Two Player Battle.</figcaption></figure>
+
+<h1>Appendices: templates for your project</h1>
+<p>These are the documents you'll need for your own game, in the order you'll need them. Copy each one into your own project folder, fill it in, and keep every version: your evaluation is much easier when you can show how your plans changed.</p>
+<p>Each template starts with what it's for and when to fill it in. Replace everything in square brackets with your own words. Every template can be downloaded as a Word document, ready to fill in.</p>
+<div class="dlbox"><a class="dl" href="templates/Hold_the_Line_templates.zip" download>Download all 16 templates (Word, zip)</a><a class="dl alt" href="templates/All_templates.docx" download>All in one Word document</a></div>
+
+<table>
+<thead>
+<tr>
+<th>Appendix</th>
+<th>Template</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>One-page pitch</td>
+<td>Week 1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Competitor research</td>
+<td>Week 1 to 2</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Mind map and moodboard checklist</td>
+<td>Week 2</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Game design document</td>
+<td>Weeks 2 to 4</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Feature list</td>
+<td>Week 3</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Weekly schedule</td>
+<td>Week 3, updated weekly</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Risk log</td>
+<td>Week 3, updated weekly</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Decision log</td>
+<td>All project</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Asset and credits log</td>
+<td>All project</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Test plan</td>
+<td>Before each playtest</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Playtest feedback form</td>
+<td>Each playtest</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Bug tracker</td>
+<td>From the first build</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Permission for voices, photos or names</td>
+<td>Before you record or film anyone</td>
+</tr>
+<tr>
+<td>N</td>
+<td>itch.io release checklist</td>
+<td>Last three weeks</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Devlog post</td>
+<td>Every two weeks</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Evaluation</td>
+<td>After release</td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix A: One-page pitch</h2>
+<p class="dlone"><a href="templates/A_One_page_pitch.docx" download>Download Appendix A as a Word document</a></p>
+
+<p><strong>What it's for:</strong> making sure you know what your game is before you build it. If you can't fill this in, you're not ready to start.</p>
+<p><strong>Tip:</strong> read your pitch out loud to someone who hasn't heard of your game. If they can't tell you back what you do in it, rewrite it.</p>
+<div class="form"><h1>[Game title]</h1>
+<p><strong>One sentence:</strong> [Verb-led: "Lead a squad of rebels...", "Build a raft and..."]
+<strong>Genre:</strong> [e.g. top-down puzzle platformer]
+<strong>Platform:</strong> [e.g. Windows, web browser on itch.io]
+<strong>Engine:</strong> [Godot / Unity / Unreal / other]
+<strong>Players:</strong> [1 player / local 2-player]
+<strong>Target player:</strong> [Who is this for? Age, what they already play]</p>
+<p><strong>Core loop (what the player does over and over):</strong>
+1. [ ]
+2. [ ]
+3. [ ]</p>
+<p><strong>Three design pillars (what the game must always be):</strong>
+- [ ]
+- [ ]
+- [ ]</p>
+<p><strong>Unique selling point (the one thing nobody else has):</strong> [ ]
+<strong>Games it's like:</strong> [Game 1] meets [Game 2]
+<strong>How long to finish:</strong> [e.g. 20 minutes, 5 levels]
+<strong>One image idea:</strong> [Describe the picture on your itch.io cover]</p></div>
+
+<h2>Appendix B: Competitor research</h2>
+<p class="dlone"><a href="templates/B_Competitor_research.docx" download>Download Appendix B as a Word document</a></p>
+
+<p><strong>What it's for:</strong> learning from games like yours, so you can copy what works and fix what players complain about.</p>
+<p><strong>How to fill it in:</strong> find three games on itch.io or Steam that are close to your idea. Play each one if you can. Read at least ten comments or reviews for each. Use only real figures you can see on the page, and write down where you found them.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Game 1</th>
+<th>Game 2</th>
+<th>Game 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title and link</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Price</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ratings or reviews (number and score)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>What players praise</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>What players complain about</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>What I'll borrow</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>What I'll do differently</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary (three sentences):</strong> Who buys games like mine? What do they expect? How will mine stand out?</p>
+<h2>Appendix C: Mind map and moodboard checklist</h2>
+<p class="dlone"><a href="templates/C_Mind_map_and_moodboard_checklist.docx" download>Download Appendix C as a Word document</a></p>
+
+<p><strong>What it's for:</strong> getting every idea out of your head (mind map) and deciding how the game looks and feels (moodboard) before you make any art.</p>
+<p><strong>Mind map:</strong></p>
+<ul>
+<li class="task">Game title in the centre</li>
+<li class="task">Five main branches: mechanics, story, look, sound, audience</li>
+<li class="task">At least three ideas on every branch</li>
+<li class="task">Ideas you're cutting crossed out, not rubbed out (it shows your thinking)</li>
+</ul>
+<p><strong>Moodboard:</strong></p>
+<ul>
+<li class="task">8 to 12 reference images, each labelled with where it came from</li>
+<li class="task">A colour palette of 5 to 7 colours</li>
+<li class="task">Five words for the feel of the game (e.g. "tense, dusty, lonely, bright, quick")</li>
+<li class="task">One note on the sound and music style</li>
+<li class="task">Reference images are for inspiration only; they don't go in your game unless you have permission (Appendix I)</li>
+</ul>
+<h2>Appendix D: Game design document</h2>
+<p class="dlone"><a href="templates/D_Game_design_document.docx" download>Download Appendix D as a Word document</a></p>
+
+<p><strong>What it's for:</strong> the rulebook for your game. When you're unsure how something should work, the GDD decides. Keep it to five pages and update it when things change.</p>
+<div class="form"><h1>[Game title]: Game Design Document</h1>
+<p>Version [1.0], [date]</p>
+<h2>1. Overview</h2>
+<p>[Your pitch from Appendix A]</p>
+<h2>2. Core loop</h2>
+<p>[Numbered steps]</p>
+<h2>3. Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keyboard</th>
+<th>Controller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[Move]</td>
+<td>[WASD]</td>
+<td>[Left stick]</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Mechanics</h2>
+<p>[Each mechanic: what it does, when the player uses it, what it's strong and weak against]</p>
+<h2>5. Levels or structure</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>What it teaches</th>
+<th>New thing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>6. Characters and enemies</h2>
+<p>[Name, what they do, how the player beats them]</p>
+<h2>7. Art style</h2>
+<p>[Link to moodboard; palette; camera view]</p>
+<h2>8. Sound and music</h2>
+<p>[Style; where each sound comes from (Appendix I)]</p>
+<h2>9. User interface</h2>
+<p>[Menus, HUD, game over screen; a sketch of each]</p>
+<h2>10. Win and lose</h2>
+<p>[How do you win? How do you lose? What happens next?]</p>
+<h2>Change history</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>What changed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+
+<h2>Appendix E: Feature list</h2>
+<p class="dlone"><a href="templates/E_Feature_list.docx" download>Download Appendix E as a Word document</a></p>
+
+<p><strong>What it's for:</strong> deciding what's in your game and what isn't, before you run out of time.</p>
+<p><strong>How to fill it in:</strong> list every feature you can think of. Then sort them. <strong>Must have</strong> means the game doesn't work without it. <strong>Should have</strong> makes it much better. <strong>Nice to have</strong> gets cut first. Aim for no more than five must-haves.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Must / Should / Nice</th>
+<th>Estimated days</th>
+<th>Done?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[Player movement]</td>
+<td>Must</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Main mechanic]</td>
+<td>Must</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Win and lose screens]</td>
+<td>Must</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Main menu]</td>
+<td>Must</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Sound effects]</td>
+<td>Should</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Second level]</td>
+<td>Should</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Unlockable skins]</td>
+<td>Nice</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule:</strong> if the must-haves add up to more days than you have before the February playtest, your scope is too big. Cut now.</p>
+<h2>Appendix F: Weekly schedule</h2>
+<p class="dlone"><a href="templates/F_Weekly_schedule.docx" download>Download Appendix F as a Word document</a></p>
+
+<p><strong>What it's for:</strong> a simple Gantt chart you can keep up to date. Put the fixed dates in first (playtest, feature freeze, hand-in), then fill the weeks in between from your feature list.</p>
+<p><strong>How to use it:</strong> every week, fill in what you actually did and compare it with the plan. If you're behind two weeks in a row, cut a should-have.</p>
+<table>
+<thead>
+<tr>
+<th>Week starting</th>
+<th>Stage</th>
+<th>Planned</th>
+<th>Actually done</th>
+<th>On track?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[1 Dec]</td>
+<td>Idea and research</td>
+<td>Pitch, competitor research</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[8 Dec]</td>
+<td>Pre-production</td>
+<td>Mind map, moodboard, concept sketches</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[5 Jan]</td>
+<td>Pre-production</td>
+<td>GDD, feature list, this schedule</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[12 Jan]</td>
+<td>Prototype</td>
+<td>Core mechanic in grey boxes</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[26 Jan]</td>
+<td>Vertical slice</td>
+<td>One finished level</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Feb]</td>
+<td>Playtest 1</td>
+<td>Test plan, feedback, fix A items</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Mar]</td>
+<td>Production</td>
+<td>Remaining levels and features; itch.io draft page</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[Apr]</td>
+<td>Feature freeze, playtest 2</td>
+<td>Bug fixing and polish only</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>[May]</td>
+<td>Release</td>
+<td>Publish on itch.io; evaluation</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix G: Risk log</h2>
+<p class="dlone"><a href="templates/G_Risk_log.docx" download>Download Appendix G as a Word document</a></p>
+
+<p><strong>What it's for:</strong> spotting what could go wrong before it does, and deciding now what you'll do if it happens.</p>
+<p><strong>How to fill it in:</strong> <strong>likelihood</strong> and <strong>impact</strong> are each Low, Medium or High. Any risk that's High on both needs a plan this week.</p>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>What I'll do to stop it</th>
+<th>What I'll do if it happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lose my work (laptop breaks, file corrupts)</td>
+<td>Medium</td>
+<td>High</td>
+<td>Save to version control or the college drive every day</td>
+<td>Restore from yesterday's copy</td>
+</tr>
+<tr>
+<td>Main mechanic isn't fun</td>
+<td>Medium</td>
+<td>High</td>
+<td>Prototype and test it in January</td>
+<td>Change the mechanic before building levels</td>
+</tr>
+<tr>
+<td>Run out of time</td>
+<td>High</td>
+<td>High</td>
+<td>Must-haves first; weekly schedule check</td>
+<td>Cut should-haves</td>
+</tr>
+<tr>
+<td>Off sick for a week</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Two weeks of buffer in the schedule</td>
+<td>Use the buffer</td>
+</tr>
+<tr>
+<td>[Your own risk]</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix H: Decision log</h2>
+<p class="dlone"><a href="templates/H_Decision_log.docx" download>Download Appendix H as a Word document</a></p>
+
+<p><strong>What it's for:</strong> remembering why you changed things. Your evaluation needs it, and it stops you arguing with yourself about the same choice twice.</p>
+<p><strong>How to fill it in:</strong> one line every time you change something important: a mechanic, a level, the art style, something you cut.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Decision</th>
+<th>Why</th>
+<th>What it cost or saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[12 Jan]</td>
+<td>[Removed double jump]</td>
+<td>[Playtesters skipped every puzzle with it]</td>
+<td>[Saved 2 days of level redesign]</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix I: Asset and credits log</h2>
+<p class="dlone"><a href="templates/I_Asset_and_credits_log.docx" download>Download Appendix I as a Word document</a></p>
+
+<p><strong>What it's for:</strong> proving you're allowed to use everything in your game, and crediting the people who made it. Every sprite, model, sound, song and font you didn't make yourself goes here, the day you add it.</p>
+<p><strong>What the licences mean:</strong></p>
+<ul>
+<li><strong>Made by me:</strong> your own work. Still log it, so your evaluation shows what you made.</li>
+<li><strong>CC0 (public domain):</strong> free to use, no credit required, but crediting is good manners.</li>
+<li><strong>CC BY:</strong> free to use, but you must credit the creator in the game and on your itch.io page.</li>
+<li><strong>CC BY-NC:</strong> credit required, and no selling. If you charge for your game, you can't use it.</li>
+<li><strong>No licence shown:</strong> you can't use it. Finding it on the internet doesn't mean you're allowed.</li>
+</ul>
+<p><strong>Remember:</strong> AI-generated assets are not allowed in your project. Check that free assets you download weren't made with AI.</p>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Type</th>
+<th>Made by</th>
+<th>Where from (link)</th>
+<th>Licence</th>
+<th>Credit needed?</th>
+<th>Where used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[player.png]</td>
+<td>Sprite</td>
+<td>Me</td>
+<td></td>
+<td>Made by me</td>
+<td>No</td>
+<td>Player</td>
+</tr>
+<tr>
+<td>[jump.wav]</td>
+<td>Sound</td>
+<td>[Creator name]</td>
+<td>[Link]</td>
+<td>[CC0]</td>
+<td>[No]</td>
+<td>[Player jump]</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix J: Test plan</h2>
+<p class="dlone"><a href="templates/J_Test_plan.docx" download>Download Appendix J as a Word document</a></p>
+
+<p><strong>What it's for:</strong> checking every important part of your game works, in the same way every time. Write it before testers arrive, then run it yourself first.</p>
+<p><strong>How to fill it in:</strong> one row per thing that must work. Write the expected result so clearly that anyone could tick it.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Steps</th>
+<th>Expected result</th>
+<th>Pass / Fail</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Game starts</td>
+<td>Open the game</td>
+<td>Main menu appears within 30 seconds</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>New game</td>
+<td>Press Play</td>
+<td>Level 1 loads</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>[Main mechanic]</td>
+<td>[Steps]</td>
+<td>[What should happen]</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lose</td>
+<td>Let the player die</td>
+<td>Game over screen with retry</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Retry</td>
+<td>Press retry</td>
+<td>Level restarts from the beginning</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Win</td>
+<td>Finish the last level</td>
+<td>Win screen appears</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pause and quit</td>
+<td>Press Esc, then Quit</td>
+<td>Game closes without an error</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Settings</td>
+<td>Change volume, restart the game</td>
+<td>Volume is remembered</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Web build</td>
+<td>Play on itch.io in Chrome and Firefox</td>
+<td>Runs at a playable speed</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>[Your own]</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix K: Playtest feedback form</h2>
+<p class="dlone"><a href="templates/K_Playtest_feedback_form.docx" download>Download Appendix K as a Word document</a></p>
+
+<p><strong>What it's for:</strong> collecting honest feedback from testers in a way you can compare. Give one copy to each tester after they play.</p>
+<p><strong>How to run the playtest:</strong> give the tester the game and say nothing about how to play. Watch and write down where they get stuck, but don't help. Then hand them this form.</p>
+<div class="form"><p>Tester: [first name or number only]   Date: [ ]   Build: [version]</p>
+<ol>
+<li>In one sentence, what is this game about?</li>
+<li>What was the most fun moment?</li>
+<li>Where did you get stuck or confused?</li>
+<li>Was anything unfair or annoying?</li>
+<li>Did you find any bugs? What happened?</li>
+<li>How difficult was it? (circle) Too easy / Just right / Too hard</li>
+<li>How likely are you to play it again? (1 to 5)</li>
+<li>If you could change one thing, what would it be?</li>
+<li>Anything else?</li>
+</ol></div>
+
+<p><strong>Afterwards:</strong> sort every note into <strong>A</strong> (stops the game being finished), <strong>B</strong> (bug), <strong>C</strong> (balance or difficulty) or <strong>D</strong> (new idea). Fix every A before you add anything new.</p>
+<h2>Appendix L: Bug tracker</h2>
+<p class="dlone"><a href="templates/L_Bug_tracker.docx" download>Download Appendix L as a Word document</a></p>
+
+<p><strong>What it's for:</strong> one list of every known bug, so nothing gets forgotten and you fix the worst first.</p>
+<p><strong>How to fill it in:</strong> write steps so clear someone else could make the bug happen. Priority A blocks finishing the game; B is a real bug that doesn't block; C is cosmetic.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Bug</th>
+<th>Steps to reproduce</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Fixed in build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>[Player falls through floor]</td>
+<td>[Start level 2, walk left]</td>
+<td>[Player stands on floor]</td>
+<td>[Falls through]</td>
+<td>A</td>
+<td>Open</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix M: Permission for voices, photos or names</h2>
+<p class="dlone"><a href="templates/M_Permission_for_voices_photos_or_names.docx" download>Download Appendix M as a Word document</a></p>
+
+<p><strong>What it's for:</strong> if anyone other than you appears in your game or your marketing (a voice, a face, a name, their artwork), you need their permission in writing first. Forged in Formation's follower voices were recorded only after every speaker had signed a consent form.</p>
+<p><strong>Use the college's official consent form</strong>, and ask your tutor before you record anyone. If the person is under 18, the college's rules on parent or guardian consent apply. Keep a record like this for every person:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What they're contributing</th>
+<th>What they agreed it can be used for</th>
+<th>Credited as</th>
+<th>Form signed (date)</th>
+<th>Form kept where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[ ]</td>
+<td>[Voice for the shopkeeper]</td>
+<td>[In the game and its trailer on itch.io]</td>
+<td>[Full name / first name / not credited]</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Good practice:</strong> say exactly where it will appear, let them choose how they're credited, and remove their work if they change their mind.</p>
+<h2>Appendix N: itch.io release checklist</h2>
+<p class="dlone"><a href="templates/N_itch_io_release_checklist.docx" download>Download Appendix N as a Word document</a></p>
+
+<p><strong>What it's for:</strong> making sure your release goes smoothly. Start this three weeks before your deadline, not the night before.</p>
+<p><strong>Three weeks before:</strong></p>
+<ul>
+<li class="task">itch.io account made and your project page created as a <strong>draft</strong></li>
+<li class="task">Cover image made (itch.io recommends 630 x 500 pixels): readable when small, shows what you do in the game</li>
+<li class="task">3 to 5 screenshots, each showing something different</li>
+<li class="task">A short GIF of the main mechanic</li>
+</ul>
+<p><strong>Two weeks before:</strong></p>
+<ul>
+<li class="task">Short description: first line says what you do in the game</li>
+<li class="task">Controls listed on the page</li>
+<li class="task">Genre, tags and "made with" engine set</li>
+<li class="task">Credits section filled in from Appendix I</li>
+<li class="task">Price decided: free, paid or "name your own price"</li>
+</ul>
+<p><strong>One week before:</strong></p>
+<ul>
+<li class="task">Final build uploaded (web: zipped with index.html at the top level; Windows: zipped folder with the .exe)</li>
+<li class="task">Tested on a different computer from the one you made it on</li>
+<li class="task">Web build tested in two browsers</li>
+<li class="task">Every A and B bug fixed (Appendix L)</li>
+</ul>
+<p><strong>Release day:</strong></p>
+<ul>
+<li class="task">Page set to <strong>public</strong></li>
+<li class="task">Announcement devlog posted (Appendix O)</li>
+<li class="task">Link shared with classmates and your tutor</li>
+<li class="task">Comments checked and answered that evening</li>
+</ul>
+<h2>Appendix O: Devlog post</h2>
+<p class="dlone"><a href="templates/O_Devlog_post.docx" download>Download Appendix O as a Word document</a></p>
+
+<p><strong>What it's for:</strong> building an audience while you work, and a record of your progress for your evaluation. Post on your itch.io page every two weeks.</p>
+<div class="form"><h1>Devlog [number]: [short title, e.g. "The jump finally feels right"]</h1>
+<p>[One GIF or screenshot showing what changed]</p>
+<p><strong>What I did:</strong> [two or three sentences]
+<strong>What went wrong:</strong> [one honest sentence]
+<strong>What's next:</strong> [one sentence]
+<strong>Question for you:</strong> [ask readers one thing, e.g. "Which colour palette do you prefer?"]</p></div>
+
+<p><strong>Tip:</strong> one GIF and five lines is enough. A short post every two weeks beats a long one every two months.</p>
+<h2>Appendix P: Evaluation</h2>
+<p class="dlone"><a href="templates/P_Evaluation.docx" download>Download Appendix P as a Word document</a></p>
+
+<p><strong>What it's for:</strong> reflecting on your project honestly after release. Use evidence: your schedule, decision log, playtest forms, bug tracker and devlogs. Every claim should point to something you can show.</p>
+<div class="form"><h1>Evaluation: [Game title]</h1>
+<h2>1. What I set out to make</h2>
+<p>[Your original pitch and pillars. Did the final game match them?]</p>
+<h2>2. How the project went</h2>
+<p>[Compare your planned schedule with what happened. Where did you fall behind and why?]</p>
+<h2>3. Key decisions</h2>
+<p>[Three decisions from your decision log: what you changed, why, and whether it was right]</p>
+<h2>4. Testing</h2>
+<p>[What playtesters found, what you changed because of it, with before and after evidence]</p>
+<h2>5. Strengths</h2>
+<p>[Two or three things that work well, with evidence: tester quotes, screenshots]</p>
+<h2>6. Weaknesses</h2>
+<p>[Two or three things that don't work as well as you wanted, and why]</p>
+<h2>7. Release and audience</h2>
+<p>[Views, downloads, ratings or comments on itch.io; what you learned from them]</p>
+<h2>8. What I would do differently</h2>
+<p>[Specific changes to how you'd plan, build or test next time]</p>
+<h2>9. Skills I developed</h2>
+<p>[Technical and personal skills, with examples]</p></div>
+
+<h2>Sources</h2>
+<p>Market figures as of the dates in each source, checked 30 November 2026.</p>
+<ul>
+<li><a href="https://www.census.gov/newsroom/facts-for-features/2025/irish-american-heritage.html">US Census Bureau: Irish-American Heritage Month, March 2025</a></li>
+<li><a href="https://www.pewresearch.org/short-reads/2017/03/17/the-fading-of-the-green/">Pew Research Center: The fading of the green</a></li>
+<li><a href="https://gamingbolt.com/?p=578081">GamingBolt: Pikmin 4 has sold 3.33 million units</a></li>
+<li><a href="https://gamingbolt.com/pikmin-4-has-sold-2-61-million-units-since-launch/amp">GamingBolt: Pikmin 4 has sold 2.61 million units since launch</a></li>
+<li><a href="https://www.videogameschronicle.com/news/pikmin-4s-first-week-sales-in-japan-were-more-than-the-previous-three-games-combined">VGC: Pikmin 4's first week sales in Japan</a></li>
+<li><a href="https://steambase.io/apps/589290">Steambase: Holdfast: Nations At War stats</a></li>
+<li><a href="https://levvvel.com/statistics/indie-gaming/">Levvvel: Indie gaming statistics 2026</a></li>
+<li><a href="https://voxbooster.com/blog/indie-game-statistics-2026">Voxbooster: Indie game statistics 2026</a></li>
+<li><a href="https://rec0ded88.com/?p=29989">Steam wishlist conversion statistics (GameDiscoverCo data)</a></li>
+<li><a href="https://partner.steamgames.com/steamdirect">Steamworks: Steam Direct</a></li>
+<li><a href="https://partner.steamgames.com/doc/gettingstarted/appfee">Steamworks: Steam Direct fee</a></li>
+<li><a href="https://partner.steamgames.com/steamdirect/news/app/250820">Steamworks: Steam Direct paperwork timings</a></li>
+<li>Project records: the Forged in Formation design document, changelog, story notes and the playtest feedback file of 18 October 2026</li>
+</ul>
+<h2>Credits</h2>
+<p><strong>Forged in Formation</strong> is made by 3BL_Indie in County Down, Northern Ireland.</p>
+<ul>
+<li><strong>Game design and development:</strong> James Bell</li>
+<li><strong>Playtesting and ideas:</strong> the twin lads, and the Level 3 Games Development students at Belfast Met</li>
+<li><strong>Voice cast:</strong> Nathan Faloon (the Founder), Sarah Leonard (the followers), Fionn Doherty (the redcoats)</li>
+<li><strong>Voiceover director:</strong> Tíarnan Ó Leathlobhair</li>
+<li><strong>Social media marketing intern:</strong> Megan</li>
+<li><strong>Bonnie:</strong> herself</li>
+</ul>
+<p>The voice cast and the volunteers from Level 3 Games Development at Belfast Met are credited in the game.</p>
+<p><strong>This book:</strong> written by James Bell with help from AI tools. Illustrations recreated from the game's own captures; game screenshots from Forged in Formation; real-world references from Wikimedia Commons (public domain). Page-turning by StPageFlip (MIT licence). Templates may be copied and used freely by students.</p>
+<p>© 2026 James Bell / 3BL_Indie</p></template>
+<script src="js/page-flip.browser.js"></script>
+<script>
+(async function(){
+const W=600,H=850;
+await document.fonts.ready;
+await Promise.all(['14.2px Caslon','bold 14px Caslon','italic 14px Caslon','700 25px Cinzel','17px Caveat'].map(f=>document.fonts.load(f)));
+const lbar=document.getElementById('lbar');
+const src=document.getElementById('src').content;
+const measure=document.getElementById('measure');
+const pages=[]; // {el, content, head, chapter}
+let chapter='';
+function newPage(cls){
+  const page=document.createElement('div');page.className='page';
+  const inner=document.createElement('div');inner.className='inner paperbg';page.appendChild(inner);
+  if(cls) inner.classList.add(cls);
+  return {page,inner};
+}
+function contentPage(chap){
+  const p=newPage();
+  const c=document.createElement('div');c.className='content';p.inner.appendChild(c);
+  measure.appendChild(p.page);p.page.style.cssText='position:relative;width:600px;height:850px';
+  p.inner.style.transform='none';
+  const rec={el:p.page,inner:p.inner,content:c,chapter:chap,kind:'content'};
+  pages.push(rec);return rec;
+}
+const fits=c=>{if(c.scrollHeight>c.clientHeight+1)return false;const l=c.lastElementChild;return !l||(l.offsetTop+l.offsetHeight)<=c.clientHeight-5;};
+// split a node that doesn't fit: returns remainder node or null
+function splitInto(node,cur){
+  const tag=node.tagName;
+  if(tag==='TABLE'){
+    const head=node.querySelector('thead');const rows=[...node.querySelectorAll('tbody tr')];
+    const t=node.cloneNode(false);if(head)t.appendChild(head.cloneNode(true));const tb=document.createElement('tbody');t.appendChild(tb);
+    cur.appendChild(t);let i=0;
+    for(;i<rows.length;i++){tb.appendChild(rows[i].cloneNode(true));if(!fits(cur)){tb.lastChild.remove();break;}}
+    if(i===0){t.remove();return node;}
+    if(i>=rows.length)return null;
+    const rest=node.cloneNode(false);if(head)rest.appendChild(head.cloneNode(true));const rb=document.createElement('tbody');rows.slice(i).forEach(r=>rb.appendChild(r.cloneNode(true)));rest.appendChild(rb);return rest;
+  }
+  if(tag==='UL'||tag==='OL'){
+    const items=[...node.children];const l=node.cloneNode(false);cur.appendChild(l);let i=0;
+    const start=+(node.getAttribute('start')||1);
+    for(;i<items.length;i++){l.appendChild(items[i].cloneNode(true));if(!fits(cur)){l.lastChild.remove();break;}}
+    if(i===0){l.remove();return node;}
+    if(i>=items.length)return null;
+    const rest=node.cloneNode(false);items.slice(i).forEach(x=>rest.appendChild(x.cloneNode(true)));if(tag==='OL')rest.setAttribute('start',start+i);return rest;
+  }
+  if(tag==='DIV'&&node.classList.contains('form')){
+    const kids=[...node.children];const d=node.cloneNode(false);cur.appendChild(d);let i=0;
+    for(;i<kids.length;i++){d.appendChild(kids[i].cloneNode(true));if(!fits(cur)){d.lastChild.remove();break;}}
+    if(i===0){d.remove();return node;}
+    if(i>=kids.length)return null;
+    const rest=node.cloneNode(false);kids.slice(i).forEach(k=>rest.appendChild(k.cloneNode(true)));return rest;
+  }
+  if(tag==='PRE'){
+    const lines=node.textContent.replace(/\n$/,'').split('\n');const p=node.cloneNode(false);cur.appendChild(p);let i=0;
+    for(;i<lines.length;i++){p.textContent=lines.slice(0,i+1).join('\n');if(!fits(cur)){break;}}
+    if(i<3){p.remove();return node;}
+    p.textContent=lines.slice(0,i).join('\n');if(i>=lines.length)return null;
+    const rest=node.cloneNode(false);rest.textContent=lines.slice(i).join('\n');return rest;
+  }
+  if(tag==='P'&&!node.querySelector('img')){
+    const words=node.innerHTML.split(/(?<=\s)/);const p=node.cloneNode(false);cur.appendChild(p);
+    let lo=0,hi=words.length;
+    while(lo<hi){const m=(lo+hi+1)>>1;p.innerHTML=words.slice(0,m).join('');if(fits(cur))lo=m;else hi=m-1;}
+    if(lo<8){p.remove();return node;}
+    p.innerHTML=words.slice(0,lo).join('');p.style.textAlignLast='justify';
+    const rest=node.cloneNode(false);rest.innerHTML=words.slice(lo).join('');rest.classList.add('cont');return rest;
+  }
+  return node;
+}
+// group source into sections at h1/h2
+const nodes=[...src.childNodes].filter(n=>n.nodeType===1);
+const sections=[];
+for(const n of nodes){if(n.tagName==='H1'||n.tagName==='H2'||!sections.length)sections.push([]);sections[sections.length-1].push(n);}
+const tocEntries=[];
+for(let si=0;si<sections.length;si++){
+  const sec=sections[si];const h=sec[0];
+  if(h.tagName==='H1'){ // part title page
+    const p=newPage();p.inner.innerHTML=`<div class="parttitle"><div class="pt">${h.textContent.split(':')[0]}</div><div class="ps">${(h.textContent.split(':')[1]||'').trim()}</div></div>`;
+    measure.appendChild(p.page);pages.push({el:p.page,inner:p.inner,kind:'part',chapter:h.textContent});
+    tocEntries.push({title:h.textContent,page:pages.length-1,part:true});
+    sec.shift(); if(!sec.length)continue;
+  }
+  let title=h.tagName==='H2'?h.textContent:chapter;
+  const m=title.match(/^(Chapter \d+|Appendix [A-P]):\s*(.*)$/);
+  const short=m?m[2]:title; chapter=m?(m[1]+' · '+m[2]):title;
+  let cur=contentPage(chapter);cur.first=true;
+  if(h.tagName==='H2'){tocEntries.push({title:h.textContent,page:pages.length-1,sub:title.startsWith('Appendix')});}
+  const queue=sec.map(n=>n.cloneNode(true));
+  queue.forEach(q=>q.querySelectorAll&&q.querySelectorAll('figure img[width]').forEach(im=>{
+    const w=+im.getAttribute('width'),h=+im.getAttribute('height');const maxH=im.closest('figure').classList.contains('tall')?610:520;
+    const k=Math.min(490/w,maxH/h,1);im.style.width=Math.round(w*k)+'px';im.style.height=Math.round(h*k)+'px';}));
+  if(queue[0].tagName==='H2'){
+    const h2=queue[0];
+    if(m){h2.innerHTML=`<span class="num">${m[1]}</span>${m[2]}`;}
+    if(title.startsWith('Appendix'))h2.classList.add('small');
+  }
+  while(queue.length){
+    let n=queue.shift();
+    cur.content.appendChild(n);
+    if(fits(cur.content))continue;
+    n.remove();
+    const empty=cur.content.children.length===0||(cur.content.children.length===1&&/^H[234]$/.test(cur.content.children[0].tagName));
+    let rest=splitInto(n,cur.content);
+    if(rest===n&&n.tagName==='FIGURE'&&!empty){ // shrink a picture into the space left, if it stays big enough
+      const im=n.querySelector('img');const last=cur.content.lastElementChild;
+      const used=last?last.offsetTop+last.offsetHeight:0;const avail=cur.content.clientHeight-5-used-58;
+      const h0=parseFloat(im.style.height||0),w0=parseFloat(im.style.width||0);
+      if(h0&&avail>=h0*0.62){const k=avail/h0;im.style.height=Math.floor(h0*k)+'px';im.style.width=Math.floor(w0*k)+'px';
+        cur.content.appendChild(n);if(fits(cur.content))continue;n.remove();im.style.height=h0+'px';im.style.width=w0+'px';}
+    }
+    if(rest===n){ // couldn't split
+      if(empty){cur.content.appendChild(n);n.style.maxHeight='100%';continue;} // force
+      // avoid orphan heading at bottom
+      const last=cur.content.lastElementChild;
+      const carry=[];if(last&&/^H[34]$/.test(last.tagName)){carry.push(last);last.remove();}
+      cur=contentPage(chapter);carry.forEach(c=>cur.content.appendChild(c));queue.unshift(n);continue;
+    }
+    if(rest){cur=contentPage(chapter);queue.unshift(rest);}
+  }
+  lbar.style.width=Math.round(100*(si+1)/sections.length)+'%';
+  await new Promise(r=>setTimeout(r,0));
+}
+// front matter
+const front=[];
+function fm(html,cls,extra){const p=newPage(cls);p.inner.innerHTML=html;if(extra)p.page.classList.add(...extra.split(' '));return {el:p.page,inner:p.inner,kind:'front'};}
+front.push(fm(`<img class="bg" src="img/cover.jpg" alt=""><div class="shade"></div><div class="frame"></div>
+ <div class="title"><div class="kicker">THE MAKING OF FORGED IN FORMATION</div><h1>HOLD<br>THE LINE</h1><div class="rule"></div>
+ <div class="sub">How we made an indie game,<br>from a notebook to Steam</div><div class="blurb" style="margin-top:14px">A guide for students who are making their own</div></div>
+ <div class="author"><div class="name">JAMES BELL</div><img src="img/3bl_logo.png" alt="3BL_Indie"></div>`,'','cover'));
+front.push(fm('','','end'));
+front.push(fm(`<div class="titlepage"><div class="t1">HOLD THE LINE</div><div class="t2">The Making of Forged in Formation</div><div class="orn"></div><div class="t3">JAMES BELL</div><div class="t4">3BL_Indie &middot; County Down, Northern Ireland</div></div>`));
+front.push(fm(`<div class="content imprint" style="top:420px"><p><b>Hold the Line: The Making of Forged in Formation</b><br>First published online 2026 at gamesdevni.site/book</p>
+<p>&copy; 2026 James Bell / 3BL_Indie. Written as a teaching aid for Level 3 games development students. The templates in the appendices may be copied and used freely.</p>
+<p>The sketches, plans and moodboards were recreated for this book from the game's own captures and are labelled as such; they are not the original 2024 drawings. Screenshots are from the finished game. Historical prints are in the public domain, from Wikimedia Commons.</p>
+<p>This book was put together with help from AI tools, and AI coding tools helped finish the game. Students may not use AI on their own projects.</p>
+<p>For Dad, Eddie Bell, who told me the stories of 1798.</p></div>`));
+// contents: two pages
+const tocNeeds2=tocEntries.length>26;
+const tocPages=[fm('<div class="content toc"><h2 class="small">Contents</h2><ol id="toc1"></ol></div>'),fm('<div class="content toc"><ol id="toc2" style="margin-top:6px"></ol></div>')];
+front.push(...(tocNeeds2?tocPages:[tocPages[0]]));
+const all=[...front,...pages];
+const offset=front.length;
+
+
+// back
+const backs=[];
+if((all.length+2)%2) backs.push(fm('','','end'));
+backs.push(fm('','','end'));
+backs.push(fm(`<img class="bg" src="img/back.jpg" alt=""><div class="shade" style="background:linear-gradient(180deg,rgba(10,7,4,.95),rgba(10,7,4,.8) 55%,rgba(10,7,4,.35) 80%,rgba(10,7,4,.7))"></div><div class="frame"></div>
+ <div class="text"><h3>A dad, his twin lads, and a rebellion nobody taught us</h3>
+ <p>Forged in Formation began with my father's stories of 1798, sat in a notebook for two years, and was built in twelve weeks around a full-time teaching job.</p>
+ <p>This is the whole story, honestly told: the research, the sketches, the plans that slipped, the playtest that broke Level 8, the tax forms that held up Steam, and the comments that called it slop.</p>
+ <p>Every chapter ends with a task for your own game, and sixteen templates take you from a one-page pitch to your release on itch.io.</p>
+ <p class="quote">"Plan small, test early, and be honest about what you're making."</p></div>
+ <div class="url">GAMESDEVNI.SITE/BOOK</div>`,'','cover back'));
+const book=[...all,...backs];
+// numbering, headers
+book.forEach((rec,i)=>{
+  rec.el.classList.add(i%2?'left':'right');
+  if(rec.kind==='content'){
+    const n=i-offset+1;
+    const head=document.createElement('div');head.className='runhead';
+    head.innerHTML=i%2?`<span>${n}</span><span>Hold the Line</span>`:`<span>${rec.chapter}</span><span>${n}</span>`;
+    if(!rec.first)rec.inner.appendChild(head);
+    const f=document.createElement('div');f.className='folio';f.textContent=n;if(rec.first)rec.inner.appendChild(f);
+  }
+});
+// fill toc
+const lists=[tocPages[0].inner.querySelector('ol'),tocPages[1].inner.querySelector('ol')];
+
+let li=0;
+tocEntries.forEach((e,k)=>{
+  const item=document.createElement('li');if(e.sub)item.className='sub';
+  const pg=e.page+1;
+  item.innerHTML=`<span>${e.part?'<b>'+e.title.split(':')[0]+'</b>':e.title}</span><span class="dots"></span><span>${pg}</span>`;
+  item.dataset.go=e.page+offset;
+  lists[li].appendChild(item);
+  if(tocNeeds2&&li===0 && lists[0].parentElement.scrollHeight>lists[0].parentElement.clientHeight){lists[0].lastChild.remove();li=1;lists[1].appendChild(item);}
+});
+
+measure.innerHTML='';
+const bookEl=document.getElementById('book');
+book.forEach(r=>{r.el.style.cssText='';r.inner.style.transform='';bookEl.appendChild(r.el);
+  if(r.el.classList.contains('cover')){r.el.dataset.density='hard';r.el.classList.add('cover');}
+  if(r.el.classList.contains('end'))r.el.dataset.density='hard';});
+function fitBox(){const st=document.getElementById('stage');const aw=st.clientWidth-24,ah=st.clientHeight-24;const portrait=aw<760;
+  const pw=Math.min(ah*W/H,portrait?aw:aw/2);bookEl.style.width=(portrait?pw:pw*2)+'px';bookEl.style.height=(pw*H/W)+'px';}
+fitBox();
+const pf=new St.PageFlip(bookEl,{width:W,height:H,size:'stretch',minWidth:280,maxWidth:1100,minHeight:396,maxHeight:1556,maxShadowOpacity:.45,showCover:true,mobileScrollSupport:false,usePortrait:true,drawShadow:true,flippingTime:850});
+pf.loadFromHTML(bookEl.querySelectorAll('.page'));
+const scale=()=>{const p=bookEl.querySelector('.page');if(p&&p.clientWidth)document.documentElement.style.setProperty('--s',p.clientWidth/W);};
+const where=document.getElementById('where');
+function upd(){scale();const i=pf.getCurrentPageIndex();const rec=book[i];
+  where.textContent=(rec&&rec.kind==='content')?rec.chapter:(i===0?'Hold the Line':'Hold the Line');
+  history.replaceState(null,'','#p='+(i+1));}
+pf.on('flip',upd);pf.on('changeOrientation',()=>setTimeout(scale,50));pf.on('changeState',scale);
+window.addEventListener('resize',()=>{fitBox();pf.update();setTimeout(scale,80);});
+setTimeout(scale,30);
+document.getElementById('prev').onclick=()=>pf.flipPrev();
+document.getElementById('next').onclick=()=>pf.flipNext();
+document.getElementById('toc').onclick=()=>pf.flip(offset-2>0?offset-2:3);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();setTimeout(scale,300);};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
+bookEl.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();e.stopPropagation();pf.flip(+t.dataset.go);}},true);
+const m=location.hash.match(/p=(\d+)/);if(m)setTimeout(()=>pf.turnToPage(Math.min(+m[1]-1,book.length-1)),50);
+document.getElementById('loading').remove();
+setTimeout(()=>{const h=document.getElementById('hint');if(h)h.style.opacity=0;},6000);
+window.__book={pf,count:book.length,over:book.filter(r=>r.content&&r.content.scrollHeight>r.content.clientHeight+2).map(r=>book.indexOf(r))};
+})();
+</script>
+</body>
+</html>

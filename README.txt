@@ -1,5 +1,13 @@
 3BL_Indie - Forged in Formation website (rebuilt 1 October 2026; the studio is 3BL_Indie from 18 October 2026)
 
+MAKING-OF BOOK (added 30 November 2026): book/ is "Hold the Line: The Making of
+Forged in Formation", a page-turning web book for students (gamesdevni.site/book).
+book/index.html holds the whole text and paginates it in the browser (StPageFlip,
+js/page-flip.browser.js, MIT); pictures in book/img, the game's fonts in book/fonts,
+and 16 Word templates plus a zip in book/templates. The source of the text is the
+Claude doc of the same name; the book is rebuilt from it, so edit there first.
+Linked from the About page ("Read the making-of book") and its footer.
+
 ABOUT PAGE (added 27 November 2026): about.html says who makes the games:
 James, a 53-year-old dad from County Down, and his twin sons, aged 13 (the
 boys are not named or pictured, on purpose). It has a short "How we make
