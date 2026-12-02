@@ -66,6 +66,16 @@ h1{font-family:Racing,Impact,sans-serif;font-weight:normal;font-size:clamp(58px,
 .btn b{font-family:Pixel,monospace;font-size:14px;font-weight:normal;color:var(--gold)}
 .btn small{font-size:19px;color:var(--dim)}
 .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--red)}
+.updated{font-size:20px;background:rgba(0,0,0,.08);padding:8px 12px;margin-top:14px!important}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.worlds figure{margin:0}
+.worlds img{border:4px solid var(--cream);box-shadow:8px 8px 0 #000;aspect-ratio:16/9;object-fit:cover;width:100%}
+.worlds h3{font-family:Racing,Impact,sans-serif;font-weight:normal;font-size:30px;margin:14px 0 4px;color:var(--lava2);line-height:1}
+.worlds p{margin:0;color:var(--dim);font-size:21px}
+.fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 26px;margin:0;padding:0;list-style:none}
+.fun li{padding-left:28px;position:relative}
+.fun li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:var(--gold);box-shadow:3px 3px 0 var(--red)}
+.fun b{color:var(--cream)}
 .btn.soon{background:#3b2f57;box-shadow:5px 5px 0 #000;pointer-events:none}
 .btn.soon b{color:var(--dim)}
 
@@ -99,7 +109,7 @@ code{font-family:Pixel,monospace;font-size:10px;background:#000;color:var(--crea
 footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){
   body{font-size:21px}
-  .cols,.watch{grid-template-columns:1fr}
+  .cols,.watch,.worlds{grid-template-columns:1fr}
   .tag{padding:26px 20px 24px 48px}
   .btn{min-width:0;flex:1 1 100%}
 }
@@ -121,6 +131,8 @@ footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:va
       <li>Up to 20 players</li>
       <li>Bots fill empty seats</li>
       <li>Steal Santa's Presents mode</li>
+      <li>Two maps</li>
+      <li>Hall of Fame</li>
       <li>Windows and Linux</li>
       <li>No install</li>
     </ul>
@@ -130,12 +142,29 @@ footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:va
   <div class="tag" id="download">
     <h2>Unwrap it</h2>
     <p>One program, nothing to install: unzip it and double-click. Free, from us to you.</p>
+    <p class="updated"><strong>Updated 2 December:</strong> new menu, a second map (Sky Islands), ragdoll knock-offs, a crown for the leader, a full score table and match report, and Christmas mode switches itself on. Got the first version? Download it again.</p>
     <div class="dl">
-      <a class="btn" href="downloads/VoxelJoust_Windows.zip" download><b>Windows</b><small>64-bit · zip · 36 MB</small></a>
-      <a class="btn" href="downloads/VoxelJoust_Linux.tar.gz" download><b>Linux</b><small>64-bit · tar.gz · 29 MB</small></a>
+      <a class="btn" href="downloads/VoxelJoust_Windows.zip?v=2" download><b>Windows</b><small>64-bit · zip · 36 MB</small></a>
+      <a class="btn" href="downloads/VoxelJoust_Linux.tar.gz?v=2" download><b>Linux</b><small>64-bit · tar.gz · 29 MB</small></a>
       <span class="btn soon" aria-disabled="true"><b>Android</b><small>on its way</small></span>
     </div>
   </div>
+
+  <section aria-labelledby="h-worlds">
+    <h2 class="sec" id="h-worlds">Two worlds</h2>
+    <div class="worlds">
+      <figure>
+        <img src="img/santa-raid.jpg" width="1600" height="900" loading="lazy" alt="Knights in Santa hats flying over a lava pit inside a dark voxel cavern, with Santa's sleigh passing and a Christmas tree on a snowy ledge">
+        <h3>Magma Cavern</h3>
+        <p>Ledges over a glowing lava pit. Skim too low and the Lava Troll grabs you.</p>
+      </figure>
+      <figure>
+        <img src="img/sky-islands.jpg" width="1600" height="900" loading="lazy" alt="Floating voxel islands with grass, trees and waterfalls pouring into a sea of cloud, with tall rock spires fading into the haze">
+        <h3>Sky Islands</h3>
+        <p>Outdoors, high above the clouds: floating islands, hanging vines and waterfalls. Fall through the clouds and you're out.</p>
+      </figure>
+    </div>
+  </section>
 
   <section aria-labelledby="h-modes">
     <h2 class="sec" id="h-modes">Four ways to play</h2>
@@ -159,6 +188,20 @@ footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:va
     </div>
   </section>
 
+  <section aria-labelledby="h-fun">
+    <h2 class="sec" id="h-fun">The fun bits</h2>
+    <ul class="fun">
+      <li><b>OOF!</b> Knocked-off knights go flying off their mounts as ragdolls, and anything that lands in the lava burns up.</li>
+      <li><b>The crown.</b> Whoever's winning wears it. Knock them off for a 300-point bounty.</li>
+      <li><b>Prizes.</b> Golden eggs, shields and turbo wings drop onto the ledges.</li>
+      <li><b>Rampages.</b> Three knock-offs in a row, and ending someone else's pays a bonus.</li>
+      <li><b>Slow-motion finish</b>, then a full match report with an MVP and prizes like Kingslayer, Egg Thief and Lava Magnet.</li>
+      <li><b>Hall of Fame.</b> The host's computer keeps everyone's wins, shown in the lobby.</li>
+      <li><b>Score table.</b> Hold Tab any time to see where everyone stands.</li>
+      <li><b>Christmas mode</b> switches itself on from 1 December to Twelfth Night: snow, Santa hats and a tree.</li>
+    </ul>
+  </section>
+
   <section aria-labelledby="h-how">
     <h2 class="sec" id="h-how">How to play</h2>
     <div class="cols">
@@ -170,6 +213,7 @@ footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:va
           <li>Skim the lava too long and the Lava Troll grabs you. Mash flap to break free.</li>
           <li>Prizes drop onto the ledges: golden eggs, shields and turbo wings.</li>
           <li>Three knock-offs in a row is a rampage. End someone else's for a bonus.</li>
+          <li>Don't like the coloured target squares? Switch off "Target brackets" in the menu.</li>
         </ul>
       </div>
       <table>
@@ -178,6 +222,7 @@ footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:va
           <tr><td>Flap</td><td><kbd>Space</kbd></td><td><kbd>A</kbd> / <kbd>RB</kbd> / <kbd>RT</kbd></td></tr>
           <tr><td>Bank left / right</td><td><kbd>A</kbd> <kbd>D</kbd> or arrows</td><td>Left stick</td></tr>
           <tr><td>Faster / slower</td><td><kbd>W</kbd> <kbd>S</kbd> or arrows</td><td>Left stick</td></tr>
+          <tr><td>Score table (hold)</td><td><kbd>Tab</kbd></td><td><kbd>Back</kbd></td></tr>
           <tr><td>Leave the match</td><td><kbd>Esc</kbd></td><td>&nbsp;</td></tr>
         </tbody>
       </table>
@@ -190,7 +235,8 @@ footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:va
       <ul class="plain">
         <li>One computer presses <strong>Host Game</strong>. Everyone else on the same network sees the game appear in their list and double-clicks it. No typing in addresses.</li>
         <li>Up to 20 players. Not enough people? Bots fill the arena up to however many riders you choose in the lobby.</li>
-        <li>Tick <strong>Christmas theme</strong> in the lobby for snow, snowy ledges and Santa hats in any mode.</li>
+        <li>Pick the map in the lobby: <strong>Magma Cavern</strong> or <strong>Sky Islands</strong>.</li>
+        <li>Christmas mode is on by itself until 6 January. The host can untick it in the lobby.</li>
         <li>Playing on your own? Host a game, add bots, and press Start.</li>
       </ul>
       <div>
@@ -213,8 +259,12 @@ footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:va
           <figcaption>Santa's been robbed. Grab a present before someone else does.</figcaption>
         </figure>
         <figure>
-          <img src="img/rampage.jpg" width="1600" height="900" loading="lazy" alt="A crowded free-for-all with coloured target brackets around rival knights and a message saying a rampage has been ended for a bonus">
-          <figcaption>Twenty knights, one lava pit, and the higher lance wins.</figcaption>
+          <img src="img/match-report.jpg" width="1600" height="900" loading="lazy" alt="The match report: the winner's name in big gold letters, a table of every knight's score, knock-offs, eggs, falls, streak and prizes, and a list of prizes awarded">
+          <figcaption>Every match ends with a report and a prize-giving.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/menu.jpg" width="1600" height="900" loading="lazy" alt="The game's menu: a big gold Voxel Joust title, name and mount pickers, a Host a Game button, and a Hall of Fame panel over the lava cavern">
+          <figcaption>Host a game and your friends' computers find it on their own.</figcaption>
         </figure>
       </div>
     </div>
@@ -222,7 +272,7 @@ footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:va
 
   <section aria-labelledby="h-made">
     <h2 class="sec" id="h-made">Made in County Down</h2>
-    <p class="note" style="margin-top:0">Made by 3BL in Godot. Every mount, ledge and snowflake is built from cubes in code, and the music and sound effects are original chiptune made the same way. The Christmas tune is our own take on Jingle Bells. Thanks for following us this year, and Happy Christmas.</p>
+    <p class="note" style="margin-top:0">Made by 3BL in Godot. Every mount, ledge and snowflake is built from cubes in code, and the music, sound effects and the knights' "oof" are made the same way. The Christmas tune is our own take on Jingle Bells. Thanks for following us this year, and Happy Christmas.</p>
   </section>
 </main>
 

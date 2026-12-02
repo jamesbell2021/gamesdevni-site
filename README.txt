@@ -95,6 +95,11 @@ exported from the game repo (Project > Export, presets "Windows Desktop" and
 Android button says "on its way": when there's an APK, put it in downloads/
 and turn that <span class="btn soon"> into a link. Pictures in voxel-joust/img/
 are real game frames; img/voxel-joust-30s.mp4 is the TikTok clip at 720x1280.
+Updated 2 December 2026 (second version: new menu, Sky Islands map, ragdolls,
+crown, score table and match report): downloads replaced, an "Updated" note
+on the gift tag, and new "Two worlds" and "The fun bits" sections. The
+download links carry ?v=2 so browsers fetch the new files; bump it on the
+next update.
 The downloads have no closing date. The front-page card goes when the
 Christmas section comes down on 7 January; to keep the game on the site
 after that, add it to games.html. To remove it, delete the card and the
