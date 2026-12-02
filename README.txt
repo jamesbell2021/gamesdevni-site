@@ -82,6 +82,24 @@ on a phone held sideways; Full screen button; best score kept in the
 browser. Card #xmas-lava on the front page, picture lava-raid/lava-raid.jpg.
 Nothing to download, so it has no closing date of its own.
 
+VOXEL JOUST (added 2 December 2026): the fourth free Christmas present (card
+#xmas-joust, "Present no. 4 · for your LAN party", after Lava Raid in the
+Christmas section; the section's eyebrow and intro now say four presents).
+A 3D voxel take on Joust for up to 20 players on a home network, bots to fill
+seats, and a Steal Santa's Presents mode (game repo jamesbell2021/joust-, Godot
+4.5). Its own page is voxel-joust/index.html (fonts copied from
+christmas-day-party/ so it stands alone). Downloads in voxel-joust/downloads/:
+VoxelJoust_Windows.zip (36 MB, one .exe) and VoxelJoust_Linux.tar.gz (29 MB),
+exported from the game repo (Project > Export, presets "Windows Desktop" and
+"Linux"); to update, export again and replace these two files. The page's
+Android button says "on its way": when there's an APK, put it in downloads/
+and turn that <span class="btn soon"> into a link. Pictures in voxel-joust/img/
+are real game frames; img/voxel-joust-30s.mp4 is the TikTok clip at 720x1280.
+The downloads have no closing date. The front-page card goes when the
+Christmas section comes down on 7 January; to keep the game on the site
+after that, add it to games.html. To remove it, delete the card and the
+voxel-joust/ folder.
+
 CHRISTMAS DAY PARTY (added 18 November 2026): the second Christmas present, the
 family game show (repo jamesbell2021/family-game-night). Its own page is
 christmas-day-party/index.html, styled as a 1980s Christmas TV listing. The

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voxel Joust · a Christmas present from 3BL</title>
+<meta name="description" content="A free 3D voxel take on the arcade classic Joust. Up to 20 players on your home network, bots to fill the empty seats, and a Christmas mode where you rob Santa's sleigh. Windows and Linux.">
+<meta property="og:title" content="Voxel Joust · a Christmas present from 3BL">
+<meta property="og:description" content="Knights on flying mounts over a lava pit. The higher lance wins. Up to 20 players on your home network, and you can rob Santa. Free.">
+<meta property="og:image" content="https://gamesdevni.site/voxel-joust/img/santa-raid.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 11'%3E%3Cg fill='%23FF8C2B'%3E%3Crect x='1' y='2' width='3' height='2'/%3E%3Crect x='0' y='4' width='5' height='2'/%3E%3Crect x='1' y='6' width='3' height='2'/%3E%3Crect x='1' y='8' width='1' height='2'/%3E%3Crect x='3' y='8' width='1' height='2'/%3E%3Crect x='0' y='10' width='2' height='1'/%3E%3Crect x='3' y='10' width='2' height='1'/%3E%3Crect x='9' y='0' width='3' height='2'/%3E%3Crect x='7' y='2' width='7' height='4'/%3E%3Crect x='8' y='6' width='5' height='1'/%3E%3Crect x='8' y='7' width='2' height='3'/%3E%3Crect x='11' y='7' width='2' height='3'/%3E%3Crect x='7' y='10' width='3' height='1'/%3E%3Crect x='11' y='10' width='3' height='1'/%3E%3Crect x='17' y='2' width='3' height='2'/%3E%3Crect x='16' y='4' width='5' height='2'/%3E%3Crect x='17' y='6' width='3' height='2'/%3E%3Crect x='17' y='8' width='1' height='2'/%3E%3Crect x='19' y='8' width='1' height='2'/%3E%3Crect x='16' y='10' width='2' height='1'/%3E%3Crect x='19' y='10' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* Voxel Joust download page. Fonts (SIL Open Font Licence): Racing Sans One,
+   Press Start 2P, VT323, copied from christmas-day-party/ so this page stands alone. */
+@font-face{font-family:Racing;src:url(fonts/RacingSansOne.woff) format('woff');font-display:swap}
+@font-face{font-family:Pixel;src:url(fonts/PressStart2P.woff) format('woff');font-display:swap}
+@font-face{font-family:Term;src:url(fonts/VT323.woff) format('woff');font-display:swap}
+:root{
+  --ink:#0b0716; --panel:#170f2a; --cream:#f7efd9; --dim:#cbbfe0;
+  --lava:#ff7a1a; --lava2:#ffb63a; --red:#e0262e; --green:#1f9e4f; --gold:#ffcf2e; --cyan:#38d6e8; --blue:#6f7cff;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;color:var(--cream);font-family:Term,ui-monospace,monospace;font-size:23px;line-height:1.35;
+  background:var(--ink) linear-gradient(180deg,#0b0716 0,#140b2a 55%,#2a0d10 100%) fixed}
+/* Gentle voxel snowfall, drawn in CSS; switched off for reduced motion */
+body::before{content:"";position:fixed;inset:-50% 0 0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    radial-gradient(circle,#fff 0 1.2px,transparent 1.6px) 0 0/90px 90px,
+    radial-gradient(circle,#dfe6ff 0 1px,transparent 1.4px) 40px 30px/140px 140px;
+  animation:snow 18s linear infinite}
+@keyframes snow{to{transform:translateY(50%)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+main,nav,footer{position:relative;z-index:1}
+a{color:var(--gold)}
+img,video{max-width:100%;height:auto;display:block}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.pixel{font-family:Pixel,monospace;text-transform:uppercase;letter-spacing:.04em}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-size:20px}
+nav a{text-decoration:none;color:var(--dim)}
+nav a:hover{color:var(--gold)}
+nav span{font-family:Pixel,monospace;font-size:11px;color:var(--dim)}
+
+/* ---- Hero ---- */
+.hero{margin:10px 0 40px}
+.gift{font-family:Pixel,monospace;font-size:12px;color:var(--lava2);margin:0 0 14px;text-transform:uppercase}
+h1{font-family:Racing,Impact,sans-serif;font-weight:normal;font-size:clamp(58px,11vw,128px);line-height:.86;margin:0;
+  background:linear-gradient(180deg,#fff6c2 0,var(--gold) 40%,var(--lava) 62%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:2px var(--ink);filter:drop-shadow(6px 6px 0 #000)}
+.strap{font-size:clamp(25px,3vw,31px);line-height:1.2;margin:18px 0 0;max-width:40ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px;padding:0;list-style:none}
+.facts li{font-family:Pixel,monospace;font-size:10px;text-transform:uppercase;padding:8px 10px;background:var(--panel);color:var(--cream);border:2px solid #2d2150}
+.facts li:nth-child(4n+1){background:var(--red);border-color:var(--red)}
+.facts li:nth-child(4n+2){background:var(--green);border-color:var(--green)}
+.facts li:nth-child(4n+3){background:#7b4fd6;border-color:#7b4fd6}
+.shot{border:5px solid var(--cream);box-shadow:14px 14px 0 #000;aspect-ratio:16/9;object-fit:cover;width:100%}
+
+/* ---- Gift tag with the downloads ---- */
+.tag{position:relative;background:var(--gold);color:var(--ink);padding:30px 30px 28px 60px;margin:0 0 54px;box-shadow:10px 10px 0 #000;
+  clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%)}
+.tag::before{content:"";position:absolute;left:22px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--ink)}
+.tag h2{font-family:Racing,Impact,sans-serif;font-weight:normal;font-size:clamp(34px,5vw,48px);margin:0;color:var(--red);line-height:1}
+.tag p{margin:10px 0 0;color:#3a2a10}
+.dl{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.btn{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;background:var(--ink);color:var(--cream);padding:14px 20px 12px;box-shadow:5px 5px 0 var(--red);min-width:230px}
+.btn b{font-family:Pixel,monospace;font-size:14px;font-weight:normal;color:var(--gold)}
+.btn small{font-size:19px;color:var(--dim)}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--red)}
+.btn.soon{background:#3b2f57;box-shadow:5px 5px 0 #000;pointer-events:none}
+.btn.soon b{color:var(--dim)}
+
+/* ---- Sections ---- */
+section{margin:0 0 56px}
+h2.sec{font-family:Pixel,monospace;font-weight:normal;font-size:clamp(16px,2.2vw,20px);text-transform:uppercase;color:var(--gold);margin:0 0 18px;
+  padding-bottom:12px;border-bottom:4px dotted #3b2f57}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.mode{background:var(--panel);border:3px solid #2d2150;padding:18px 18px 16px;box-shadow:6px 6px 0 #000}
+.mode h3{font-family:Racing,Impact,sans-serif;font-weight:normal;font-size:30px;margin:0 0 6px;color:var(--lava2);line-height:1}
+.mode p{margin:0;color:var(--dim);font-size:21px}
+.mode.santa{border-color:var(--red);background:linear-gradient(160deg,#3a0d18,var(--panel) 70%)}
+.mode.santa h3{color:#ff6b6b}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:21px}
+th,td{text-align:left;padding:8px 10px;border-bottom:2px solid #2d2150;vertical-align:top}
+th{font-family:Pixel,monospace;font-weight:normal;font-size:10px;text-transform:uppercase;color:var(--gold)}
+kbd{font-family:Pixel,monospace;font-size:10px;background:var(--cream);color:var(--ink);padding:3px 6px;box-shadow:2px 2px 0 #000;white-space:nowrap}
+.rule{background:var(--panel);border-left:6px solid var(--lava);padding:14px 18px;margin:0 0 14px}
+.rule b{color:var(--gold)}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin:0 0 8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.gallery figure{margin:0}
+.gallery img{border:4px solid var(--cream);box-shadow:8px 8px 0 #000;aspect-ratio:16/9;object-fit:cover;width:100%}
+.gallery figcaption{font-size:20px;color:var(--dim);margin-top:10px}
+.watch{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:30px;align-items:center}
+.watch video{border:4px solid var(--cream);box-shadow:8px 8px 0 #000;width:100%;aspect-ratio:9/16;background:#000}
+.note{font-size:20px;color:var(--dim)}
+code{font-family:Pixel,monospace;font-size:10px;background:#000;color:var(--cream);padding:3px 6px;white-space:nowrap}
+footer{padding:30px 0 50px;border-top:4px dotted #3b2f57;font-size:20px;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){
+  body{font-size:21px}
+  .cols,.watch{grid-template-columns:1fr}
+  .tag{padding:26px 20px 24px 48px}
+  .btn{min-width:0;flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a href="../#christmas">&larr; Back to 3BL</a>
+  <span>Happy Christmas from 3BL</span>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="gift">Present no. 4 · for your LAN party</p>
+    <h1>Voxel Joust</h1>
+    <p class="strap">The 1982 arcade classic, rebuilt in chunky 3D voxels. Knights on flying mounts over a lava pit, and one rule: <strong>the higher lance wins</strong>.</p>
+    <ul class="facts" aria-label="At a glance">
+      <li>Free</li>
+      <li>Up to 20 players</li>
+      <li>Bots fill empty seats</li>
+      <li>Steal Santa's Presents mode</li>
+      <li>Windows and Linux</li>
+      <li>No install</li>
+    </ul>
+    <img class="shot" src="img/santa-raid.jpg" width="1600" height="900" alt="Knights in Santa hats flying over a lava pit in a voxel cavern. Santa's sleigh and reindeer fly past on the left and a Christmas tree stands on a snowy ledge in the middle.">
+  </header>
+
+  <div class="tag" id="download">
+    <h2>Unwrap it</h2>
+    <p>One program, nothing to install: unzip it and double-click. Free, from us to you.</p>
+    <div class="dl">
+      <a class="btn" href="downloads/VoxelJoust_Windows.zip" download><b>Windows</b><small>64-bit · zip · 36 MB</small></a>
+      <a class="btn" href="downloads/VoxelJoust_Linux.tar.gz" download><b>Linux</b><small>64-bit · tar.gz · 29 MB</small></a>
+      <span class="btn soon" aria-disabled="true"><b>Android</b><small>on its way</small></span>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-modes">
+    <h2 class="sec" id="h-modes">Four ways to play</h2>
+    <div class="modes">
+      <div class="mode santa">
+        <h3>Steal Santa's Presents</h3>
+        <p>Santa's sleigh laps the cavern. Hit him from <em>above</em> and presents spill out. Grab them and land by the tree to bank them, but get knocked off and your whole haul goes flying.</p>
+      </div>
+      <div class="mode">
+        <h3>Free-For-All</h3>
+        <p>Four minutes, five mounts each, every knight for themselves. Knock a rider off, then grab their egg before it hatches.</p>
+      </div>
+      <div class="mode">
+        <h3>Team Egg Hoard</h3>
+        <p>Red against Blue. Only eggs count. First team to fifteen wins.</p>
+      </div>
+      <div class="mode">
+        <h3>Co-op Waves</h3>
+        <p>Everyone together against waves of Bounders, Hunters and the dreaded Shadow Lords. How long can you last?</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 class="sec" id="h-how">How to play</h2>
+    <div class="cols">
+      <div>
+        <div class="rule"><b>The higher lance wins.</b> Meet a rival and whoever's lance is higher knocks the other off. Level lances just bounce. Your lance tip glows <span style="color:#33ff55">green</span> when you're higher, <span style="color:#ffbf1a">amber</span> when you're level and <span style="color:#ff3322">red</span> when you're in trouble.</div>
+        <ul class="plain">
+          <li>Tap to flap. Holding the button does nothing, so keep tapping to climb.</li>
+          <li>A knocked-off rider drops an egg. Grab it, or in eight seconds it hatches and they're back.</li>
+          <li>Skim the lava too long and the Lava Troll grabs you. Mash flap to break free.</li>
+          <li>Prizes drop onto the ledges: golden eggs, shields and turbo wings.</li>
+          <li>Three knock-offs in a row is a rampage. End someone else's for a bonus.</li>
+        </ul>
+      </div>
+      <table>
+        <thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
+        <tbody>
+          <tr><td>Flap</td><td><kbd>Space</kbd></td><td><kbd>A</kbd> / <kbd>RB</kbd> / <kbd>RT</kbd></td></tr>
+          <tr><td>Bank left / right</td><td><kbd>A</kbd> <kbd>D</kbd> or arrows</td><td>Left stick</td></tr>
+          <tr><td>Faster / slower</td><td><kbd>W</kbd> <kbd>S</kbd> or arrows</td><td>Left stick</td></tr>
+          <tr><td>Leave the match</td><td><kbd>Esc</kbd></td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-lan">
+    <h2 class="sec" id="h-lan">Setting up a LAN party</h2>
+    <div class="cols">
+      <ul class="plain">
+        <li>One computer presses <strong>Host Game</strong>. Everyone else on the same network sees the game appear in their list and double-clicks it. No typing in addresses.</li>
+        <li>Up to 20 players. Not enough people? Bots fill the arena up to however many riders you choose in the lobby.</li>
+        <li>Tick <strong>Christmas theme</strong> in the lobby for snow, snowy ledges and Santa hats in any mode.</li>
+        <li>Playing on your own? Host a game, add bots, and press Start.</li>
+      </ul>
+      <div>
+        <p class="note" style="margin-top:0"><strong style="color:var(--cream)">If Windows warns you:</strong> we're a small studio and the program isn't signed, so Windows may say it "protected your PC". Click <em>More info</em>, then <em>Run anyway</em>. When it asks about the firewall, allow it on private networks or your friends won't be able to find your game.</p>
+        <p class="note"><strong style="color:var(--cream)">On Linux:</strong> extract the file, then right-click it, open Properties and tick "Allow executing as program". Or run <code>chmod +x VoxelJoust.x86_64</code>.</p>
+        <p class="note"><strong style="color:var(--cream)">Can't see each other?</strong> School, college and public Wi-Fi often stop devices seeing one another. A home router works best. You can also type the host's address under Join by IP.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-watch">
+    <h2 class="sec" id="h-watch">Watch it</h2>
+    <div class="watch">
+      <video controls preload="none" playsinline poster="img/video-poster.jpg">
+        <source src="img/voxel-joust-30s.mp4" type="video/mp4">
+      </video>
+      <div class="gallery">
+        <figure>
+          <img src="img/presents.jpg" width="1600" height="900" loading="lazy" alt="Two knights in Santa hats clash in mid-air as a raided present bursts into coloured cubes above a ledge">
+          <figcaption>Santa's been robbed. Grab a present before someone else does.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/rampage.jpg" width="1600" height="900" loading="lazy" alt="A crowded free-for-all with coloured target brackets around rival knights and a message saying a rampage has been ended for a bonus">
+          <figcaption>Twenty knights, one lava pit, and the higher lance wins.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-made">
+    <h2 class="sec" id="h-made">Made in County Down</h2>
+    <p class="note" style="margin-top:0">Made by 3BL in Godot. Every mount, ledge and snowflake is built from cubes in code, and the music and sound effects are original chiptune made the same way. The Christmas tune is our own take on Jingle Bells. Thanks for following us this year, and Happy Christmas.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>&copy; 3BL_Indie · <a href="../">gamesdevni.site</a></span>
+  <span>Happy Christmas from 3BL</span>
+</footer>
+</body>
+</html>
