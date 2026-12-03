@@ -746,6 +746,7 @@ html,body{margin:0;height:100%;background:#1b1712 radial-gradient(1200px 700px a
 </tr>
 </tbody>
 </table>
+<p><strong>3 December 2026:</strong> on launch morning, Valve's review failed the build on three counts, and the date slipped again while the fixes were made and the build went back for review. Chapter 9 tells that story.</p>
 <h3>What went wrong</h3>
 <ul>
 <li><strong>I announced a date before the paperwork was finished.</strong> The website had a countdown to Halloween while Steam still hadn't verified my identity and tax details.</li>
@@ -807,6 +808,43 @@ html,body{margin:0;height:100%;background:#1b1712 radial-gradient(1200px 700px a
 <h3>Our store page's first week</h3>
 <p>From 22 to 28 November 2026 the page had 794 visits from people who don't own it. 246 of those were bots and 327 came straight to the page from a link. It earned 21 wishlists. In Steam search, people saw the game 735 times and clicked it 22 times, a click-through rate of 2.99%. The 153 times it showed on tag pages brought no clicks at all.</p>
 <p>The lesson: a store page is a shop window. If the small capsule image doesn't say what the game is in one second, people scroll past. We're redoing ours so it shows a squad in formation facing a threat, not a battlefield after the fight.</p>
+<h3>The review that failed</h3>
+<p>On launch morning, 3 December 2026, Valve failed our build. Before any game goes on sale, a Valve tester installs it on a clean Windows PC and checks it against everything the store page and the Content Survey claim. Ours failed on three counts:</p>
+<table>
+<thead>
+<tr>
+<th>What Valve found</th>
+<th>Why it happened</th>
+<th>How we're fixing it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The game wouldn't start without a DirectX file from 2010</td>
+<td>Developers' PCs usually have it already, so it's easy to miss</td>
+<td>Tick DirectX (June 2010) under Redistributables in Steamworks, so Steam installs it for every player</td>
+</tr>
+<tr>
+<td>"Full Controller Support" was claimed, but a pad couldn't reach every menu: the left stick skipped every other option, Quit Game was out of reach, and the Controls screen stopped responding</td>
+<td>The menus hadn't been tested with only a pad plugged in</td>
+<td>Launch with <strong>Partial Controller Support</strong>, which is true. Fix the menus and switch to Full in the first update</td>
+</tr>
+<tr>
+<td>The Content Survey said the game had online play, but the tester couldn't find any</td>
+<td>Our multiplayer is couch co-op and Steam Remote Play Together, which isn't online play in the game itself</td>
+<td>Untick online interactivity in the survey</td>
+</tr>
+</tbody>
+</table>
+<p>None of it was hard to fix. Two of the three were tick boxes in Steamworks. But the launch date slipped again, because a resubmitted build waits for another review, which takes a few working days.</p>
+<p>What we did straight away:</p>
+<ol>
+<li>Wrote the three fixes down in the project the same morning, so nothing was forgotten.</li>
+<li>Chose the quick, honest fix over the perfect one: Partial controller support now, Full in an update.</li>
+<li>Checked our other Steam games, Defend the Drift, The Turn Out: 1798 and Jungle &amp; Tunnels, against the same three problems before they're submitted.</li>
+<li>Planned one new date for everything at once: the store page, the website and our socials.</li>
+</ol>
+<p><strong>The lesson:</strong> your store page is a promise. Valve tests every word of it, and so do players. Claim only what the build does today, test it on a computer that isn't yours, and test every menu with every controller you say you support.</p>
 <h3>Steam compared with itch.io</h3>
 <table>
 <thead>
