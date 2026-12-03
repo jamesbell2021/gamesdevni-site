@@ -21,10 +21,11 @@ screenshots/, video/.
 
 MAKE GAME MUSIC (added 29 November 2026): two free chiptune tools for games
 students, Bit Pocket, Jingle Bits, Grave Bits (horror), Astro Theremin
-(a 1950s sci-fi touch theremin) and Buzz Box (a 1970s pen organ). They live in their own public repo,
+(a 1950s sci-fi touch theremin), Buzz Box (a 1970s pen organ) and Chroma Sampler
+(a pocket sampler and voice changer). They live in their own public repo,
 jamesbell2021/free_music_makers, served at
 https://jamesbell2021.github.io/free_music_makers/ (bit-pocket/,
-jingle-bits/, grave-bits/, astro-theremin/ and buzz-box/ under it). The front page has a "Make your own game music"
+jingle-bits/, grave-bits/, astro-theremin/, buzz-box/ and chroma-sampler/ under it). The front page has a "Make your own game music"
 section (#music, between Silly stuff and About; styles in the MAKE GAME MUSIC
 block at the end of site.css) whose cards and pictures point there, and a
 footer link. Every page's menu (index, games, about) has a highlighted pink
