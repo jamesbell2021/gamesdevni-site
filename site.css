@@ -731,3 +731,16 @@ nav ul a.nav-music:hover{background:#ff4fa3;color:var(--bg);text-shadow:none}
 .tools.sprites .tool-card h3{color:#0a5a99}
 .tools.sprites .tool-card:hover .silly-btn{background:#29adff;border-color:#29adff;color:#06121f}
 .tools.sprites .silly-grid{grid-template-columns:minmax(0,420px)}
+
+/* ---- The Turn Out: 1798, in the greens and parchment of its painted look ---- */
+.turnout{padding:80px 0;background:linear-gradient(180deg,rgba(40,66,40,.28),rgba(20,30,22,.05) 70%),#10160f;border-top:1px solid rgba(94,140,74,.35)}
+.turnout .eyebrow{color:#a8c690}
+.turnout h2{color:#efe3c4}.turnout h2 .hl{color:#d9b45a}
+.turnout .date{font-style:italic;color:#efe3c4;margin-bottom:16px}
+.turnout .when{display:inline-flex;align-items:center;gap:10px;border:1px solid #d9b45a;color:#d9b45a;padding:8px 14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.turnout .when i{width:8px;height:8px;background:#d9b45a;display:inline-block}
+.turnout .to-video{margin:28px 0 8px}
+.turnout .to-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.turnout .video-note{font-size:12px;opacity:.7;margin-bottom:28px}
+.turnout .pitch{margin-bottom:36px}
+.turnout ul.ticks li::before{background:#d9b45a}
