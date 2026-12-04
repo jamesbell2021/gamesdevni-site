@@ -165,6 +165,20 @@ the section and point it at the new folder.
               copy its index.pck over the matching .pck (notes at the top of
               silly/costa-chaos/index.html). Direct links: #lookee or #hotel.
 
+  silly/sugar-spell/  Sugar Spell (added 4 December 2026): a 5-letter word game, one
+              self-contained index.html (about 95 KB, no images, fonts or sound files; all
+              sound is synthesised with the Web Audio API). 3 lives per round, the first
+              2 guesses are free, then each wrong word costs a life (this is the
+              difficulty setting: CONFIG.freeGuesses in the script, set to 0 for the
+              strict "every wrong word costs a life" rule, which only allows 3 guesses).
+              Candy theme most of the year; the Christmas peppermint theme switches on
+              automatically 1-31 December (CONFIG.christmas at the top of the script), and
+              a header button previews either. Word lists (about 950 answers, 7,000
+              accepted guesses) are the ANSWERS / EXTRA_GUESSES strings in the script.
+              Test links: ?theme=xmas, ?theme=candy, ?word=candy. To embed it on another
+              page:  <iframe src="silly/sugar-spell/" style="width:100%;height:100dvh;border:0">
+              thumb.jpg is the card picture, share.jpg the link preview.
+
   daddys-tales/  Daddy's Tales (added 12 November 2026): James's 24 bedtime
               stories for Aaron and Connor as a page-turning pop-up book. One
               self-contained page (index.html, about 0.5 MB); thumb.jpg is the

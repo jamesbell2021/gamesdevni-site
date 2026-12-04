@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="candy">
+<head>
+<meta charset="utf-8">
+<!--
+  =====================================================================================
+  SUGAR SPELL  -  a 5-letter word game, one self-contained file (no images, fonts,
+  libraries or sound files). Made by 3BL_Indie. Drop it on any web page: either link to
+  it, or embed it with   <iframe src="sugar-spell/" style="width:100%;height:100dvh;border:0">
+
+  QUICK TWEAKS (everything you are likely to want is in the CONFIG block in the script):
+    * MORE ANSWER WORDS ..... add 5-letter lowercase words to  ANSWERS  (the big string
+                              in the script, search for "WORD LISTS").
+    * MORE ACCEPTED GUESSES . add words to  EXTRA_GUESSES  (they can be guessed but are
+                              never picked as the answer).
+    * CHRISTMAS DATES ....... CONFIG.christmas  (startMonth/startDay .. endMonth/endDay,
+                              months are 1-12). Default is 1 Dec to 31 Dec.
+    * LIVES / DIFFICULTY .... CONFIG.lives and CONFIG.freeGuesses. Set freeGuesses to 0 for
+                              the strict rule "every wrong word costs a life" (that gives
+                              you only 3 guesses a round, which is very hard!).
+    * TESTING ............... add  ?theme=xmas  or  ?theme=candy  to the address to force a
+                              look, and  ?word=candy  to force the first answer.
+  =====================================================================================
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffc2e2">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Sugar Spell: a sweet 5-letter word game with three lives, sparkly candy effects and a Christmas mode. Free in your browser.">
+<meta property="og:title" content="Sugar Spell">
+<meta property="og:description" content="Guess the 5-letter word before you run out of sweets. Free browser game from 3BL_Indie.">
+<meta property="og:image" content="https://jamesbell2021.github.io/gamesdevni-site/silly/sugar-spell/share.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 30%27%3E%3Cpath d=%27M16 28.5C6.5 21 1.8 15.6 1.8 9.8 1.8 5.2 5.2 2 9.4 2c2.7 0 4.900 1.400 6.600 3.900C17.700 3.400 19.900 2 22.600 2c4.200 0 7.600 3.200 7.600 7.800 0 5.800-4.700 11.200-14.200 18.700z%27 fill=%27%23ff3d9a%27 stroke=%27%23fff%27 stroke-width=%272%27/%3E%3C/svg%3E">
+<title>Sugar Spell</title>
+<style>
+/* ---------- themes: every colour lives in these variables ---------- */
+:root{
+  --bg:linear-gradient(165deg,#ffc2e2 0%,#e0cfff 52%,#bdeeff 100%);
+  --ink:#5a1f4a; --ink-soft:#8a4f78;
+  --title-fill:linear-gradient(180deg,#ff7ac0 0%,#ff3d9a 48%,#ffb23d 100%);
+  --title-shadow:#fff;
+  --bar:repeating-linear-gradient(-45deg,#ff6fb5 0 10px,#fff4a8 10px 20px);
+  --btn-bg:linear-gradient(#fff,#ffd9ee); --btn-edge:#ff9fcf; --btn-ink:#c42b83;
+  --tile-bg:#fff; --tile-bd:#ffb1d8; --tile-edge:#ffd3ea; --tile-ink:#5a1f4a; --tile-filled:#ff5fa8;
+  --correct:linear-gradient(#92ffd3,#22cf92); --correct-edge:#12946a; --correct-ink:#fff;
+  --present:linear-gradient(#fff58f,#ffc61f); --present-edge:#cf9500; --present-ink:#5b3c00;
+  --absent:linear-gradient(#716988,#3d3752);  --absent-edge:#27222f;  --absent-ink:#fff;
+  --key-bg:linear-gradient(#fff,#ffe6f3); --key-edge:#f3a6cd; --key-ink:#6b2456;
+  --life-a:#ff8ac3; --life-b:#ff2f87;
+  --card:#fff; --card-ink:#5a1f4a; --card-edge:#ffb1d8; --pill:#5a1f4a; --pill-ink:#fff;
+  --go-bg:linear-gradient(#ff8ac3,#ff3d9a); --go-edge:#c4206f; --go-ink:#fff;
+}
+html[data-theme="xmas"]{
+  --bg:linear-gradient(170deg,#0a3429 0%,#125f46 55%,#0a2f26 100%);
+  --ink:#fff7ec; --ink-soft:#bfe6cf;
+  --title-fill:repeating-linear-gradient(135deg,#ff4258 0 9px,#fff 9px 18px);
+  --title-shadow:#ffd24a;
+  --bar:repeating-linear-gradient(-45deg,#e3243b 0 10px,#fff 10px 20px);
+  --btn-bg:linear-gradient(#fffdf6,#ffe9c2); --btn-edge:#d9a22b; --btn-ink:#b01c2e;
+  --tile-bg:#fffafa; --tile-bd:#e3243b; --tile-edge:#f3b3b9; --tile-ink:#7a1020; --tile-filled:#ffb400;
+  --correct:linear-gradient(#3ed484,#0f7a44); --correct-edge:#08522c; --correct-ink:#fff;
+  --present:linear-gradient(#ffe27d,#f1ad16); --present-edge:#b87d00; --present-ink:#4e2f00;
+  --absent:linear-gradient(#80707a,#4a3d45); --absent-edge:#2d2429; --absent-ink:#fff;
+  --key-bg:linear-gradient(#fffdf8,#f4e6d0); --key-edge:#c79a52; --key-ink:#7a1020;
+  --life-a:#ff5a6e; --life-b:#c4122b;
+  --card:#fffaf0; --card-ink:#7a1020; --card-edge:#e3243b; --pill:#fff7ec; --pill-ink:#7a1020;
+  --go-bg:linear-gradient(#ff5a6e,#c4122b); --go-edge:#7e0a1b; --go-ink:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#ffc2e2}
+body{
+  font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;touch-action:manipulation;cursor:pointer}
+#app{position:fixed;inset:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+html[data-theme="xmas"] #app::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-6%;height:26%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.34),rgba(255,255,255,0) 68%);pointer-events:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}
+#fx{z-index:40}
+
+/* ---------- header ---------- */
+header{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:8px 12px 12px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--bar);opacity:.95;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.hl,.hr{display:flex;gap:8px;align-items:center}
+.hr{justify-content:flex-end}
+.ibtn{width:38px;height:38px;border-radius:50%;background:var(--btn-bg);color:var(--btn-ink);display:grid;place-items:center;font-weight:900;font-size:19px;
+  box-shadow:0 3px 0 var(--btn-edge),0 6px 10px rgba(0,0,0,.14);transition:transform .12s cubic-bezier(.3,1.8,.5,1)}
+.ibtn:active,.ibtn.down{transform:translateY(3px) scale(.94);box-shadow:0 0 0 var(--btn-edge)}
+.ibtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.title{text-align:center;line-height:1}
+.title h1{margin:0;white-space:nowrap;font-size:clamp(21px,7vw,34px);font-weight:900;letter-spacing:.02em;text-transform:uppercase;
+  background:var(--title-fill);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 var(--title-shadow)) drop-shadow(0 4px 5px rgba(0,0,0,.2));animation:bob 3.2s ease-in-out infinite}
+.title .sub{display:block;margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) rotate(-.6deg)}}
+.i-xmas{display:none}.i-candy{display:block}
+html[data-theme="xmas"] .i-xmas{display:block}html[data-theme="xmas"] .i-candy{display:none}
+.i-snd-off{display:none}#btnMute[aria-pressed="true"] .i-snd-on{display:none}#btnMute[aria-pressed="true"] .i-snd-off{display:block}
+
+/* ---------- lives + streak ---------- */
+.status{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 14px 0;min-height:52px}
+#lives{display:flex;gap:10px}
+.life{position:relative;width:34px;height:34px;display:grid;place-items:center;transition:transform .2s}
+.life svg{width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18));overflow:visible}
+.life .mint{display:none;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 22%),conic-gradient(from 20deg,#e3243b 0 12.5%,#fff 0 25%,#e3243b 0 37.5%,#fff 0 50%,#e3243b 0 62.5%,#fff 0 75%,#e3243b 0 87.5%,#fff 0);
+  box-shadow:inset 0 -4px 6px rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.2),0 0 0 2px #fff}
+html[data-theme="xmas"] .life .heart{display:none}html[data-theme="xmas"] .life .mint{display:block}
+.life.lost{transform:scale(.62);opacity:.55;filter:grayscale(1) brightness(.85)}
+.life.break{animation:lifeBreak .62s ease-in forwards;z-index:3}
+.life.back{animation:lifeBack .5s cubic-bezier(.3,1.8,.5,1)}
+.life.last{animation:beat .8s ease-in-out infinite}
+@keyframes lifeBreak{0%{transform:scale(1)}18%{transform:scale(1.45) rotate(-12deg);filter:brightness(2)}45%{transform:scale(1.15) rotate(14deg)}100%{transform:scale(.1) rotate(60deg);opacity:0}}
+@keyframes lifeBack{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.streak{display:flex;align-items:center;gap:6px;background:var(--pill);color:var(--pill-ink);border-radius:999px;padding:5px 12px 5px 8px;font-weight:900;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.streak svg{width:18px;height:18px;fill:#ffc61f;stroke:#c98a00;stroke-width:1.2}
+.streak b{font-size:17px;min-width:1ch;text-align:center;display:inline-block}
+.streak b.bump{animation:popB .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes popB{0%{transform:scale(1)}40%{transform:scale(1.7)}100%{transform:scale(1)}}
+#hint{position:relative;z-index:2;text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--ink-soft);min-height:20px;padding:5px 12px 0}
+#hint.warn{color:var(--life-b)}html[data-theme="xmas"] #hint.warn{color:#ffd24a}
+
+/* ---------- board ---------- */
+#stage{position:relative;z-index:2;flex:1 1 0;min-height:0}
+#board{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap,6px);--tile:50px}
+.row{display:flex;gap:var(--gap,6px)}
+.tile{width:var(--tile);height:var(--tile);border-radius:calc(var(--tile)*.26);position:relative;display:grid;place-items:center;
+  font-size:calc(var(--tile)*.56);font-weight:900;text-transform:uppercase;line-height:1;color:var(--tile-ink);background:var(--tile-bg);
+  border:3px solid var(--tile-bd);box-shadow:0 4px 0 var(--tile-edge),0 8px 12px rgba(0,0,0,.1);transform-origin:50% 50%}
+.tile::after{content:"";position:absolute;left:13%;right:13%;top:7%;height:32%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,0));pointer-events:none}
+.tile span{position:relative;z-index:1}
+.tile.filled{border-color:var(--tile-filled)}
+.tile.pop{animation:popT .18s cubic-bezier(.3,1.9,.5,1)}
+@keyframes popT{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.tile.flip{animation:flip .52s ease-in-out}
+@keyframes flip{0%{transform:perspective(320px) rotateX(0)}50%{transform:perspective(320px) rotateX(90deg)}100%{transform:perspective(320px) rotateX(0)}}
+.tile[data-state="correct"]{background:var(--correct);border-color:var(--correct-edge);box-shadow:0 4px 0 var(--correct-edge),0 8px 12px rgba(0,0,0,.14);color:var(--correct-ink);text-shadow:0 2px 0 rgba(0,0,0,.22)}
+.tile[data-state="present"]{background:var(--present);border-color:var(--present-edge);box-shadow:0 4px 0 var(--present-edge),0 8px 12px rgba(0,0,0,.14);color:var(--present-ink)}
+.tile[data-state="absent"]{background:var(--absent);border-color:var(--absent-edge);box-shadow:0 4px 0 var(--absent-edge),0 8px 12px rgba(0,0,0,.14);color:var(--absent-ink)}
+.tile[data-state]::after{opacity:.55}
+.row.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}35%{transform:translateX(9px)}55%{transform:translateX(-6px)}75%{transform:translateX(5px)}}
+#board.bigshake{animation:bigshake .6s}
+@keyframes bigshake{0%,100%{transform:translate(0,0) rotate(0)}12%{transform:translate(-12px,4px) rotate(-1.6deg)}28%{transform:translate(11px,-3px) rotate(1.4deg)}44%{transform:translate(-9px,3px) rotate(-1deg)}60%{transform:translate(7px,-2px) rotate(.8deg)}80%{transform:translate(-3px,1px)}}
+.tile.dance{animation:dance .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes dance{0%{transform:translateY(0)}35%{transform:translateY(-22%) scale(1.1)}60%{transform:translateY(5%)}100%{transform:translateY(0)}}
+#flash{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,40,80,0) 45%,rgba(255,40,80,.55) 100%)}
+#flash.on{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+
+/* ---------- keyboard ---------- */
+#kb{position:relative;z-index:2;display:flex;flex-direction:column;gap:7px;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));--keyh:clamp(40px,6.4dvh,56px)}
+.krow{display:flex;gap:5px;justify-content:center}
+.key{flex:1 1 0;min-width:0;max-width:46px;height:var(--keyh);border-radius:11px;background:var(--key-bg);color:var(--key-ink);
+  font-weight:900;font-size:clamp(15px,4.6vw,21px);text-transform:uppercase;display:grid;place-items:center;
+  box-shadow:0 3px 0 var(--key-edge),0 6px 9px rgba(0,0,0,.14);transition:transform .1s cubic-bezier(.3,1.8,.5,1),box-shadow .1s;position:relative;overflow:hidden}
+.key::after{content:"";position:absolute;left:12%;right:12%;top:6%;height:30%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+.key.wide{flex:1.6 1 0;max-width:70px;font-size:clamp(11px,3.3vw,15px);letter-spacing:.02em}
+.key.down{transform:translateY(3px) scale(.93);box-shadow:0 0 0 var(--key-edge),0 2px 4px rgba(0,0,0,.12)}
+.key svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.key[data-state="correct"]{background:var(--correct);box-shadow:0 3px 0 var(--correct-edge),0 6px 9px rgba(0,0,0,.14);color:var(--correct-ink)}
+.key[data-state="present"]{background:var(--present);box-shadow:0 3px 0 var(--present-edge),0 6px 9px rgba(0,0,0,.14);color:var(--present-ink)}
+.key[data-state="absent"]{background:var(--absent);box-shadow:0 3px 0 var(--absent-edge),0 6px 9px rgba(0,0,0,.14);color:var(--absent-ink);opacity:.8}
+.key[data-state].down{box-shadow:none}
+
+/* ---------- toast + sheet ---------- */
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 68px);transform:translate(-50%,-10px);z-index:50;background:var(--pill);color:var(--pill-ink);
+  font-weight:900;font-size:14px;padding:9px 16px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25),0 10px 20px rgba(0,0,0,.2);opacity:0;pointer-events:none;
+  transition:opacity .18s,transform .25s cubic-bezier(.3,1.6,.5,1);white-space:nowrap;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:rgba(40,10,40,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+html[data-theme="xmas"] #sheet{background:rgba(2,24,16,.62)}
+#sheet .card{width:min(100%,380px);max-height:92%;overflow:auto;background:var(--card);color:var(--card-ink);border:4px solid var(--card-edge);border-radius:26px;
+  padding:20px 20px 18px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.2),0 24px 50px rgba(0,0,0,.35);animation:cardIn .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cardIn{0%{transform:scale(.6) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+#sheet h2{margin:0 0 6px;font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+#sheet p{margin:6px 0;font-size:15px;line-height:1.4;font-weight:600}
+#sheet .word{display:flex;gap:6px;justify-content:center;margin:12px 0}
+#sheet .word .tile{--tile:46px;animation:dance .7s cubic-bezier(.3,1.5,.5,1) both}
+#sheet .stats{display:flex;gap:10px;justify-content:center;margin:12px 0}
+#sheet .stats div{flex:1;background:rgba(0,0,0,.06);border-radius:14px;padding:8px 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#sheet .stats b{display:block;font-size:26px;letter-spacing:0}
+#sheet .how{text-align:left;font-size:14px}
+#sheet .how li{margin:6px 0}
+#sheet .eg{display:flex;gap:5px;justify-content:center;margin:8px 0 4px}
+#sheet .eg .tile{--tile:38px}
+.go{margin-top:10px;width:100%;padding:14px 12px;border-radius:18px;background:var(--go-bg);color:var(--go-ink);font-weight:900;font-size:18px;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 5px 0 var(--go-edge),0 10px 16px rgba(0,0,0,.2);transition:transform .1s cubic-bezier(.3,1.8,.5,1)}
+.go:active,.go.down{transform:translateY(4px);box-shadow:0 1px 0 var(--go-edge)}
+.heartmini{display:inline-block;width:1em;height:1em;vertical-align:-.12em}
+
+@media (max-height:520px){
+  header{padding:4px 10px 8px}.ibtn{width:32px;height:32px}.status{min-height:38px;padding-top:6px}.life{width:26px;height:26px}.life .mint{width:23px;height:23px}
+  #hint{display:none}#kb{gap:4px;padding:3px 6px calc(5px + env(safe-area-inset-bottom,0px));--keyh:clamp(27px,8.4dvh,40px)}.key{border-radius:9px;font-size:clamp(13px,3.6vw,17px)}.title .sub{display:none}.title h1{font-size:22px}.streak{padding:3px 10px 3px 6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .title h1,.life.last{animation:none}
+  .tile.flip{animation-duration:.2s}#board.bigshake,.row.shake{animation-duration:.2s}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <header>
+    <div class="hl"><button class="ibtn" id="btnHelp" aria-label="How to play">?</button></div>
+    <div class="title"><h1>Sugar Spell</h1><span class="sub" id="sub">Candy edition</span></div>
+    <div class="hr">
+      <button class="ibtn" id="btnTheme" aria-label="Switch between candy and Christmas look">
+        <!-- shows what you will get: a snowflake while in candy mode, a lollipop while in Christmas mode -->
+        <svg class="i-candy" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>
+        <svg class="i-xmas" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M12 9m-2.8 0a2.8 2.8 0 1 0 5.6 0M12 15.5V22"/></svg>
+      </button>
+      <button class="ibtn" id="btnMute" aria-label="Mute or unmute sound" aria-pressed="false">
+        <svg class="i-snd-on" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        <svg class="i-snd-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="status">
+    <div id="lives" role="img" aria-label="Lives"></div>
+    <div class="streak" title="Words solved in a row"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span>Streak</span><b id="streak">0</b></div>
+  </div>
+  <div id="hint"></div>
+  <main id="stage"><div id="board" role="grid" aria-label="Guess board"></div></main>
+  <div id="kb"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="flash"></div>
+  <div id="sheet" hidden></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+</div>
+<script>
+'use strict';
+/* =====================================================================
+   CONFIG - the bits you are most likely to change
+   ===================================================================== */
+const CONFIG = {
+  wordLength: 5,
+  lives: 3,          // hearts (candy mode) / peppermints (Christmas mode) per round
+  freeGuesses: 2,    // the first N guesses of a round never cost a life. 0 = strict mode: every wrong word costs one.
+  maxRows: 6,        // rows on the board = min(maxRows, freeGuesses + lives)
+  // Christmas theme switches on by itself between these dates (months are 1-12, inclusive).
+  christmas: { startMonth: 12, startDay: 1, endMonth: 12, endDay: 31 },
+};
+
+/* =====================================================================
+   WORD LISTS
+   ANSWERS      = words the game can pick as the secret word (common, family friendly).
+   EXTRA_GUESSES = more real words you may guess but that are never the answer.
+   To add words: type them (lowercase, exactly 5 letters, separated by spaces) into either list.
+   ===================================================================== */
+const ANSWERS = `
+about above actor acute adapt admit adopt adore adult after again agent aging agree ahead aisle alarm album
+alert alien alike alive alley allow alone along alpha altar alter amber amino among ample angel anger angle
+angry anime ankle apart apple apply april arena argue arise arose array arrow aside asset audio audit avoid
+awake award aware awful bacon badge badly bagel baker baron basic basin basis batch beach beard beast begin
+begun belly below bench berry bingo birth bison blade blame blank blast blend bless blind blink bliss block
+blood bloom blown blunt board bonus boost booth bound boxer brace brain brake brand brass brave bravo bread
+break brick bride brief bring broad broke brook brown brush buddy build built bully bunch bunny burnt burst
+buyer cabin cable cacao camel canal candy canon cargo carry catch cause cease cedar chain chair champ charm
+chart chase cheap cheat check cheek cheer chess chest chick chief child chili chill chime choir choke chose
+cider civic civil claim clash class clean clear clerk click cliff climb clock close cloth cloud clown coach
+coast cocoa combo comet comic coral couch cough could count court cover craft crane crash crawl crazy cream
+creek creep crime crisp cross crowd crown crude cruel crumb crush crust cubic curry curse curve cycle daddy
+daily dairy daisy dance dealt debut decay delay delta demon dense depot depth derby devil diary digit dirty
+ditch dodge donor donut doubt dough dozen draft drain drake drama drank drawn dream dress drift drill drink
+drive drone drove dwarf eager eagle early earth eaten eight elbow elder elect elite email empty enemy enjoy
+enter entry equal error essay event every exact exile exist extra faint fairy faith false fancy fatal fault
+feast fence ferry fever field fifth fifty fight final finch first fizzy flame flash fleet flesh flint float
+flood floor flora flour flown fluid flush focus force forge forth forty forum found frame frank fraud freak
+fresh front frost fruit fudge fully funny gamma gauge gecko genre ghost giant giddy given glass globe glory
+glove goofy goose grace grade grain grand grant grape graph grasp grass grave great green greet grief grill
+grind gross group grove grown guard guess guest guide guild guilt gummy habit handy happy hardy harsh hatch
+haven heard heart heath heavy hedge hello hence hippo hobby holly honey horse hotel house human hurry icing
+ideal image imply index inner input irony issue ivory jazzy jelly joint joker jolly judge juice juicy karma
+kitty knife knock known koala label laden lance large laser later laugh layer learn lease least leave legal
+legit lemon level light limit liner liver llama lobby local lodge logic lolly loose lover lower loyal lucky
+lunar lunch magic major maker manga mango manor maple march marry marsh mason match maybe mayor meant medal
+media melon mercy merge merit merry messy metal meter metre midst might minor minus mocha model money month
+moody moose moral motor motto mount mouse mouth movie music naive naval nerve never newly niche niece night
+ninja ninth noble noise north notch novel nurse occur ocean offer often older olive omega onion onset opera
+orbit order organ other otter ought ounce outer owner paint panda panel panic paper party pasta paste patch
+pause peace peach pearl penny petty phase phone photo piano piece pilot pinch pitch pixel pizza place plain
+plane plant plate plaza point poker polar porch pound power prank press price pride prime print prior prize
+probe prone proof prose proud prove proxy pulse punch pupil puppy purse queen quest queue quick quiet quite
+quote radar radio rainy raise rally ranch range rapid ratio raven razor reach react ready realm rebel refer
+reign relax relay remix renew reply reset rider ridge rifle right rigid risen risky rival river roast robin
+robot rocky rogue rough round route rover royal rugby ruler rural sadly saint salad sally salon salty sandy
+santa sauce scale scare scarf scary scene scent scope score scout scrap screw seize sense serum serve setup
+seven shade shady shaft shake shall shame shape share shark sharp shave sheep sheer sheet shelf shell shift
+shine shiny shirt shock shook shoot shore short shout shown siege sight silly since sixth sixty skate skill
+skirt skull skunk slack slate slave sleep slept slice slick slide slope sloth small smart smash smell smile
+smoke snack snail snake sneak snowy sober solar solid solve sorry sound south space spare spark speak spear
+spell spend spent spice spicy spike spill spine spite split spoil spoke spoon sport spray squad squid stack
+staff stage stain stake stall stamp stand stare stark start state steak steal steam steel steep steer stern
+stick stiff still sting stock stoke stole stone stood store storm story stove strap straw stray strip stuck
+study stuff stunt style sugar suite sunny surge swamp swear sweat sweep sweet swept swift swing sword sworn
+syrup table taken taste tasty teach teddy teeth tempo tense tenth thank theft their theme there these thick
+thief thigh thing think third those three threw throw thumb tidal tiger tight title toast today token tooth
+topic torch total touch tough towel tower toxic trace track tract trade trail train trash treat trend trial
+tribe trick troll trout truck truly trunk trust truth tweet twice twist uncle under union unite unity until
+upper upset urban usage usual utter vague valid value valve vault vegan venue verse video villa vinyl viral
+virus visit vista vital vivid vocal vogue voice voter wacky wafer wagon waist waste watch water weigh weird
+whale wheat wheel where which while white whole whose widow width witch woman women woody world worry worse
+worst worth would wound wrath wreck wrist write wrong wrote yacht yield young youth zebra zesty
+`;
+const EXTRA_GUESSES = `
+aaron aback abate abbas abbey abbie abbot abbys abdel abdul abels abhor abide abies ables abner abode abort
+abram abuja abuse abuzz abyss accra acers acess aches acids acker aclus acnes acorn acres acrid acted actin
+acton actss adage adams added adder addie addis addss adela adele adens adept adhds adieu adios adlai adler
+admin adnan adobe adolf adorn advil aedes aegis aeros afars affix afire afoot afore afoul afros agape agars
+agate agave ageds agess agger aggie aggro agile aglow agnes agony agora ahems ahhhs ahmad ahmed ahmet ahold
+ahsan aidan aided aiden aides aidss aiken aimed aimee aimss aints aioli aired aires airss airys aisha ajaxs
+ajays akali akbar akins akira akron alain alamo alams alans alass alban albas albee albin albus alden alder
+aldos alecs aleph alexa alexs alfas alfie algae algal alias alibi alice align aline alkyl allah allan allay
+allen aller allie allis allot alloy allys almas aloes aloft aloha alois aloof alots aloud alpss alsos altas
+altho alton altos alums alves alvin alway amani amara amass amaze ambit amble ameen ameer amend amens amers
+amess amide amids amigo amine amins amirs amish amiss amits amity amman ammos amors amoss amour amply ampss
+amuse anand andes andis andre andys anent anews angie anglo angst angus anils anima anion anise anita anjou
+anker annas annes annex annie annoy annul annum anode anons ansar ansel antes antic antis anton antss anuss
+anvil anwar anyas anzac aorta apace apess apexs aphid aphis apnea appel appss apron aptly aquas arabs arbor
+archs arcss arden ardor areal areas arent aress argon argos argus arian arias arids ariel aries arius arizs
+arjun arles armed armor armss armys aroma arons arras arson artie artss artsy aryan aryas asana asaph asaps
+ascap ascii ascot asean ashen asher ashes asian asias asked askew askss aspen assad assam assay asses assns
+aster aston astor astra astro asura asuss atlas atman atmos atoll atoms atone atops atria attar attic auden
+audis auger aught augur aunts aunty aural auras aurum autos avail avant avast avecs avert avery avian avids
+avivs avons await awash aways awoke awwws axels axess axial axiom axiss axles azizs aztec azure babas babel
+babes babys bache bachs backs baden bafta baggy bagss bahar bails bains baird baits bajas baked bakes balan
+balds baldy baler bales balis balls bally balms balmy baloo balor balsa bamas banal banca banco banda bande
+bando bands bandy banes banff banga bangs banjo banks banss bantu barbs barca bardo bards bares barge barks
+barmy barns barra barre barrs barry barss barth barts basal based basel bases bashs basil basso basss basta
+baste bated bates bathe baths batik baton batss batty bauer bawdy bayer bayou bayss bazar beads beady beaks
+beale beall beams beano beans bears beats beaus beaut beaux bebop becca becks becky bedss beech beefs beefy
+beens beeps beers beess beets began begat beget begss begum beige being beins beira belay belch belie bella
+belle bello bells belts bends bendy benet benin benji benjy benns benny bents benzo benzs beret bergs berne
+berns berth berts beryl beset besss bests betas betel beths betis betss betsy betta bette betts betty bevel
+bezel bhais biass bible biddy biden bidet bidss biens biggs bight bigly bigot bihar bijou biker bikes bilbo
+biles bilge bills billy binds binge bings binss biome bioss biota birch birds birdy biter bites bitss bitty
+black blahs blain blair blake blanc bland blare blaze bleak bleds bleed bleep blews blick blimp bling blitz
+bloat blobs blocs blogs bloke blond bloop blots blows bluer blues bluey bluff blurb blurs blurt blush boars
+boast boats bobby bobos bocas bocce boden bodes bodhi bodys boers bogan bogey boggy bogie bogle bogue bogus
+boils boise boiss bokos bolds bolsa bolts bolus bombs bonas bonds boned boner bones boney bongo bongs bonne
+bonns bonny bonos bonys booby booed books booms boone boons booss boots booty booze boozy boras borax bored
+borel borer bores borgs boric boris borne borns boron bosch boses bosom boson bosss bossy botch boths botox
+botss bough boult bourg bouts bowed bowel bowen bower bowie bowls bowss boxed boxes boyce boyds boyer boyle
+boyne boyss boyzs brack brads brady bragg brags brahs braid brans brant brash brats braun brava brawl brawn
+brays bream breck breds breed brees brent brest brets brett brews brian briar bribe brier bries brigs brill
+brims brine brink briny brisk brite brits britt brock brody broil bronx brood broom bross broth brows bruce
+bruhs bruin brule bruno brunt brute bryan bryce bubba bucks bucky budge budss buffs buffy buggy bugle bugss
+buick bulbs bulge bulks bulky bulla bulls bumps bumpy bumss bunce bundy bunga bunks bunss buoys burgh burka
+burke burly burma burns burro burrs burry bursa burts burys busan busby busch buses bushs bushy busts busty
+busys butch butte butyl buxom buyss buzzs buzzy bylaw byrds byrne byron bytes byway cabal cabot cabss cache
+cacti caddo caddy cadet cadre cafes caged cages cagey caine cains cairn cairo cajun cakes caleb calfs calif
+calis calla calle calls calms calyx cameo cames camos campo camps camss camus canes canis canna canny canoe
+canss canto cants caped capel caper capes capra capri capss capts caras carat carbo carbs cards cared carer
+cares carey carib carla carlo carls carly carol carps carrs carss carte carts carty carve caryl carys casas
+casco cased cases casey cashs casss caste casts casus cater cates cathy catos catss catty caulk caves cavss
+cebus cecil ceded celeb celia cello cells cenas cento cents ceoss ceres certs cesar chace chaco chads chafe
+chaff chais chaka chalk chama chang chans chant chaos chaps chara chard chars chasm chass chats cheep chefs
+chemo chems cheng chens chers chert chets chevy chews chewy chias chica chico chics chien chile chimp china
+chine ching chink chino chins chips chirp chits chive chloe chock choco chois chola cholo chomp chong choos
+chops chord chore chowk chows chris chuck chump chung chunk chuns churn chute cigar cilia cinch cindy circa
+circe cisco cited cites citis citys clack clads clair clamp clams clang clank clans claps clara clare clark
+claro clary clasp claus clave claws clays cleat cleft clegg cleos cleve clift cline cling clink clint clips
+clive cloak clone clots clout clove clubs cluck clues clump clung clunk clyde cmons coals coats cobbs cobra
+cocas cocky cocos coded coder codes codex codon codys cohen cohns coils coins coker cokes colas colby colds
+coles colic colin colis colls colon color colos colts coman comas combe combs comer comes comey comfy comin
+comma comms comos compo comps conan conch condo cones coney confs conga congo congs conic conns conor conss
+conte conts conus cooke cooks cools coops copas coped copes copse copss copts copys coram coras corby cords
+cordy cored cores corey corgi corks corky corns corny corps corse corys cosby cosmo costa costs cosys cotta
+coupe coups cours coven coves covet covey covid cowan cowed cower cowss cozys crabs crack craig crain cramp
+crams crank crass crate crave crays craze creak creat credo creed creel crees creme crepe crept cress crest
+crete crews cribs crick cried crier cries crimp criss croak croat crock croft crone cronk crony crook croon
+crops crore croup crowe crows crump crunk cruxs cruzs cryer crypt csgos cuban cubas cubby cubes cubss cuddy
+cuess cuffs culls culpa cults cumin cuomo cupid cuppa cupss curbs cured cures curia curie curio curls curly
+curts curvy cushy cusps cutes cutie cutss cutty cyber cyclo cynic cyril cyrus cysts czars czech dadas dades
+dadss daffy dafts dagon dahls dakar dalai dales daley dally dalys dames damme damon damps damss danas dancy
+dandy danes dangs danis danks danny dansk danss dante darby darcy dared daren dares darin darks darns darth
+darts daryl dashs datas dated dates datum daves davey david davis davos davys dawes dawgs dawns dayal dayss
+dazed deads deafs deals deans dears death debby debit debra debts decal decks decor decos decoy decry deeds
+deems deeps deers defer defys degas deign deism deity delft delhi delia delis della dells delph delve demis
+demos demss dengs denim denis denny dents denys depps depts derek derry desis desks deter detox deuce deuss
+devin devis devon dewan dewar dewey dhabi dhaka dhoni dials diana diane diazs diced dices diddy didns didnt
+didst dieds diego diems diess diets diffs digss dills dilly dimer dimes dimly dinah dinar dinas diner dines
+dingo dings dingy dinka dinky dinos diode dions diors dipss dires dirge dirks dirts disco discs dishs disks
+disss ditto ditty divan divas diver dives divvy dixie dixit dixon dizzy dobbs dobby docks docss dodds dodgy
+doesn doess doggo doggs doggy dogma dogss dohas doing doins dolan dolce doles dolls dolly dolor dolph domed
+domes donal dones dongs donna donne donny donss donts dooms doors dopes dopey doras doria doric doris dorks
+dorky dorms dorys doses doths dotss dotty dougs douse dover doves dowdy dowel dower downs downy dowry doyen
+doyle dozed dozer drabs draco drago drags drape drawl draws dread dregs drews dried drier dries drips droid
+droit droll drool droop drops dross drown drugs druid drums drunk dryer dryly duals duane dubai dubss ducal
+duchy ducks ducky ducts dudes duels duess duets duffs duffy dukes dulce dulls dulys dumbs dummy dumps dumpy
+dunce dunes dungs dunks dunne dunno dunns dunst duomo duped duper duran durga durst dusks dusky dusts dusty
+dutch dutys duval duvet dwell dwelt dwyer dyeds dyers dyess dying dylan dyson eachs eared earle earls earns
+earss eased easel eases easts easys eater eaton eatss eaves ebays ebola ebony ebook echos ecole econs eddie
+eddys edema edens edgar edged edges edgys edict edith edits ednas edwin eelss eerie effie egans eggss egoss
+egret egypt eject elegy elena elfin elgin elias elihu eliot elisa elise eliza ellas ellen elles ellie ellis
+elmer elmos elons elope elric elsas elses elsie elton elude elves elvis embed ember emcee emery emile emils
+emily emirs emits emmas emmet emmys emoji emory emote enact ended ender endow endss enema engel engle ennis
+ennui enoch enrol ensue envoy envys enzos epics epoch epoxy epsom equip equus erase erass erect erica erick
+erics eries erika eriks erins ernie ernst erode eross erupt erwin espns esque essex essie ester ethan ethel
+ether ethic ethos ethyl etons etsys etude euros evade evans evens evers evert evict evils evoke ewans ewing
+exalt exams excel execs exert exess exits expat expel expos extol exude exxon eyeds eyess eyres eyrie ezras
+faber fabio fable faced faces facet facto facts faded fader fades fails faire fairs faked faker fakes falco
+falls famed famer fames fangs fanny fanon fanss farah farce fared fares fargo farms farsi farts fasos fasts
+fated fates fatss fatty fatwa fauna faust fauxs faves favor fawns faxed fayes fears feats fecal feces fedex
+fedss feeds feels feess feets feign feint feist felix fella fells felon felts femas femme femur fends fengs
+feral feria ferns ferri ferro fests fetal fetch fetid feuds fewer fiats fiber fibre ficus fidel fides fiend
+fiery fifas fifes figss fijis filed filer files filet fille fills filly films filth finds fined finer fines
+finis finks finns finss fiona fired fires firms firth fishs fishy fisks fists fitch fitss fitzs fiver fives
+fixed fixer fixes fjord flack flags flail flair flake flaks flaky flank flaps flare flask flats flaws flaxs
+fleas fleck fleds flees flews flexs flick flier flies fling flips flirt flock flops floss flout flows floyd
+fluff fluke flume flung flute fluxs flyer flynn foams foamy focal foess foggy foils folds foley folio folks
+folly fonds fongs fonts foods fools foots footy foray fords fores forex forgo forks forme forms forte forts
+forza fossa fosse fouls fount fours fowls foxes foxys foyer frack frail franc frans franz frats fraus frays
+freds freed freer frees freon frere frets freud freya freys friar fried fries frill frisk frist frith fritz
+frizz frock frogs froms frond frosh froth frown froze fryer fuchs fuels fugue fujis fulls fultz fumes funds
+fungi funks funky furor furry furss furys fused fuses fusss fussy fuzzs fuzzy gaaps gabby gabes gable gaffe
+gagas gages gagss gaias gails gaily gains gaits galas galen gales galli gallo galls galss gamba gamer games
+gamut ganda ganga gangs ganja gapss garbs garde garry garth garys gases gasps gassy gated gates gator gaudy
+gauls gault gaunt gauss gauze gavel gaves gavin gayle gayss gazas gazes gcses gears geeks geese geezs gekko
+gemma gemss genes genet genie genii genoa gents genus geoff georg germs gerry getss getty getup ghana ghazi
+ghent ghoul gibbs gibby gifss gifts gigis gigss giles gills gilly gilts gimme ginas ginny ginos gipsy girls
+girly giros girth gists giver gives glace glade glads glams gland glans glare glaze gleam glean glebe glees
+glenn glens glial glide glint gloat glock gloom gloss glows gluck glued glues glynn glyph gmail gnome goals
+goats godly godss goers goess goghs going goins gokus golds goldy golem golfs golgi golly gomer gomes gomez
+goner gones gongs gonna goods goody goons gopro goran gores gorge gorky gorse goshs gotha goths gotos gotta
+gouda gouge gough gould gourd gouts govts gowan gowns grabs grads grady graff graft grail grama grams grans
+grate gravy grays graze grebe greed greek greer gregg gregs greta grews greys grice grids griff grift grime
+grimm grims grimy grins gripe grips grist grits groan groff groin groom groot grope grote grout growl grows
+grubs gruel gruff grump grunt gtfos guams guano guava gucci guido guile guise gulch gules gulfs gulls gully
+gumbo gumps gumss gundy gunna gunns gunny gunss guppy gupta gurus gusto gusts gusty gutss gutsy gutta guyer
+guyss gwens gymss gypsy gyrus haass hacks hacky hades hadji hafiz hagen hague hahah hahas hahns haida haiku
+hails hairs hairy haiti hajjs hakim halal hales haley halfs halle halls halos halts halve hamas hamel hamid
+hammy hamza hanas hands hangs hanif hanks hanky hanna hanoi hansa hanss haram haras hards harem hares haris
+harms harps harpy harry harts hasan hashs hasnt hasta haste hasts hasty hated hater hates haths hatss hauls
+haunt hausa haute havel haver haves havin havoc hawke hawks hayes hayss hazel hazen hazes hazys hdmis heads
+heady heald heals healy heaps hears heats heave hecks heeds heels hefty hegel hehes heidi heinz heirs heist
+helds helen helio helix hella hells helms helps hemps henna henny henri henry henss herat herbs herds heres
+herne heron heros herrs herss hertz herve hesss hetty hicks hides higgs highs hight hijab hiker hikes hilal
+hilda hills hilly hinch hindi hinds hindu hines hinge hints hippy hipss hiram hired hires hisss hitch hitss
+hives hiyas hoard hoary hoaxs hobbs hobos hocus hodge hogan hoggs hogss hoist hokey holas holds holed holes
+holla holts holys homer homes homey homie homos honda hondo honed hones hongs honky honor hooch hoods hoody
+hoofs hooks hooky hoops hoped hopes hoppy hopss horde horne horns horst hosed hoses hosts hotch hotly hough
+hound hours hovel hover hoves howdy howes howie howls hoyle hoyts hsien huang hubba hubby hubss huess hueys
+huffs huffy huges hughs hugos hugss hulas hulks hulls hulus humes humic humid humor humps humus hunch hungs
+hunks hunky hunts huron hurst hurts hushs husky hutch hutss hvacs hwang hyatt hydes hydra hydro hyena hymen
+hymns hyoid hyped hyper hypes hyung hyuns iaeas iains ibiza ibsen iceds icons idaho ideas idiom idiot idler
+idles idols idris ieees iggys igloo igors ikeas iliac iliad ilium illss imago imams imaxs imbue imdbs immas
+impel imran inane inbox incan incas inchs incls incur india indie indos indra indus indys inept inert infer
+infos infra inger ingle ingot inigo inked inkss inlay inlet innss inset insta intel inter intos intra intro
+ionia ionic ionss iowas ipads ipods iqbal irani irans iraqi iraqs irate irena irene irfan irina irish iriss
+irmas irons irvin irwin isaac isbns isils isiss islam islas islay isles islet isnts ispss issas issei italy
+itchs itchy items ivans ivess izumi izzys jaces jacko jacks jacky jacob jaded jades jager jails jaime jaina
+jains jakes jakob jamal james jamie jammu jammy jamss janas janes janet jangs janis janos janus japan jared
+jarss jason jaunt javas jawed jawss jayne jayss jazzs jeans jedis jeeps jeers jeezs jeffs jello jenna jenny
+jenss jeong jerez jerks jerky jerry jesse jesss jests jesus jeter jetss jetty jewel jewry jewss jiang jiffy
+jiggy jihad jills jimis jimmy jings jinks jinny jinxs jives joans jobss jocks jodie jodis jodys joels joeys
+johan johns joins joist jojos joked jokes jolie jolts jonah jonas jones jongs jonny joons jorge josef joses
+joshi joshs josie josip josss joule joust joyce joyss jpegs juans judah judas judds judes judos judys julep
+jules julia julie julio julys jumbo jumps jumpy junes jungs junks junos junta juror jurys jussi justo justs
+kaaba kabir kabul kafir kafka kahns kales kalis kamal kamel kamis kanes kangs kanji kanos kants kanye kappa
+kapur karan karas karat karel karen karim karin karls karst karts kashi kates katha kathy katie katos katys
+katzs kayak kayes kayla kazoo keane kebab keels keens keeps keita keith kelly kemal kempe kemps kenai kenny
+kents kenya kepts kerns kerri kerrs kerry ketch ketos kevan kevin keyed keyss khadi khair khaki khans khmer
+kicks kiddo kidds kiddy kidss kievs kikis kilda kiley kills kilns kilos kimis kinda kinds kings kinks kinky
+kiosk kiowa kiras kirby kirks kisss kissy kites kitss kiwis klans klaus klein kling klopp knack knave knead
+kneed kneel knees knell knelt knews knick knits knobs knoll knots knows knoxs kobes kochs kodak kohli kongo
+kongs kools koran korea kpops kraft kraut kriss krona krone kuala kudos kumar kungs kurds kurts kushs kwons
+kyivs kyles kylie kyoto kyrie kyung laban labia labor labss laced laces lacey lacks lacys ladle ladss ladys
+lager lagos lagss laids laine laird lairs laity laker lakes lakhs lamar lamas lambs lames lamia lamps lanai
+lanas lands lanes laney lange langs lanka lanky lanny laoss lapds lapel lapis lapse lapss laras larch largo
+larks larry larss larva lashs lasse lasso lasss lasts latch lates latex lathe latin latte laura lavas laver
+lawns lawss layne layss lazar lazys leach leads leafs leafy leahs leaks leaky leans leant leaps leapt lears
+leash leche ledge ledss leech leeds leery leess lefts lefty leger legge leggy legos legss leias leigh leila
+leith leman lemma lemme lemur lenas lends lenin lenny lenss lents leone leons leper leroy lesss lests letos
+letss letts letty leung levee leven lever levin levis levys lewds lewis lexis lexus leyte lhasa liams liana
+liane liang liars libby libel liber libra libss libya lices licks lidss lieds liege liens liess lieus lifer
+lifes lifts ligas ligne liked liken likes lilac lilas lilly lilys limas limbo limbs limes limos limps linas
+linda lindo lindy linea lined linen lines lingo lings links linky linns linus linux lions lipid lippy lipss
+lisas lisle lisps lists liter lites lithe litre lived liven lives livid livin livre lizas lizzy llano lloyd
+lmaos lmfao loach loads loafs loamy loans loath lobed lobes lochs locke locks locos locum locus loebs loess
+lofts lofty logan logie login logon logos logss lohan loire loiss lokis lolas loner lones longs looks looms
+loony loops loopy loots lopez loran lorde lords lordy loren lores loris lorna lorry loser loses losss losts
+lotss lotta lotte lotto lotus louds lough louie louis louse lousy loved loves lovin lowes lowly lowry lowss
+lubes lucan lucas lucia lucid lucie lucks lucys luger luigi luiss luizs lukas lukes lulls lulus lumen lumps
+lumpy lunas lunds lunge lungs lupus lurch lured lures lurid lurks lushs lusts lusty luton lydia lyfts lying
+lyles lyman lymes lymph lynch lynne lynns lynxs lyons lyric lysis mabel macan macao macau macaw maces machi
+macho machs macks macon macos macro macss macys madam mades madge madly mafia magas mages magma magna magog
+magss magus mahal mahdi maher maida maids mails maine mains maint maire maize makes makin malay males malik
+malis malls malta malts mamas mamba mambo mamie mamma mammy manas mandy manes mange mania manic manis manly
+manna manns manny manse manss manta manus manys maori mapss maras marci marco marcs mardi marek mares marge
+margo maria marie marin mario maris marko marks marla marly maroc marrs marss marta marts marty marxs marys
+masai masha mashs masks massa masse masss massy masts matas mated mateo mater mates matey maths matic matin
+matss matta matte matti matts matty matzo maude mauds mauis maule mauve mavis maxim maxis mayan mayas mayer
+mayos mayss mazda mazes mazur mccoy mcgee mckay meade meads meals mealy means meath meats meaty mecca mechs
+medic medio medss meech meeks meets megan megas meine meins melee melia melos melts memes memos mende mends
+mengs mensa menss ments menus meows mepss merch merck meres merle meryl mesas meshs messe messi messs metas
+meths metis metra metro metss mette meuse meyer mezzo miami micah mices michs micks micky micro midas midge
+midis mikas mikes mikey milan milas milds miler miles miley milfs milks milky milla mille milli mills milly
+milne milos mimes mimic mimis minaj minas mince minds mindy mined miner mines mingo mings minhs minis minks
+minns minny minos minot minsk minss mints minty miras mirth mirza miser missa misss missy mists misty mitch
+miter mites mitra mitre mitts mitty mixed mixer mixes moans moats mobss mobys mocks modal modem modes modis
+modoc modss modus mogul moira moist mojos molar molds moldy moles molle molly molto momma mommy momos momss
+monad monas monde monet mongo monks monos monss monte monts monty mooch moods moons moore moors moots moran
+moras moray morel mores moria morin moris morne morns morph morro morse morts morty moses mosss mossy mosts
+mosul motel moths motif motos motte motts mould moult mound mourn moved mover moves movin mower moxie moyes
+mrnas muchs mucks mucky mucus muddy mudra mufti muggy mugss muirs mulch mules mulla multi mummy mumps mumss
+munch mundo mungo munro mural murat murky murph murry musas mused muses mushy musks musky musts musty muted
+mutes myers myles myras myron myrrh myths naacp nacho nadal nadas nadia nadir nadus nafta nagar nahum nails
+naked named names nanas nance nancy nanda nandi nanna nanny nanos naomi napas nappy napss nasal nasas nashs
+nasty natal nates natos natss natty navel naves navys nawab nawaz nazir ncaas nciss neals nears neath neats
+necks needs needy negev negus nehru neigh neill neils nells nelly nemos neons nepal nerds nerdy neros nervy
+nesss nests netss neuro newer newss newts nexts nexus ngoss niall nicer nices nicki nicks nicky nicol nicos
+niels nifty nigel niger nighs nikes nikis nikki nikko nikon nikos niles ninas nines ninos nippy nites nitro
+nitty nixon nizam noaas noahs nobby nobel nobly nodal noddy nodes nodss noels noirs noisy nokia nolan nolas
+nomad nomen nonce nones nooks noone noons noose nopes norah noras nords norma norms norse norsk nosed noses
+nosey noted notes notre nouns novak novas novos nubia nudes nudge nukes nulls numbs nunes nunss nutss nutty
+nylon nymph nypds nyses nyssa oakss oarss oases oasis oates oaths oatss obama obese obeys ochre octet oddly
+oddss odeon odins odors oecds offal offss ofthe ogden ogres ohhhs ohios oiled oiler oilss oilys okays olafs
+olden oldie oldss olegs olgas oliva ollie olsen olson omaha omani omans omars ombre omens omits omnis onces
+oness onlys ontos ooohs oopss opals opecs opens opine opium oprah opted optic opuss orals orang orcss orgys
+oriel orion oromo orson ortho ortiz orton osage osaka osama oscar oshas oskar oslos otiss ottos ouchs ouija
+ourss outdo outed outss outta ovals ovary ovate ovens overs overt ovoid oweds owens owess owing owlss owned
+ownss oxide ozark ozils ozone ozzys pablo paced pacer paces pacha packs pacts paddy padre padss paean pagan
+pager pages paids paige paine pains pairs paisa paise palau paled paleo paler pales palin pally palma palms
+palos palss palsy pampa panes pangs panna panos panss pansy panto pants panty paola paolo papal papas papis
+pappy papua param paras pardo paris parka parks parle parma parra parrs parry parse parsi parts pasha pasos
+passe passs pasts pasty patel pater paths patio patss patsy patti patty paula paulo pauls paved pavel paves
+pavia pawns pawss payed payee payer payne payss peaks peaky pears pease peass peasy peats peaty pecan pecks
+pecos pedal pedro peeds peeks peele peels peeps peers peeve peggy pekin pells penal pence pengs penna penns
+penss penta peony pepes peppy pepsi perce perch percy peres perez peril perks perky perla perle perms perry
+perse perth perus pesky pesos pesto pests petal petar petas peter petes petit petra petro petss phage phews
+phill philo phils phlox phono phony picks picky picos picot picss picts pieds piero piers piess piety piezo
+piggy pigss pikes pilar piled piles pills pines piney pings pinks pinky pinot pinss pinto pints pinus piotr
+pious piped piper pipes pique pirie pisas piste pitas pithy pitss pitta pitts pitys piuss pivot pixar pixie
+plaid plait plank plano plans plato plats platt playa plays plead pleas plebs plein plied pliny plots plows
+ploys pluck plugs plumb plume plump plums plush pluss pluto poach podge podss poems poets pogba poise poked
+pokes pokey poles polio polis polka polks polls polly polos polyp polys ponce ponds pongs ponts ponty ponys
+pooch poohs poole pools poops poors popes poppa poppy popss pored pores porgy porks porky porta porte porto
+ports posed poser poses posey poshs posit posse posts potss potts potty potus pouch pours pouty prada prana
+pratt prawn prays prems preps preys pried prima primo prion prise prism prius privy prixs probs procs prods
+profs progs promo proms prong props pross prost proto prowl prude prune pryor psalm psych pubes pubic pubis
+pubss pucks pudge pudgy puffs puffy puigs pukes pulls pulps pulpy pumas pumps punes punic punks punky punss
+punta punto punts pupss purdy puree purer pures purge purim pushs pushy pusss putin putss putts putty pygmy
+pylon pyrex qaeda qatar qings quack quads quail quake quant quark quart quash quasi quays quell query quids
+quill quilt quinn quint quire quirk quits quizs quota quots quran rabat rabbi rabid rabin raced racer races
+racks radek radii radix radon rafas rafts raged rager rages raghu ragss rahul raids rails rains rajah rajas
+rajiv rakes ralph raman ramas rambo ramen ramon ramos ramps ramss ranas rance rands randy rangs ranks rants
+raoul rapss rarer rares rashs raspy ratan rated rater rates raton ratss ratty rauls ravel raves ravis rayed
+rayon rayss razed razer reads reals reaps rears rebar rebus rebut recap recce recon recto recur reddy redid
+redos redox redss redux reece reeds reedy reefs reels reese reess reeve refit refss regal regan regia regis
+rehab reich reids reina reins relic relys remit remus remys renal renee renes renos rents repay repel repos
+repss rerun resin rests retro retry reuse revel revue reyes rezas rheas rhein rhine rhino rhoda rhode rhyme
+rhyss ribss rican ricas rices richs ricin ricks ricky ricos rides rifes riffs rifts riggs rigor rigss riley
+rimss ringo rings rinks rinse riots ripen ripes ripss riser rises rishi risks ritas rites ritzs ritzy riven
+rivet rizzo roach roads roams roars robbs robby robes robos robyn rocco roche rocks roddy rodeo rodes rodss
+rogan roger rohan roker roles rolex rolfe rolfs rollo rolls roman romas romeo romes romos ronan ronde rondo
+ronin roofs rooks rooms roomy roost roots roper ropes roque rorys rosas rosen roses rosie rosin rossi rosss
+rosys roths rotor rouge rouse routs rouxs rowan rowdy rowed rower rowes rowss roxie roxys royce ruben rubin
+rubio ruble rubss rubys rudds ruddy rudes rudys ruffs rufus rugss ruins ruizs ruled rules rumen rummy rumor
+rumps runes rungs runic runny runss rupee ruses rushs russo russs rusts rusty ruths ryans ryder saabs saban
+saber sabha sable sabra sabre sachs sacks sacra sacre sadhu sadie saeed safer safes sagas sages saggy saheb
+sahib saids sails saith sakai sakes salah salam salar salat saleh salem sales salim salix salle salma salsa
+salts salva salve salvo samaj samas samba sambo sames samir samis sammy samoa sanas sands sanes sangs sanks
+sanss santo sappy sarah saran saras saree saris sasha sashs sasse sassy satan satas satin satos satyr saucy
+saudi sauls sault sauna saute saved saver saves savin savor savoy savvy sawed saxon sayer sayid sayin sayss
+scala scalp scaly scamp scams scans scant scape scarp scars scifi scion scoff scold scone scoop scoot scorn
+scots scott scour scowl scram scree scrim scrip scrub scrum scuba scuff scull scums seals seams seans sears
+seass seats secss sects sedan seder sedge seeds seedy seeks seely seems seens seers seess segas segue seine
+selah selfs sella sells selma semis sence sends senna senor senss sents seoul sepia septa septs seras serbs
+serge serie serif serra servo setae seths seton setss seung sever sewed sewer sewns shack shags shahi shahs
+shaka shaky shale shalt shams shane shang shank shans shaqs shard shari shaun shawl shawn shaws shays sheaf
+shear sheas sheds sheen sheik sheng shens shess sheva shias shied shill shins ships shire shirk shiva shivs
+shoal shoes shoji shona shone shoop shops shorn shots shove shows showy shred shree shrek shrew shris shrub
+shrug shuck shuis shuns shunt shure shush shute shuts shyam shyly siams sibyl sicks sided sider sides siena
+sieve sifts sighs sigil sigma signs sikhs silas silks silky sills silos silva simms simon simss sinai sines
+sinew singe singh sings sinks sinns sinos sinss sinus sions sioux siren sires siris sissy sitar sited sites
+sitka sitss situs sivan sized sizes skeet skein skews skids skied skier skies skiff skimp skims skins skips
+skiss skits skyes skype slabs slade slags slain slams slang slant slaps slash slays sleds sleek sleet slews
+slids slime slims slimy sling slink slips slits sloan sloop slots slows slugs slump slums slung slurp slurs
+slush slyly smack smear smelt smess smirk smite smith smock smogs smoky smoot smote smugs smurf smyth snafu
+snags snape snaps snare snark snarl snead sneed sneer snell snide sniff snipe snook snoop snore snort snout
+snows snuck snuff snugs soaks soaps soapy soars sobss sochi socio socks sodas sodom sofas sofia softs softy
+soggy sohos soils solas solds soler soles solon solos solus somas somes sonar songs sonia sonic sonja sonny
+sonss sonya sonys soons soooo sooos sooth soots sooty soppy sorel sores soros sorta sorts sotos souls soups
+soupy sours souss spade spain spake spall spams spank spans spars spasm spate spats spawn speck specs speds
+speed speer spelt spica spied spiel spies spiky spilt spina spink spins spiny spire spiro spits spitz splat
+spock spoof spook spool spore spots spout spree sprig spunk spuns spurn spurs spurt squat squaw squib stabs
+stacy stade stags staid stair stale stalk stang stank stans starr stars stash stats stave stays stead steed
+steen stein stele stems stent steph steps steve stews stile stilt stine stink stint stipe stirs stoic stoma
+stomp stony stool stoop stops stork stour stout stows strix strom strop strum strut stubs studs stump stung
+stunk stuns stupa sturt suave subss suchs sucks sucre sudan suede sueds suess suezs suing suits sulky sulla
+sully sumac sumos sumss sungs sunil sunks sunni sunss super supra surah surat sures surfs surly surya susan
+sushi susie sutra suvss suzan suzys svens swags swain swami swams swamy swank swann swans swaps swarm swash
+swath swats sways swede swell swill swims swine swipe swire swirl swish swiss swoon swoop swore swung sybil
+syeds sykes synch syncs synod synth syria tabby taber taboo tabor tabss tacit tacks tacky tacos tacts taffy
+tafts tagss tahoe taiga tails taint tajik takao taker takes takin tales talks talls tally talon taluk talus
+tamas tambo tamed tamer tames tamil tammy tampa tandy tanga tango tangs tangy tania tanks tanya tapas taped
+taper tapes tapia tapir tapss taras tardy tariq tarot tarry tarts taser tasks tatar tatas tater tates tatum
+taunt taupe tauri tawny taxed taxes taxis taxon teals teams tears teary tease teass techs techy teens teeny
+teess teles tells telly tempe temps tempt tench tends tenet tenns tenor tenss tents tepid terms terra terre
+terri terry terse tesco tesla tessa tesss testa tests testy teton tetra texan texas texts thais thana thane
+thans thats thaws thees thems thens theos thers theta theys thine thins thiss thoms thong thorn thorp thors
+thoth thous throb thrus thugs thule thump thuss thyme tians tiara tibet tibia ticks tides tidys tieds tiers
+tiess tiffs tigre tikis tikka tilda tiled tiles tills tilly tilts timed timer times timid timmy timon timor
+timur tinas tinea tinge tings tinny tinss tinto tints tinys tippy tipss tipsy tired tires titan tithe titos
+titus tizzy toads tobin tobys todds toddy toess tofus togos toils tokyo tolds tolls tomas tombs tomes tommy
+tomss tonal toned toner tones tonga tongs tonic tonis tonne tonss tonto tonys tooks tools toons toots topaz
+topss topsy torah tores torii toris torns toros torso torts torus torys tosss totem totes totos totss tours
+touts towed towns toxin toyss tozer tracy trait tramp trams trans traps trawl trays tread trees treks trent
+tress treys triad trice tried trier tries trike trill trims trine trios tripe trips trish triss trite trons
+troop trope trots trove troys truce trudy truer trues trump truss tryin tryst tsars tubal tubby tuber tubes
+tubss tucks tudor tufts tulip tulle tully tulsa tulsi tummy tumor tunas tuned tuner tunes tungs tunic tunis
+turbo turfs turin turki turks turns tutor tutti tutus twain twang twass tweak tweed tween twigs twill twine
+twink twins twirl tyger tying tyler tynes typed types typos tyres tyson ubers uclas uconn udder uefas uglys
+uhhhs ukips ulcer ulnar ultra umars umber umbra ummms uncut undid undos undue unfit unify units univs unixs
+unlit unmet unsee untie untos unwed upend upons upped upton uptos urdus urged urges uriah uriel usafs usdas
+useds users usess usgss usher using uspss ussrs usurp usury utahs utica uttar uzbek vader vadim vagus vails
+vains vales valet valor vance vanda vanes vanss vapes vapid vapor vardy varna varus varys vases vasts veals
+vedic veers vegas veils veins velar venal venom vents venus veras verbs verde verge versa verso verve verys
+vespa vesta vests vetos vetss veuve vexed vials vibes vicar vices vicki vicks vicky vidal vidas vidss vidya
+viets views vigil vigor viiis vijay viles ville vince vinci viner vines vinny vinod viola viper virgo visas
+visor vitas vitos vitro vivas vivek vivos vixen vlads vodka vogel voids volss volta volts volvo vomit vosss
+voted votes vouch vouss vowed vowel vowss vying wacos wades waged wager wages wahoo waits waive waken waker
+wakes waldo wales walks walls wally walsh walts waltz wanda wands waned wangs wanna wants wards wares warms
+warns warps warss warts warys washs washy wasnt wasps watts waugh waved waver waves wavys waxed wayne wayss
+wazir weaks weald wears weary weave webbs webby weber webss wedge weeds weedy weeks weeps weepy weibo weirs
+weiss welch welds wells welly welps welsh wench wendi wendy wents wepts weres werke wests wharf whats whelp
+whens whews wheys whiff whims whine whiny whips whirl whisk whist whits whoas whoms whoop whorl whoss whyte
+wicca wicks widen wider wides wield wifes wifis wigan wight wigss wikis wilde wilds wiley wills willy wilts
+wince winch winds windy wines wings winks winns winss wiped wiper wipes wired wires wiser wises wishs wispy
+withs witss witty wives wnbas woahs woess woken wokes wolfe wolff wolfs wombs wongs wonky wonts woods woofs
+woolf wools woozy words wordy wores works worms worns woven wrack wraps wreak wrens wrest wring writs wrung
+wryly wwiis wyatt wynne wynns wythe xanax xboxs xenia xenon xerox xiaos xiiis xmass xviii xxiii xxvii xylem
+yadav yahoo yales yalls yangs yanks yards yarns yates yawns yayas yazoo yeahs yearn years yeast yells yelps
+yemen yeons yerba yetis yikes yings ymcas yodas yodel yogas yogis yokes yokos yolks yongs yoons yorks youll
+youre yours youse youve yuans yucca yucks yucky yukis yukon yummy yungs yuris yusuf yvess zachs zacks zaman
+zanes zaras zeals zekes zelda zeros zests zetas zeuss zhang zhaos zhous zilla zincs zions zippy zoeys zohar
+zonal zoned zones zooms zooss zorro zulus zumas
+`;
+
+/* =====================================================================
+   Small helpers
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = arr => arr[(Math.random() * arr.length) | 0];
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const vibrate = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+const ANSWER_LIST = ANSWERS.split(/\s+/).filter(w => w.length === CONFIG.wordLength);
+const VALID = new Set(ANSWER_LIST.concat(EXTRA_GUESSES.split(/\s+/).filter(w => w.length === CONFIG.wordLength)));
+const ROWS = Math.min(CONFIG.maxRows, CONFIG.freeGuesses + CONFIG.lives);
+const COLS = CONFIG.wordLength;
+const query = new URLSearchParams(location.search);
+
+/* =====================================================================
+   Theme (automatic by date, with a manual toggle for previewing)
+   ===================================================================== */
+function inChristmasSeason(d) {
+  d = d || new Date();
+  const c = CONFIG.christmas, v = (d.getMonth() + 1) * 100 + d.getDate(), a = c.startMonth * 100 + c.startDay, b = c.endMonth * 100 + c.endDay;
+  return a <= b ? (v >= a && v <= b) : (v >= a || v <= b);
+}
+let theme = 'candy';
+function setTheme(t, silent) {
+  theme = t;
+  document.documentElement.dataset.theme = t;
+  $('sub').textContent = t === 'xmas' ? 'Peppermint edition' : 'Candy edition';
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'xmas' ? '#0a3429' : '#ffc2e2';
+  document.body.style.background = t === 'xmas' ? '#0a3429' : '#ffc2e2'; document.documentElement.style.background = document.body.style.background;
+  Ambient.init(); setHint();
+  if (!silent) { Snd.ui(); FX.themeSwap(); }
+}
+
+/* =====================================================================
+   Sound: everything is synthesised with the Web Audio API (no files)
+   ===================================================================== */
+const Snd = (() => {
+  let ctx = null, out = null, noiseBuf = null, muted = store.get('sugarspell.mute') === '1', silentEl = null;
+  const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Candy mode = bubbly marimba-ish chimes. Christmas mode = glassy sleigh bells.
+  const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98];
+  const N = { C4: 261.63, E4: 329.63, G4: 392, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, C6: 1046.5, E6: 1318.51, G6: 1567.98 };
+
+  // iPhones keep Web Audio silent when the ring switch is off, and only let sound start on a touch RELEASE.
+  function iosPlaybackMode() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (!IS_IOS) return;
+    try {
+      if (!silentEl) {
+        const n = 4000, ab = new ArrayBuffer(44 + n), dv = new DataView(ab), str = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+        str(0, 'RIFF'); dv.setUint32(4, 36 + n, true); str(8, 'WAVE'); str(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+        dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true); dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); str(36, 'data'); dv.setUint32(40, n, true);
+        for (let i = 0; i < n; i++) dv.setUint8(44 + i, 128);
+        silentEl = document.createElement('audio'); silentEl.setAttribute('playsinline', ''); silentEl.loop = true;
+        silentEl.src = URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
+      }
+      if (silentEl.paused) { const p = silentEl.play(); if (p && p.catch) p.catch(() => {}); }
+    } catch (e) {}
+  }
+  function ensure() {
+    iosPlaybackMode();
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+      out = ctx.createGain(); out.gain.value = 0.75;
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+      out.connect(comp); comp.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.6, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+    return ctx;
+  }
+  function osc(type, f0, f1, t, dur, vol, att) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t);
+    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.9);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(vol, 0.0002), t + (att || 0.008)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function bell(f, t, dur, vol) { [[1, 1], [2.01, 0.38], [2.76, 0.24], [5.4, 0.09]].forEach(([m, a], i) => osc('sine', f * m, 0, t, dur / (1 + i * 0.55), vol * a, 0.004)); }
+  function marimba(f, t, dur, vol) { osc('sine', f, 0, t, dur, vol, 0.004); osc('triangle', f * 2, 0, t, dur * 0.5, vol * 0.35, 0.004); osc('sine', f * 4.1, 0, t, dur * 0.2, vol * 0.12, 0.003); }
+  const chime = (f, t, dur, vol) => theme === 'xmas' ? bell(f, t, dur * 1.3, vol * 0.8) : marimba(f, t, dur, vol);
+  function noise(t, dur, vol, type, freq, q) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q || 0.7;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + dur + 0.02);
+  }
+  const shimmer = (t, vol) => noise(t, 0.16, vol, 'highpass', 6500, 0.5);   // a flick of sleigh bells
+  const go = fn => { if (muted) return; if (!ensure()) return; fn(ctx.currentTime + 0.01); };
+
+  return {
+    ensure,
+    get muted() { return muted; },
+    setMuted(m) { muted = m; store.set('sugarspell.mute', m ? '1' : '0'); if (!m) { ensure(); this.ui(); } },
+    // a bubbly pop for each letter you type
+    pop() { go(t => { const f = rand(520, 700); osc('sine', f, f * 1.9, t, 0.09, 0.3); osc('triangle', f * 2, f * 3, t, 0.05, 0.08); }); },
+    del() { go(t => osc('sine', 420, 230, t, 0.08, 0.2)); },
+    ui() { go(t => { osc('sine', 600, 900, t, 0.08, 0.22); osc('sine', 900, 1200, t + 0.06, 0.1, 0.18); }); },
+    buzz() { go(t => { osc('square', 160, 120, t, 0.12, 0.1); osc('square', 150, 110, t + 0.13, 0.14, 0.1); }); },
+    // reveal: low soft tok for wrong, mid chime for "wrong spot", high rising chime for "right spot"
+    tile(state, i) {
+      go(t => {
+        if (state === 'correct') { const f = SCALE[Math.min(SCALE.length - 1, i + 3)]; chime(f, t, 0.55, 0.42); if (theme === 'xmas') shimmer(t, 0.07); else osc('sine', f * 2, f * 2.6, t, 0.12, 0.1); }
+        else if (state === 'present') { chime(SCALE[i], t, 0.42, 0.34); }
+        else { osc('triangle', 170, 120, t, 0.16, 0.25); }
+      });
+    },
+    // a combo fanfare: rising arpeggio then a big chord (Christmas mode plays the start of a jingle instead)
+    win() {
+      go(t => {
+        if (theme === 'xmas') {
+          const q = 0.19, mel = [[N.E5, 1], [N.E5, 1], [N.E5, 2], [N.E5, 1], [N.E5, 1], [N.E5, 2], [N.E5, 1], [N.G5, 1], [N.C5, 1.5], [N.D5, 0.5], [N.E5, 3]];
+          let x = t; mel.forEach(([f, d]) => { bell(f, x, 0.7, 0.45); bell(f * 2, x, 0.5, 0.12); shimmer(x, 0.05); x += d * q; });
+          [N.C5, N.E5, N.G5, N.C6].forEach((f, i) => bell(f, x + 0.12 + i * 0.03, 1.6, 0.3)); shimmer(x + 0.12, 0.12);
+        } else {
+          [N.C5, N.E5, N.G5, N.C6, N.E6, N.G6].forEach((f, i) => { marimba(f, t + i * 0.085, 0.5, 0.42); osc('sine', f * 2, 0, t + i * 0.085, 0.3, 0.07); });
+          const c = t + 0.58; [N.C5, N.E5, N.G5, N.C6, N.E6].forEach(f => { osc('triangle', f, 0, c, 1.1, 0.2, 0.01); bell(f, c, 1.3, 0.2); });
+          for (let k = 0; k < 6; k++) bell(rand(1800, 3400), c + 0.1 + k * 0.11, 0.5, 0.07);
+        }
+      });
+    },
+    // a soft descending thud with a tinkle of breaking sugar glass
+    lose() {
+      go(t => {
+        osc('sine', 230, 46, t, 0.42, 0.75); osc('triangle', 120, 55, t, 0.25, 0.3); noise(t, 0.16, 0.5, 'lowpass', 500, 0.7);
+        noise(t + 0.02, 0.11, 0.18, 'highpass', 3200, 0.8); [0, 1, 2, 3].forEach(i => osc('triangle', rand(2400, 3600) - i * 380, 0, t + 0.04 + i * 0.045, 0.09, 0.06));
+      });
+    },
+    over() { go(t => { [N.G4, N.E4, N.C4].forEach((f, i) => { osc('triangle', f, f * 0.97, t + i * 0.26, 0.34, 0.32); osc('sine', f / 2, 0, t + i * 0.26, 0.34, 0.2); }); osc('sine', 120, 40, t + 0.85, 0.6, 0.5); }); },
+    refill() { go(t => { [N.C5, N.E5, N.G5].forEach((f, i) => chime(f, t + i * 0.07, 0.35, 0.28)); }); },
+  };
+})();
+// iPhone only lets a page start sound on a touch release (or click/key), so wake the audio on those.
+['touchend', 'pointerup', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => Snd.ensure(), { passive: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) Snd.ensure(); });
+document.addEventListener('gesturestart', e => e.preventDefault());
+
+/* =====================================================================
+   Particles: one overlay canvas for pops, bursts and celebrations,
+   plus a background canvas for drifting sprinkles / falling snow
+   ===================================================================== */
+const PALETTE = {
+  candy: ['#ff5fa8', '#ffe45c', '#5ce8b0', '#7bd7ff', '#b48cff', '#ff9a5c', '#ffffff'],
+  xmas: ['#ff3b4e', '#ffffff', '#ffd24a', '#35c476', '#bfeaff', '#ffffff'],
+};
+const FX = (() => {
+  const cv = $('fx'), g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1; const P = []; const MAX = 650; let rain = 0, rainKind = 'candy';
+  function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function add(p) { if (P.length < MAX) { p.age = 0; p.rot = p.rot || 0; p.vr = p.vr || 0; p.drag = p.drag == null ? 0.99 : p.drag; P.push(p); } }
+  const cols = () => PALETTE[theme];
+  function sparkle(x, y, color, speed, life, size, shape) {
+    const a = rand(0, 6.283), s = rand(speed * 0.4, speed);
+    add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - speed * 0.2, g: 260, life, size, color, shape: shape || 'spark', vr: rand(-6, 6), rot: rand(0, 6) });
+  }
+  function popAt(x, y) { if (REDUCED) return; for (let i = 0; i < 7; i++) sparkle(x, y, pick(cols()), 150, rand(0.35, 0.6), rand(2.5, 5), i % 3 ? 'spark' : 'circle'); }
+  function tileBurst(x, y, state) {
+    if (REDUCED) return; const gold = state === 'present', n = gold ? 8 : 16;
+    for (let i = 0; i < n; i++) {
+      const col = gold ? pick(['#ffe45c', '#fff6b0', '#ffc61f']) : pick(theme === 'xmas' ? ['#35c476', '#ffd24a', '#ffffff', '#ff3b4e'] : ['#5ce8b0', '#ffffff', '#ffe45c', '#ff9ad0']);
+      const a = rand(0, 6.283), s = rand(60, gold ? 160 : 260);
+      add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, g: 380, life: rand(0.55, 1.0), size: rand(3, 6.5), color: col, shape: i % 3 === 0 ? 'rect' : i % 3 === 1 ? 'spark' : 'circle', vr: rand(-9, 9), rot: rand(0, 6) });
+    }
+  }
+  function celebrate() {
+    const kinds = theme === 'xmas' ? ['flake', 'spark', 'circle', 'rect'] : ['rect', 'circle', 'spark', 'heart'];
+    const shoot = (x, y, n, power) => { for (let i = 0; i < n; i++) { const a = rand(-2.6, -0.55), s = rand(power * 0.4, power); add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 520, drag: 0.985, life: rand(1.6, 2.8), size: rand(4, 9), color: pick(cols()), shape: pick(kinds), vr: rand(-8, 8), rot: rand(0, 6) }); } };
+    shoot(W * 0.12, H * 0.78, 45, 760); shoot(W * 0.88, H * 0.78, 45, 760);
+    setTimeout(() => shoot(W * 0.5, H * 0.62, 70, 880), 220); setTimeout(() => { shoot(W * 0.25, H * 0.7, 40, 700); shoot(W * 0.75, H * 0.7, 40, 700); }, 520);
+    rain = REDUCED ? 0 : 1.8; rainKind = theme;
+  }
+  function shatter(x, y) {
+    if (REDUCED) return; const c = theme === 'xmas' ? ['#e3243b', '#ffffff', '#c4122b'] : ['#ff2f87', '#ff8ac3', '#ffb3d9'];
+    for (let i = 0; i < 18; i++) { const a = rand(0, 6.283), s = rand(80, 320); add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 120, g: 900, life: rand(0.7, 1.2), size: rand(3.5, 8), color: pick(c), shape: 'shard', vr: rand(-14, 14), rot: rand(0, 6) }); }
+  }
+  function themeSwap() { if (REDUCED) return; for (let i = 0; i < 24; i++) add({ x: rand(0, W), y: -10, vx: rand(-30, 30), vy: rand(120, 300), g: 80, life: rand(1.2, 2), size: rand(3, 6), color: pick(cols()), shape: theme === 'xmas' ? 'flake' : 'rect', vr: rand(-4, 4), rot: rand(0, 6) }); }
+  function draw(p, a) {
+    g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = a; g.fillStyle = p.color; g.strokeStyle = p.color; const s = p.size;
+    switch (p.shape) {
+      case 'circle': g.beginPath(); g.arc(0, 0, s * 0.7, 0, 6.283); g.fill(); break;
+      case 'rect': g.fillRect(-s, -s * 0.34, s * 2, s * 0.68); break;
+      case 'shard': g.beginPath(); g.moveTo(0, -s); g.lineTo(s * 0.8, s * 0.7); g.lineTo(-s * 0.9, s * 0.5); g.closePath(); g.fill(); break;
+      case 'heart': g.beginPath(); g.moveTo(0, s * 0.7); g.bezierCurveTo(-s * 1.5, -s * 0.2, -s * 0.6, -s * 1.1, 0, -s * 0.4); g.bezierCurveTo(s * 0.6, -s * 1.1, s * 1.5, -s * 0.2, 0, s * 0.7); g.fill(); break;
+      case 'flake': g.lineWidth = Math.max(1, s * 0.22); g.lineCap = 'round'; g.beginPath(); for (let k = 0; k < 3; k++) { const an = k * 1.0472; g.moveTo(-Math.cos(an) * s, -Math.sin(an) * s); g.lineTo(Math.cos(an) * s, Math.sin(an) * s); } g.stroke(); break;
+      default: g.beginPath(); g.moveTo(0, -s * 1.5); g.quadraticCurveTo(s * 0.2, -s * 0.2, s * 1.5, 0); g.quadraticCurveTo(s * 0.2, s * 0.2, 0, s * 1.5); g.quadraticCurveTo(-s * 0.2, s * 0.2, -s * 1.5, 0); g.quadraticCurveTo(-s * 0.2, -s * 0.2, 0, -s * 1.5); g.fill();
+    }
+    g.restore();
+  }
+  function step(dt) {
+    if (rain > 0) { rain -= dt; const n = Math.ceil(dt * 70); for (let i = 0; i < n; i++) add({ x: rand(0, W), y: -12, vx: rand(-40, 40), vy: rand(160, 340), g: 60, drag: 0.995, life: rand(1.4, 2.6), size: rand(3.5, 7.5), color: pick(PALETTE[rainKind]), shape: rainKind === 'xmas' ? pick(['flake', 'flake', 'spark', 'circle']) : pick(['rect', 'rect', 'circle', 'spark', 'heart']), vr: rand(-6, 6), rot: rand(0, 6) }); }
+    if (!P.length) { if (cv._dirty) { g.clearRect(0, 0, W, H); cv._dirty = false; } return; }
+    g.clearRect(0, 0, W, H); cv._dirty = true;
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i]; p.age += dt; if (p.age >= p.life) { P.splice(i, 1); continue; }
+      const k = Math.pow(p.drag, dt * 60); p.vx *= k; p.vy = p.vy * k + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      const t = p.age / p.life; draw(p, t > 0.65 ? 1 - (t - 0.65) / 0.35 : 1);
+    }
+  }
+  return { resize, step, popAt, tileBurst, celebrate, shatter, themeSwap, get count() { return P.length; } };
+})();
+
+const Ambient = (() => {
+  const cv = $('bg'), g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, items = [], t = 0;
+  function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); init(); }
+  function init() {
+    const area = W * H, n = Math.max(24, Math.min(REDUCED ? 14 : 64, Math.round(area / 9000))); items = [];
+    for (let i = 0; i < n; i++) {
+      if (theme === 'xmas') items.push({ x: rand(0, W), y: rand(0, H), r: rand(1.2, 4.2), vy: rand(16, 46), sw: rand(0.4, 1.4), ph: rand(0, 6.28), amp: rand(8, 26), a: rand(0.45, 0.95), kind: i % 11 === 0 ? 'twinkle' : 'snow' });
+      else items.push({ x: rand(0, W), y: rand(0, H), r: rand(3, 7), vy: -rand(8, 26), sw: rand(0.3, 1.1), ph: rand(0, 6.28), amp: rand(6, 20), rot: rand(0, 6.28), vr: rand(-1.2, 1.2), a: rand(0.5, 0.9), col: pick(PALETTE.candy.slice(0, 6)), kind: i % 5 === 0 ? 'twinkle' : 'sprinkle' });
+    }
+  }
+  function drawStar(x, y, s, col, a) { g.save(); g.translate(x, y); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.moveTo(0, -s * 1.6); g.quadraticCurveTo(s * .2, -s * .2, s * 1.6, 0); g.quadraticCurveTo(s * .2, s * .2, 0, s * 1.6); g.quadraticCurveTo(-s * .2, s * .2, -s * 1.6, 0); g.quadraticCurveTo(-s * .2, -s * .2, 0, -s * 1.6); g.fill(); g.restore(); }
+  function step(dt) {
+    t += dt; g.clearRect(0, 0, W, H);
+    for (const it of items) {
+      it.y += it.vy * dt; it.x += Math.sin(t * it.sw + it.ph) * it.amp * dt;
+      if (it.vy > 0 && it.y > H + 10) { it.y = -10; it.x = rand(0, W); } else if (it.vy < 0 && it.y < -12) { it.y = H + 10; it.x = rand(0, W); }
+      if (it.x < -12) it.x = W + 10; else if (it.x > W + 12) it.x = -10;
+      if (it.kind === 'snow') { g.globalAlpha = it.a; g.fillStyle = '#fff'; g.beginPath(); g.arc(it.x, it.y, it.r, 0, 6.283); g.fill(); }
+      else if (it.kind === 'sprinkle') { it.rot += it.vr * dt; g.save(); g.translate(it.x, it.y); g.rotate(it.rot); g.globalAlpha = it.a; g.fillStyle = it.col; g.fillRect(-it.r, -it.r * 0.3, it.r * 2, it.r * 0.6); g.restore(); }
+      else { const tw = 0.5 + 0.5 * Math.sin(t * 2.4 + it.ph); drawStar(it.x, it.y, 2 + it.r * 0.5 * tw, theme === 'xmas' ? '#ffe9a0' : '#fff', 0.35 + 0.65 * tw); }
+    }
+    g.globalAlpha = 1;
+  }
+  return { resize, init, step };
+})();
+
+/* =====================================================================
+   Game state + board
+   ===================================================================== */
+const FLIP_GAP = REDUCED ? 120 : 300;          // ms between tiles flipping
+const S = { target: '', guesses: [], cur: '', lives: CONFIG.lives, streak: 0, best: parseInt(store.get('sugarspell.best'), 10) || 0, busy: false, over: false, modal: false, bag: [], keyState: {}, forced: (query.get('word') || '').toLowerCase() };
+const RANK = { absent: 1, present: 2, correct: 3 };
+const boardEl = $('board'), livesEl = $('lives'), kbEl = $('kb');
+
+function nextWord() {
+  if (S.forced && VALID.has(S.forced)) { const w = S.forced; S.forced = ''; return w; }
+  if (!S.bag.length) { S.bag = ANSWER_LIST.slice(); for (let i = S.bag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [S.bag[i], S.bag[j]] = [S.bag[j], S.bag[i]]; } }
+  return S.bag.pop();
+}
+const tileAt = (r, c) => boardEl.children[r] && boardEl.children[r].children[c];
+function buildBoard() {
+  boardEl.innerHTML = '';
+  for (let r = 0; r < ROWS; r++) {
+    const row = document.createElement('div'); row.className = 'row'; row.setAttribute('role', 'row');
+    for (let c = 0; c < COLS; c++) { const t = document.createElement('div'); t.className = 'tile'; t.setAttribute('role', 'gridcell'); t.innerHTML = '<span></span>'; row.appendChild(t); }
+    boardEl.appendChild(row);
+  }
+}
+function fit() {
+  const stage = $('stage'), w = stage.clientWidth, h = stage.clientHeight;
+  const gap = Math.max(4, Math.min(8, Math.round(w / 55)));
+  const t = Math.floor(Math.min((w - 28 - gap * (COLS - 1)) / COLS, (h - 12 - gap * (ROWS - 1)) / ROWS, 76));
+  boardEl.style.setProperty('--gap', gap + 'px'); boardEl.style.setProperty('--tile', Math.max(18, t) + 'px');
+  FX.resize(); Ambient.resize();
+}
+
+/* ---------- lives ---------- */
+function heartSVG(i) {
+  return '<svg class="heart" viewBox="0 0 32 30" aria-hidden="true"><defs><linearGradient id="hg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--life-a)"/><stop offset="1" style="stop-color:var(--life-b)"/></linearGradient></defs>' +
+    '<path d="M16 28.5C6.5 21 1.8 15.6 1.8 9.8 1.8 5.2 5.2 2 9.4 2c2.7 0 4.900 1.400 6.600 3.900C17.700 3.400 19.900 2 22.600 2c4.200 0 7.600 3.200 7.600 7.800 0 5.800-4.700 11.200-14.200 18.700z" fill="url(#hg' + i + ')" stroke="#fff" stroke-width="2"/>' +
+    '<ellipse cx="9.500" cy="8.500" rx="3.600" ry="2.100" fill="#fff" opacity=".75" transform="rotate(-32 9.500 8.500)"/></svg><div class="mint"></div>';
+}
+function renderLives(animateBack) {
+  livesEl.innerHTML = '';
+  for (let i = 0; i < CONFIG.lives; i++) {
+    const el = document.createElement('div'); el.className = 'life' + (i >= S.lives ? ' lost' : ''); el.innerHTML = heartSVG(i);
+    if (animateBack) { el.style.animationDelay = (i * 90) + 'ms'; el.classList.add('back'); }
+    livesEl.appendChild(el);
+  }
+  const alive = livesEl.children[S.lives - 1]; if (S.lives === 1 && alive) alive.classList.add('last');
+  livesEl.setAttribute('aria-label', S.lives + ' of ' + CONFIG.lives + ' lives left');
+}
+function setHint() {
+  const h = $('hint'), used = S.guesses.length, free = Math.max(0, CONFIG.freeGuesses - used), item = theme === 'xmas' ? 'peppermint' : 'heart';
+  if (S.over) { h.textContent = ''; h.className = ''; return; }
+  if (free > 0) { h.textContent = free === 1 ? 'Sugar rush: 1 free guess left' : 'Sugar rush: ' + free + ' free guesses'; h.className = ''; }
+  else if (S.lives === 1) { h.textContent = 'Last ' + item + '! Make it count'; h.className = 'warn'; }
+  else { h.textContent = 'A wrong word now costs a ' + item; h.className = 'warn'; }
+}
+function setStreak(bump) { const b = $('streak'); b.textContent = S.streak; if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } }
+
+/* ---------- keyboard ---------- */
+const KEY_ROWS = ['qwertyuiop', 'asdfghjkl', '#zxcvbnm<'];
+function buildKeyboard() {
+  kbEl.innerHTML = '';
+  KEY_ROWS.forEach(r => {
+    const row = document.createElement('div'); row.className = 'krow';
+    [...r].forEach(ch => {
+      const b = document.createElement('button'); b.className = 'key'; b.type = 'button'; b.tabIndex = -1;
+      if (ch === '#') { b.dataset.k = 'enter'; b.className += ' wide'; b.textContent = 'Enter'; b.setAttribute('aria-label', 'Enter'); }
+      else if (ch === '<') { b.dataset.k = 'back'; b.className += ' wide'; b.setAttribute('aria-label', 'Delete'); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M13 9.500l5 5M18 9.500l-5 5"/></svg>'; }
+      else { b.dataset.k = ch; b.textContent = ch; }
+      row.appendChild(b);
+    });
+    kbEl.appendChild(row);
+  });
+}
+function keyEl(ch) { return kbEl.querySelector('[data-k="' + ch + '"]'); }
+function updateKeys(guess, res) {
+  [...guess].forEach((ch, i) => { if ((RANK[res[i]] || 0) > (S.keyState[ch] || 0)) { S.keyState[ch] = RANK[res[i]]; const k = keyEl(ch); if (k) k.dataset.state = ['', 'absent', 'present', 'correct'][S.keyState[ch]]; } });
+}
+function resetKeys() { S.keyState = {}; kbEl.querySelectorAll('.key').forEach(k => delete k.dataset.state); }
+
+kbEl.addEventListener('pointerdown', e => { const b = e.target.closest('.key'); if (b) b.classList.add('down'); });
+const upKey = e => kbEl.querySelectorAll('.key.down').forEach(k => k.classList.remove('down'));
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => kbEl.addEventListener(ev, upKey));
+// Letters fire on release (what iPhones need before they will play sound), with no 300ms tap delay thanks to touch-action: manipulation.
+kbEl.addEventListener('pointerup', e => { const b = e.target.closest('.key'); if (!b) return; e.preventDefault(); handleKey(b.dataset.k); });
+kbEl.addEventListener('contextmenu', e => e.preventDefault());
+function handleKey(k) { if (k === 'enter') submit(); else if (k === 'back') backspace(); else typeLetter(k); }
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (S.modal) { if (e.key === 'Enter' || e.key === ' ') { const b = document.querySelector('#sheet .go'); if (b) { e.preventDefault(); b.click(); } } return; }
+  if (e.key === 'Enter') { e.preventDefault(); submit(); } else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
+  else if (/^[a-zA-Z]$/.test(e.key)) typeLetter(e.key.toLowerCase());
+});
+
+/* =====================================================================
+   Playing a round
+   ===================================================================== */
+function centre(el) { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }
+function typeLetter(ch) {
+  if (S.busy || S.over || S.modal || S.cur.length >= COLS) return;
+  const t = tileAt(S.guesses.length, S.cur.length); S.cur += ch;
+  t.firstChild.textContent = ch; t.classList.add('filled'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop');
+  Snd.pop(); vibrate(8); const [x, y] = centre(t); FX.popAt(x, y);
+}
+function backspace() {
+  if (S.busy || S.over || S.modal || !S.cur.length) return;
+  S.cur = S.cur.slice(0, -1); const t = tileAt(S.guesses.length, S.cur.length); t.firstChild.textContent = ''; t.classList.remove('filled', 'pop'); Snd.del(); vibrate(6);
+}
+let toastTimer = 0;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1500); }
+function rejectRow(msg) {
+  const row = boardEl.children[S.guesses.length]; row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
+  toast(msg); Snd.buzz(); vibrate([40, 30, 40]);
+}
+// Standard two-pass scoring so repeated letters are handled correctly.
+function evaluate(guess, answer) {
+  const res = Array(COLS).fill('absent'), left = {};
+  for (let i = 0; i < COLS; i++) { if (guess[i] === answer[i]) res[i] = 'correct'; else left[answer[i]] = (left[answer[i]] || 0) + 1; }
+  for (let i = 0; i < COLS; i++) if (res[i] !== 'correct' && left[guess[i]] > 0) { res[i] = 'present'; left[guess[i]]--; }
+  return res;
+}
+function submit() {
+  if (S.busy || S.over || S.modal) return;
+  if (S.cur.length < COLS) { rejectRow('Need ' + COLS + ' letters'); return; }
+  if (!VALID.has(S.cur)) { rejectRow('Not in my sweet word list'); return; }
+  S.busy = true;
+  const guess = S.cur, res = evaluate(guess, S.target), r = S.guesses.length; S.guesses.push(guess); S.cur = '';
+  res.forEach((st, i) => setTimeout(() => {
+    const el = tileAt(r, i); el.classList.remove('pop'); el.classList.add('flip');
+    setTimeout(() => {
+      el.dataset.state = st; el.setAttribute('aria-label', guess[i] + ', ' + (st === 'correct' ? 'right spot' : st === 'present' ? 'wrong spot' : 'not in word'));
+      if (st !== 'absent') { const [x, y] = centre(el); FX.tileBurst(x, y, st); }
+      Snd.tile(st, i); if (st === 'correct') vibrate(10);
+    }, REDUCED ? 80 : 250);
+  }, i * FLIP_GAP));
+  setTimeout(() => { updateKeys(guess, res); afterReveal(guess === S.target, r); }, (COLS - 1) * FLIP_GAP + (REDUCED ? 220 : 580));
+}
+function afterReveal(win, r) {
+  if (win) return solved(r);
+  const costs = r + 1 > CONFIG.freeGuesses;
+  if (costs) loseLife();
+  const outOfRows = r + 1 >= ROWS;
+  if (S.lives <= 0 || outOfRows) { S.over = true; setTimeout(gameOver, costs ? 900 : 450); }
+  else setTimeout(() => { S.busy = false; setHint(); }, costs ? 620 : 60);
+}
+function loseLife() {
+  S.lives = Math.max(0, S.lives - 1);
+  const el = livesEl.children[S.lives]; if (el) { el.classList.remove('last'); el.classList.add('break'); const [x, y] = centre(el); FX.shatter(x, y); setTimeout(() => { el.classList.remove('break'); el.classList.add('lost'); }, 600); }
+  boardEl.classList.remove('bigshake'); void boardEl.offsetWidth; boardEl.classList.add('bigshake');
+  const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  Snd.lose(); vibrate([140, 40, 60]);
+  livesEl.setAttribute('aria-label', S.lives + ' of ' + CONFIG.lives + ' lives left');
+  setTimeout(() => { const a = livesEl.children[S.lives - 1]; if (S.lives === 1 && a) a.classList.add('last'); }, 650);
+}
+function solved(r) {
+  S.over = true; S.streak++; setStreak(true);
+  if (S.streak > S.best) { S.best = S.streak; store.set('sugarspell.best', String(S.best)); }
+  const row = boardEl.children[r]; [...row.children].forEach((t, i) => { t.style.animationDelay = (i * 80) + 'ms'; t.classList.add('dance'); });
+  Snd.win(); FX.celebrate(); vibrate([30, 50, 30, 50, 120]); setHint();
+  setTimeout(() => showSheet('win', r + 1), REDUCED ? 700 : 2000);
+}
+function gameOver() {
+  S.streak = 0; setStreak(false); setHint(); Snd.over(); vibrate([200, 60, 200]);
+  setTimeout(() => showSheet('lose'), 450);
+}
+
+/* =====================================================================
+   Pop-up sheets: result and how-to-play
+   ===================================================================== */
+const WIN_LINES = ['Sugar rush! First go!', 'Delicious!', 'Sweet!', 'Tasty work!', 'Phew, just in time!', 'Sweet escape!'];
+function wordTiles(word, state) { return '<div class="word">' + [...word].map((c, i) => '<div class="tile" data-state="' + state + '" style="animation-delay:' + (i * 90) + 'ms"><span>' + c + '</span></div>').join('') + '</div>'; }
+function showSheet(kind, n) {
+  const sh = $('sheet'); let h = '';
+  if (kind === 'win') {
+    h = '<h2>' + (theme === 'xmas' ? 'Merry!' : 'Sweet!') + '</h2><p>' + (WIN_LINES[Math.min(n - 1, WIN_LINES.length - 1)]) + '</p>' + wordTiles(S.target, 'correct') +
+      '<div class="stats"><div><b>' + S.streak + '</b>Streak</div><div><b>' + S.best + '</b>Best</div><div><b>' + n + '</b>Guesses</div></div><button class="go" id="goNext" type="button">Next word</button>';
+  } else if (kind === 'lose') {
+    h = '<h2>' + (theme === 'xmas' ? 'Bah, humbug!' : 'Oh no!') + '</h2><p>You ran out of ' + (theme === 'xmas' ? 'peppermints' : 'hearts') + '. The word was</p>' + wordTiles(S.target, 'present') +
+      '<div class="stats"><div><b>0</b>Streak</div><div><b>' + S.best + '</b>Best</div></div><button class="go" id="goAgain" type="button">Play again</button>';
+  } else {
+    const item = theme === 'xmas' ? 'peppermints' : 'hearts';
+    const eg = (w, st) => '<div class="eg">' + [...w].map((c, i) => '<div class="tile"' + (st[i] ? ' data-state="' + st[i] + '"' : '') + '><span>' + c + '</span></div>').join('') + '</div>';
+    h = '<h2>How to play</h2><p style="margin-top:0">Guess the secret ' + COLS + '-letter word.</p>' + eg('candy', ['correct', '', '', '', '']) +
+      '<ul class="how"><li><b>Mint</b> letter: right letter, right spot.</li><li><b>Gold</b> letter: right letter, wrong spot.</li><li><b>Dark</b> letter: not in the word.</li>' +
+      '<li>You have <b>' + CONFIG.lives + ' ' + item + '</b>. ' + (CONFIG.freeGuesses ? 'Your first <b>' + CONFIG.freeGuesses + ' guesses are free</b>, then' : 'Every time') + ' a wrong word costs you one. Lose them all and it is game over!</li>' +
+      '<li>Solve it to refill your ' + item + ' and grow your streak.</li></ul><button class="go" id="goHelp" type="button">Let&rsquo;s play!</button>';
+  }
+  sh.innerHTML = '<div class="card" role="dialog" aria-modal="true">' + h + '</div>'; sh.hidden = false; S.modal = true;
+  const go = sh.querySelector('.go'); go.addEventListener('pointerdown', () => go.classList.add('down')); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => go.addEventListener(ev, () => go.classList.remove('down')));
+  go.addEventListener('click', () => { Snd.ui(); closeSheet(); if (kind !== 'help') newRound(kind === 'win'); });
+}
+function closeSheet() { $('sheet').hidden = true; S.modal = false; }
+
+function newRound(keepStreak) {
+  const hadLost = S.lives < CONFIG.lives;
+  S.target = nextWord(); S.guesses = []; S.cur = ''; S.over = false; S.busy = false; S.lives = CONFIG.lives; resetKeys(); buildBoard(); fit();
+  if (!keepStreak) { S.streak = 0; } setStreak(false); renderLives(hadLost); setHint(); if (hadLost) Snd.refill();
+}
+
+/* =====================================================================
+   Boot
+   ===================================================================== */
+$('btnHelp').addEventListener('click', () => { if (!S.modal) { Snd.ui(); showSheet('help'); } });
+$('btnTheme').addEventListener('click', () => setTheme(theme === 'xmas' ? 'candy' : 'xmas'));
+function syncMute() { $('btnMute').setAttribute('aria-pressed', Snd.muted ? 'true' : 'false'); }
+$('btnMute').addEventListener('click', () => { Snd.setMuted(!Snd.muted); syncMute(); });
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250));
+if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+
+(function boot() {
+  const forced = query.get('theme');
+  theme = forced === 'xmas' || forced === 'candy' ? forced : (inChristmasSeason() ? 'xmas' : 'candy');
+  buildKeyboard(); syncMute();
+  document.documentElement.dataset.theme = theme;
+  newRound(false); setTheme(theme, true);
+  if (!store.get('sugarspell.seen') && !query.get('word')) { store.set('sugarspell.seen', '1'); showSheet('help'); }
+  let last = performance.now();
+  (function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!document.hidden) { Ambient.step(dt); FX.step(dt); } requestAnimationFrame(frame); })(last);
+})();
+// Handy for testing / classroom demos: window.SugarSpell.state, .answer()
+window.SugarSpell = { state: S, answer: () => S.target, setTheme, newRound };
+</script>
+</body>
+</html>
