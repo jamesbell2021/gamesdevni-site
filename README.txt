@@ -174,12 +174,16 @@ the section and point it at the new folder.
               strict "every wrong word costs a life" rule, which only allows 3 guesses).
               Candy theme most of the year; the Christmas peppermint theme switches on
               automatically 1-31 December (CONFIG.christmas at the top of the script), and
-              a header button previews either. Word lists (about 950 answers, 7,000
+              a header button cycles candy > Christmas > diet cola (a red/silver/black
+              fizzy look with bubbles, bottle-cap lives and its own tune, made for Claire;
+              deliberately generic, no brand name, logo or font). The cola choice is
+              remembered on that device, so it can be bookmarked; ?theme=cola forces it.
+              Word lists (about 950 answers, 6,000
               accepted guesses) are the ANSWERS / EXTRA_GUESSES strings in the script.
-              Test links: ?theme=xmas, ?theme=candy, ?word=candy. To embed it on another
+              Test links: ?theme=xmas, ?theme=candy, ?theme=cola, ?word=candy. To embed it on another
               page:  <iframe src="silly/sugar-spell/" style="width:100%;height:100dvh;border:0">
               Background music is a synthesised loop with its own on/off button (candy tune
-              in candy mode, Jingle Bells in Christmas mode; loudness is MUSIC_VOL in the
+              in candy mode, Jingle Bells in Christmas mode, a funky bubble groove in cola; loudness is MUSIC_VOL in the
               script, and the tunes are the SONGS tables). thumb.jpg is the card picture,
               share.jpg the link preview.
 

@@ -18,8 +18,11 @@
     * LIVES / DIFFICULTY .... CONFIG.lives and CONFIG.freeGuesses. Set freeGuesses to 0 for
                               the strict rule "every wrong word costs a life" (that gives
                               you only 3 guesses a round, which is very hard!).
-    * TESTING ............... add  ?theme=xmas  or  ?theme=candy  to the address to force a
-                              look, and  ?word=candy  to force the first answer.
+    * LOOKS ................. candy (all year), Christmas (1-31 Dec, automatic) and diet cola
+                              (silver and red with fizzing bubbles). The round button in the header
+                              cycles them; the diet cola look is remembered on that device.
+    * TESTING ............... add  ?theme=xmas, ?theme=candy or ?theme=cola to the address to
+                              force a look, and  ?word=candy  to force the first answer.
   =====================================================================================
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -66,6 +69,27 @@ html[data-theme="xmas"]{
   --card:#fffaf0; --card-ink:#7a1020; --card-edge:#e3243b; --pill:#fff7ec; --pill-ink:#7a1020;
   --go-bg:linear-gradient(#ff5a6e,#c4122b); --go-edge:#7e0a1b; --go-ink:#fff;
 }
+html[data-theme="cola"]{
+  --bg:radial-gradient(ellipse at 50% 112%,rgba(228,0,43,.55) 0,rgba(228,0,43,0) 58%),linear-gradient(172deg,#2b2e35 0%,#15171b 42%,#0b0c0e 100%);
+  --ink:#f4f6f8; --ink-soft:#aab1ba;
+  --title-fill:none; --title-shadow:#fff;
+  --bar:linear-gradient(#e4002b 0 64%,#e9ecef 64% 100%);
+  --btn-bg:linear-gradient(#f6f8fa,#b4bcc5); --btn-edge:#6b727a; --btn-ink:#c8001f;
+  --tile-bg:linear-gradient(#2d3138,#16181c); --tile-bd:#b9c0c8; --tile-edge:#050506; --tile-ink:#fff; --tile-filled:#ff3b4f;
+  --correct:linear-gradient(#ff5262,#c8001f); --correct-edge:#6a000f; --correct-ink:#fff;
+  --present:linear-gradient(#ffffff,#c3cad2); --present-edge:#6e757e; --present-ink:#16181c;
+  --absent:linear-gradient(#5c616b,#353840); --absent-edge:#0b0c0e; --absent-ink:#e6e9ec;
+  --key-bg:linear-gradient(#484d56,#2b2e35); --key-edge:#08090a; --key-ink:#f4f6f8;
+  --life-a:#ff5a68; --life-b:#c8001f;
+  --card:#f3f5f7; --card-ink:#1a1d22; --card-edge:#e4002b; --pill:#e4002b; --pill-ink:#fff;
+  --go-bg:linear-gradient(#ff4457,#c8001f); --go-edge:#6a000f; --go-ink:#fff;
+}
+html[data-theme="cola"] #app::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.07) 40%,rgba(255,255,255,0) 52%);pointer-events:none}
+html[data-theme="cola"] #sheet{background:rgba(4,4,7,.7)}
+html[data-theme="cola"] #hint.warn{color:#ff6b78}
+html[data-theme="cola"] .tile.filled{box-shadow:0 4px 0 var(--tile-edge),0 0 0 2px rgba(255,59,79,.35),0 8px 12px rgba(0,0,0,.3)}
+html[data-theme="cola"] .key[data-state="absent"]{opacity:.38}
+html[data-theme="cola"] .key[data-state="present"]{color:#16181c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#ffc2e2}
@@ -108,6 +132,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;ba
 html[data-theme="xmas"] .title .l1,html[data-theme="xmas"] .title .l4{--c:#ff3b4e;--e:#a0101f}
 html[data-theme="xmas"] .title .l2,html[data-theme="xmas"] .title .l5{--c:#2fc476;--e:#0c7040}
 html[data-theme="xmas"] .title .l3,html[data-theme="xmas"] .title .l6{--c:#ffc61f;--e:#b07c00}
+html[data-theme="cola"] .title{--t-out:#0d0d10}
+html[data-theme="cola"] .title .l1,html[data-theme="cola"] .title .l4{--c:#f2192f;--e:#8a0a16}
+html[data-theme="cola"] .title .l2,html[data-theme="cola"] .title .l5{--c:#ffffff;--e:#8b929b}
+html[data-theme="cola"] .title .l3,html[data-theme="cola"] .title .l6{--c:#cfd5dc;--e:#69717a}
+html[data-theme="cola"] .title h1{filter:drop-shadow(0 0 .22em rgba(255,40,60,.35)) drop-shadow(0 .16em .18em rgba(0,0,0,.5))}
 @keyframes hop{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-.1em) rotate(-2.5deg)}45%{transform:translateY(0) rotate(1.5deg)}}
 .title h1.jump .ltr{animation:jump .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * .05s)}
 @keyframes jump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-.5em) scale(1.25) rotate(-6deg)}70%{transform:translateY(.05em) scale(.95)}100%{transform:translateY(0) scale(1)}}
@@ -120,11 +149,14 @@ html[data-theme="xmas"] .title .l3,html[data-theme="xmas"] .title .l6{--c:#ffc61
 .title .by::before{left:-1.35em}.title .by::after{right:-1.35em;transform:scale(.7)}
 html[data-theme="xmas"] .title .by{background:linear-gradient(rgba(255,255,255,.35) 0 46%,rgba(255,255,255,0) 50%),repeating-linear-gradient(-45deg,#e3243b 0 .5em,#ff5468 .5em 1em);box-shadow:0 0 0 .1em #fff,0 .16em 0 .1em #8e0f1f}
 html[data-theme="xmas"] .title .by::before,html[data-theme="xmas"] .title .by::after{background:#fff}
+html[data-theme="cola"] .title .by{background:linear-gradient(rgba(255,255,255,.3) 0 46%,rgba(255,255,255,0) 50%),linear-gradient(#f0132b,#c10019);box-shadow:0 0 0 .1em #e9ecef,0 .16em 0 .1em #7d0014}
+html[data-theme="cola"] .title .by::before,html[data-theme="cola"] .title .by::after{background:#fff}
 .title .sub{display:block;margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
 @media (max-height:700px){.title .sub{display:none}}
 @media (min-width:700px) and (min-height:700px){.title h1{font-size:46px}.title .sub{font-size:12px}}
-.i-xmas{display:none}.i-candy{display:block}
-html[data-theme="xmas"] .i-xmas{display:block}html[data-theme="xmas"] .i-candy{display:none}
+.i-xmas,.i-cola{display:none}.i-candy{display:block}
+html[data-theme="xmas"] .i-candy{display:none}html[data-theme="xmas"] .i-cola{display:block}
+html[data-theme="cola"] .i-candy{display:none}html[data-theme="cola"] .i-xmas{display:block}
 .i-snd-off{display:none}#btnMute[aria-pressed="true"] .i-snd-on{display:none}#btnMute[aria-pressed="true"] .i-snd-off{display:block}
 .i-mus-off{display:none}#btnMusic[aria-pressed="false"] .i-mus-off{display:block}
 #btnMusic[aria-pressed="false"]{opacity:.8}
@@ -140,6 +172,12 @@ html[data-theme="xmas"] .i-xmas{display:block}html[data-theme="xmas"] .i-candy{d
   background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 22%),conic-gradient(from 20deg,#e3243b 0 12.5%,#fff 0 25%,#e3243b 0 37.5%,#fff 0 50%,#e3243b 0 62.5%,#fff 0 75%,#e3243b 0 87.5%,#fff 0);
   box-shadow:inset 0 -4px 6px rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.2),0 0 0 2px #fff}
 html[data-theme="xmas"] .life .heart{display:none}html[data-theme="xmas"] .life .mint{display:block}
+.life{isolation:isolate}
+.life .cap{display:none;position:relative;width:23px;height:23px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,0) 24%),radial-gradient(circle,#ff4a5b 0 46%,#d4001f 64%,#8a0014 100%);
+  box-shadow:inset 0 -3px 5px rgba(0,0,0,.28),0 3px 0 4px rgba(0,0,0,.3)}
+.life .cap::before{content:"";position:absolute;inset:-4.5px;border-radius:50%;z-index:-1;background:repeating-conic-gradient(#f2f4f6 0 9deg,#a2a9b2 9deg 18deg)}
+html[data-theme="cola"] .life .heart,html[data-theme="cola"] .life .mint{display:none}html[data-theme="cola"] .life .cap{display:block}
 .life.lost{transform:scale(.62);opacity:.55;filter:grayscale(1) brightness(.85)}
 .life.break{animation:lifeBreak .62s ease-in forwards;z-index:3}
 .life.back{animation:lifeBack .5s cubic-bezier(.3,1.8,.5,1)}
@@ -241,9 +279,10 @@ html[data-theme="xmas"] #sheet{background:rgba(2,24,16,.62)}
     <div class="hl"><button class="ibtn" id="btnHelp" aria-label="How to play">?</button></div>
     <div class="title"><h1 id="ttl" aria-label="Claire's Sugar Spell"><span class="by" aria-hidden="true">Claire&rsquo;s</span><br><span aria-hidden="true"><span class="ltr l1" style="--i:0" data-l="S">S</span><span class="ltr l2" style="--i:1" data-l="u">u</span><span class="ltr l3" style="--i:2" data-l="g">g</span><span class="ltr l4" style="--i:3" data-l="a">a</span><span class="ltr l5" style="--i:4" data-l="r">r</span><span class="sp"></span><span class="ltr l6" style="--i:5" data-l="S">S</span><span class="ltr l1" style="--i:6" data-l="p">p</span><span class="ltr l2" style="--i:7" data-l="e">e</span><span class="ltr l3" style="--i:8" data-l="l">l</span><span class="ltr l4" style="--i:9" data-l="l">l</span></span></h1><span class="sub" id="sub">Candy edition</span></div>
     <div class="hr">
-      <button class="ibtn" id="btnTheme" aria-label="Switch between candy and Christmas look">
+      <button class="ibtn" id="btnTheme" aria-label="Switch look: candy, Christmas or diet cola">
         <!-- shows what you will get: a snowflake while in candy mode, a lollipop while in Christmas mode -->
         <svg class="i-candy" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>
+        <svg class="i-cola" viewBox="0 0 24 24"><path d="M7.200 5.500h9.600l-.8 14.300a1.600 1.600 0 0 1-1.600 1.500H9.600a1.600 1.600 0 0 1-1.600-1.500z"/><path d="M7.500 9.500h9M7.800 15.500h8.400M9.500 3h5"/></svg>
         <svg class="i-xmas" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M12 9m-2.8 0a2.8 2.8 0 1 0 5.6 0M12 15.5V22"/></svg>
       </button>
       <button class="ibtn" id="btnMusic" aria-label="Turn background music on or off" aria-pressed="true">
@@ -705,13 +744,19 @@ function inChristmasSeason(d) {
   const c = CONFIG.christmas, v = (d.getMonth() + 1) * 100 + d.getDate(), a = c.startMonth * 100 + c.startDay, b = c.endMonth * 100 + c.endDay;
   return a <= b ? (v >= a && v <= b) : (v >= a || v <= b);
 }
+// Each look: its name tag, what a "life" is called, and words used in the pop-ups.
+const THEME = {
+  candy: { sub: 'Candy edition', color: '#ffc2e2', item: 'heart', items: 'hearts', win: 'Sweet!', lose: 'Oh no!', names: ['Mint', 'Gold', 'Dark'] },
+  xmas:  { sub: 'Peppermint edition', color: '#0a3429', item: 'peppermint', items: 'peppermints', win: 'Merry!', lose: 'Bah, humbug!', names: ['Green', 'Gold', 'Dark'] },
+  cola:  { sub: 'Diet cola edition', color: '#15171b', item: 'bottle cap', items: 'bottle caps', win: 'Refreshing!', lose: 'Gone flat!', names: ['Red', 'Silver', 'Black'] },
+};
 let theme = 'candy';
 function setTheme(t, silent) {
   theme = t;
   document.documentElement.dataset.theme = t;
-  $('sub').textContent = t === 'xmas' ? 'Peppermint edition' : 'Candy edition';
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'xmas' ? '#0a3429' : '#ffc2e2';
-  document.body.style.background = t === 'xmas' ? '#0a3429' : '#ffc2e2'; document.documentElement.style.background = document.body.style.background;
+  $('sub').textContent = THEME[t].sub;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME[t].color;
+  document.body.style.background = THEME[t].color; document.documentElement.style.background = THEME[t].color;
   Ambient.init(); setHint(); Snd.themeChanged();
   if (!silent) { Snd.ui(); FX.themeSwap(); }
 }
@@ -764,7 +809,7 @@ const Snd = (() => {
   }
   function bell(f, t, dur, vol) { [[1, 1], [2.01, 0.38], [2.76, 0.24], [5.4, 0.09]].forEach(([m, a], i) => osc('sine', f * m, 0, t, dur / (1 + i * 0.55), vol * a, 0.004)); }
   function marimba(f, t, dur, vol) { osc('sine', f, 0, t, dur, vol, 0.004); osc('triangle', f * 2, 0, t, dur * 0.5, vol * 0.35, 0.004); osc('sine', f * 4.1, 0, t, dur * 0.2, vol * 0.12, 0.003); }
-  const chime = (f, t, dur, vol) => theme === 'xmas' ? bell(f, t, dur * 1.3, vol * 0.8) : marimba(f, t, dur, vol);
+  const chime = (f, t, dur, vol) => theme === 'xmas' ? bell(f, t, dur * 1.3, vol * 0.8) : theme === 'cola' ? (bell(f, t, dur * 0.9, vol * 0.7), osc('sine', f * 0.6, f, t, 0.07, vol * 0.25, 0.004)) : marimba(f, t, dur, vol);
   function noise(t, dur, vol, type, freq, q, dest) {
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q || 0.7;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(dest || out); s.start(t); s.stop(t + dur + 0.02);
@@ -784,6 +829,11 @@ const Snd = (() => {
       [E5,G5,C6,0,E6,0,C6,G5], [B5,0,G5,D5,G5,0,D5,0], [F5,0,A5,F5,C6,0,A5,F5], [G5,0,B5,G5,D6,0,0,0],
       [C6,0,G5,0,E5,0,G5,0], [B5,0,G5,0,D5,0,G5,0], [A5,0,E5,0,C5,0,E5,0], [F5,0,A5,0,C6,0,A5,0],
       [G5,E5,G5,C6,0,G5,E5,0], [D5,G5,B5,G5,D5,0,0,0], [C5,F5,A5,F5,C5,F5,A5,C6], [B5,0,G5,0,D5,0,G4,0]] },
+    cola: { bpm: 112, chords: 'CFCGAFGCCFCGAFGG', mel: [
+      [E5,0,0,G5,0,E5,C5,0], [F5,0,0,A5,0,F5,C5,0], [E5,0,G5,0,C6,0,G5,E5], [D5,0,0,B5,0,G5,D5,0],
+      [E5,0,0,A5,0,E5,C5,0], [F5,0,A5,0,C6,0,A5,F5], [G5,0,0,B5,0,D6,B5,G5], [C6,0,0,0,G5,0,E5,0],
+      [G5,0,0,E5,0,G5,C6,0], [A5,0,0,F5,0,A5,C6,0], [E5,G5,C6,0,E6,0,C6,G5], [D6,0,0,B5,0,G5,B5,0],
+      [A5,0,0,E5,0,A5,C6,0], [C6,0,A5,0,F5,0,A5,C6], [B5,0,D6,0,G5,0,B5,D6], [D6,0,B5,0,G5,0,0,0]] },
     xmas: { bpm: 120, chords: 'CCCCFFCGCCCCGCCG', mel: [
       [E5,0,E5,0,E5,0,0,0], [E5,0,E5,0,E5,0,0,0], [E5,0,G5,0,C5,0,0,D5], [E5,0,0,0,0,0,0,0],
       [F5,0,F5,0,F5,0,F5,F5], [F5,0,E5,0,E5,0,E5,E5], [E5,0,D5,0,D5,0,E5,0], [D5,0,0,0,G5,0,0,0],
@@ -794,20 +844,22 @@ const Snd = (() => {
   let mgain = null, mTimer = 0, mStep = 0, mNext = 0, mRunning = false, musicOn = store.get('sugarspell.music') !== '0';
   const mf = m => 440 * Math.pow(2, (m - 69) / 12);
   function musicStep(t, i) {
-    const song = SONGS[theme] || SONGS.candy, total = song.chords.length * 8, bar = (i / 8) | 0, st = i % 8, ch = CHORD[song.chords[bar]], sd = 60 / song.bpm / 2, xm = theme === 'xmas';
+    const song = SONGS[theme] || SONGS.candy, total = song.chords.length * 8, bar = (i / 8) | 0, st = i % 8, ch = CHORD[song.chords[bar]], sd = 60 / song.bpm / 2, xm = theme === 'xmas', cl = theme === 'cola';
     // melody (a note rings until the next one, up to half a bar)
     const m = song.mel[bar][st];
     if (m) { let len = 1; while (len < 4 && !song.mel[(bar + ((st + len) / 8 | 0)) % song.chords.length][(st + len) % 8] && len < 8) len++; const f = mf(m), d = Math.max(0.28, len * sd * 1.15);
       if (xm) { [[1, 1], [2.01, 0.34], [2.76, 0.2], [5.4, 0.07]].forEach(([k, a], j) => osc('sine', f * k, 0, t, d * 1.6 / (1 + j * 0.55), 0.2 * a, 0.004, mgain)); }
+      else if (cl) { const bd = Math.min(d, 0.3); osc('sine', f * 0.82, f, t, bd, 0.2, 0.004, mgain); osc('triangle', f * 2, f * 2.2, t, bd * 0.5, 0.05, 0.004, mgain); }   // bubbly bloops
       else { osc('sine', f, 0, t, d, 0.2, 0.004, mgain); osc('triangle', f * 2, 0, t, d * 0.45, 0.06, 0.004, mgain); osc('sine', f * 4.1, 0, t, d * 0.18, 0.025, 0.003, mgain); } }
     // soft arpeggio underneath
     const a = ch.t[[0, 1, 2, 1, 0, 1, 2, 1][st]] + 12; osc('sine', mf(a), 0, t, sd * 2.2, xm ? 0.05 : 0.06, 0.005, mgain);
     // bass on the beat
-    if (st === 0 || st === 4) { osc('sine', mf(ch.r), 0, t, sd * 3.2, 0.34, 0.01, mgain); osc('triangle', mf(ch.r + 12), 0, t, sd * 1.4, 0.07, 0.01, mgain); }
-    else if (!xm && st === 7) osc('sine', mf(ch.r + 7), 0, t, sd * 0.9, 0.18, 0.01, mgain);
+    if (st === 0 || st === 4 || (cl && st === 3)) { osc('sine', mf(ch.r), 0, t, sd * 3.2, 0.34, 0.01, mgain); osc('triangle', mf(ch.r + 12), 0, t, sd * 1.4, 0.07, 0.01, mgain); }
+    else if (!xm && !cl && st === 7) osc('sine', mf(ch.r + 7), 0, t, sd * 0.9, 0.18, 0.01, mgain);
     // gentle percussion
     if (st === 0 || st === 4) osc('sine', 120, 45, t, 0.16, st === 0 ? 0.32 : 0.22, 0.004, mgain);
     if (xm) { if (st % 2 === 0) noise(t, 0.12, st === 0 ? 0.05 : 0.03, 'highpass', 7000, 0.5, mgain); }
+    else if (cl) { noise(t, 0.05, 0.03, 'highpass', 9000, 0.5, mgain); if (st === 2 || st === 6) noise(t, 0.09, 0.05, 'bandpass', 2200, 0.9, mgain); }   // constant fizz
     else { if (st === 2 || st === 6) noise(t, 0.09, 0.06, 'bandpass', 1900, 0.9, mgain); if (st % 2) noise(t, 0.04, 0.025, 'highpass', 8500, 0.5, mgain); }
     return total;
   }
@@ -846,16 +898,21 @@ const Snd = (() => {
     // reveal: low soft tok for wrong, mid chime for "wrong spot", high rising chime for "right spot"
     tile(state, i) {
       go(t => {
-        if (state === 'correct') { const f = SCALE[Math.min(SCALE.length - 1, i + 3)]; chime(f, t, 0.55, 0.42); if (theme === 'xmas') shimmer(t, 0.07); else osc('sine', f * 2, f * 2.6, t, 0.12, 0.1); }
+        if (state === 'correct') { const f = SCALE[Math.min(SCALE.length - 1, i + 3)]; chime(f, t, 0.55, 0.42); if (theme === 'candy') osc('sine', f * 2, f * 2.6, t, 0.12, 0.1); else shimmer(t, theme === 'xmas' ? 0.07 : 0.045); }
         else if (state === 'present') { chime(SCALE[i], t, 0.42, 0.34); }
         else { osc('triangle', 170, 120, t, 0.16, 0.25); }
       });
     },
     // a combo fanfare: rising arpeggio then a big chord (Christmas mode plays the start of a jingle instead)
     win() {
-      duck(theme === 'xmas' ? 4.2 : 2.6);
+      duck(theme === 'xmas' ? 4.2 : 2.8);
       go(t => {
-        if (theme === 'xmas') {
+        if (theme === 'cola') {   // the pssssh of a can opening, then fizzy bell arpeggios and a bubbling tail
+          noise(t, 0.9, 0.22, 'highpass', 5000, 0.5); noise(t + 0.02, 0.5, 0.12, 'bandpass', 9000, 1.2);
+          [N.C5, N.E5, N.G5, N.C6, N.E6, N.G6].forEach((f, i) => { bell(f, t + 0.16 + i * 0.08, 0.9, 0.34); osc('sine', f * 0.5, f, t + 0.16 + i * 0.08, 0.08, 0.16); });
+          const c = t + 0.72; [N.C5, N.G5, N.C6, N.E6].forEach(f => bell(f, c, 1.4, 0.22));
+          for (let k = 0; k < 12; k++) osc('sine', rand(500, 1400), rand(1500, 2600), c + k * 0.07, 0.06, 0.07);
+        } else if (theme === 'xmas') {
           const q = 0.19, mel = [[N.E5, 1], [N.E5, 1], [N.E5, 2], [N.E5, 1], [N.E5, 1], [N.E5, 2], [N.E5, 1], [N.G5, 1], [N.C5, 1.5], [N.D5, 0.5], [N.E5, 3]];
           let x = t; mel.forEach(([f, d]) => { bell(f, x, 0.7, 0.45); bell(f * 2, x, 0.5, 0.12); shimmer(x, 0.05); x += d * q; });
           [N.C5, N.E5, N.G5, N.C6].forEach((f, i) => bell(f, x + 0.12 + i * 0.03, 1.6, 0.3)); shimmer(x + 0.12, 0.12);
@@ -890,6 +947,7 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 const PALETTE = {
   candy: ['#ff5fa8', '#ffe45c', '#5ce8b0', '#7bd7ff', '#b48cff', '#ff9a5c', '#ffffff'],
   xmas: ['#ff3b4e', '#ffffff', '#ffd24a', '#35c476', '#bfeaff', '#ffffff'],
+  cola: ['#e4002b', '#ffffff', '#c9d0d7', '#ff5a68', '#8a9099', '#ffffff'],
 };
 const FX = (() => {
   const cv = $('fx'), g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1; const P = []; const MAX = 650; let rain = 0, rainKind = 'candy';
@@ -900,9 +958,12 @@ const FX = (() => {
     const a = rand(0, 6.283), s = rand(speed * 0.4, speed);
     add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - speed * 0.2, g: 260, life, size, color, shape: shape || 'spark', vr: rand(-6, 6), rot: rand(0, 6) });
   }
-  function popAt(x, y) { if (REDUCED) return; for (let i = 0; i < 7; i++) sparkle(x, y, pick(cols()), 150, rand(0.35, 0.6), rand(2.5, 5), i % 3 ? 'spark' : 'circle'); }
+  const bubble = (x, y, vy, size, life, spread) => add({ x: x + rand(-(spread || 0), spread || 0), y, vx: rand(-22, 22), vy, g: -70, drag: 0.992, life, size, color: '#ffffff', shape: 'bubble', vr: 0 });
+  function popAt(x, y) { if (REDUCED) return;
+    if (theme === 'cola') { for (let i = 0; i < 6; i++) bubble(x, y, -rand(60, 150), rand(2.5, 6), rand(0.6, 1.1), 12); sparkle(x, y, '#ff5a68', 120, 0.4, 3.5); return; } for (let i = 0; i < 7; i++) sparkle(x, y, pick(cols()), 150, rand(0.35, 0.6), rand(2.5, 5), i % 3 ? 'spark' : 'circle'); }
   function tileBurst(x, y, state) {
     if (REDUCED) return; const gold = state === 'present', n = gold ? 8 : 16;
+    if (theme === 'cola') { for (let i = 0; i < n; i++) bubble(x, y, -rand(70, 260), rand(2.5, 8), rand(0.7, 1.4), 18); for (let i = 0; i < 6; i++) sparkle(x, y, gold ? pick(['#ffffff', '#c9d0d7']) : pick(['#e4002b', '#ff5a68', '#ffffff']), 200, 0.6, rand(3, 5), i % 2 ? 'spark' : 'rect'); return; }
     for (let i = 0; i < n; i++) {
       const col = gold ? pick(['#ffe45c', '#fff6b0', '#ffc61f']) : pick(theme === 'xmas' ? ['#35c476', '#ffd24a', '#ffffff', '#ff3b4e'] : ['#5ce8b0', '#ffffff', '#ffe45c', '#ff9ad0']);
       const a = rand(0, 6.283), s = rand(60, gold ? 160 : 260);
@@ -910,21 +971,22 @@ const FX = (() => {
     }
   }
   function celebrate() {
-    const kinds = theme === 'xmas' ? ['flake', 'spark', 'circle', 'rect'] : ['rect', 'circle', 'spark', 'heart'];
+    const kinds = theme === 'xmas' ? ['flake', 'spark', 'circle', 'rect'] : theme === 'cola' ? ['bubble', 'bubble', 'spark', 'rect'] : ['rect', 'circle', 'spark', 'heart'];
     const shoot = (x, y, n, power) => { for (let i = 0; i < n; i++) { const a = rand(-2.6, -0.55), s = rand(power * 0.4, power); add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 520, drag: 0.985, life: rand(1.6, 2.8), size: rand(4, 9), color: pick(cols()), shape: pick(kinds), vr: rand(-8, 8), rot: rand(0, 6) }); } };
     shoot(W * 0.12, H * 0.78, 45, 760); shoot(W * 0.88, H * 0.78, 45, 760);
     setTimeout(() => shoot(W * 0.5, H * 0.62, 70, 880), 220); setTimeout(() => { shoot(W * 0.25, H * 0.7, 40, 700); shoot(W * 0.75, H * 0.7, 40, 700); }, 520);
     rain = REDUCED ? 0 : 1.8; rainKind = theme;
   }
   function shatter(x, y) {
-    if (REDUCED) return; const c = theme === 'xmas' ? ['#e3243b', '#ffffff', '#c4122b'] : ['#ff2f87', '#ff8ac3', '#ffb3d9'];
+    if (REDUCED) return; const c = theme === 'xmas' ? ['#e3243b', '#ffffff', '#c4122b'] : theme === 'cola' ? ['#e4002b', '#e9ecef', '#a2a9b2'] : ['#ff2f87', '#ff8ac3', '#ffb3d9'];
     for (let i = 0; i < 18; i++) { const a = rand(0, 6.283), s = rand(80, 320); add({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 120, g: 900, life: rand(0.7, 1.2), size: rand(3.5, 8), color: pick(c), shape: 'shard', vr: rand(-14, 14), rot: rand(0, 6) }); }
   }
-  function themeSwap() { if (REDUCED) return; for (let i = 0; i < 24; i++) add({ x: rand(0, W), y: -10, vx: rand(-30, 30), vy: rand(120, 300), g: 80, life: rand(1.2, 2), size: rand(3, 6), color: pick(cols()), shape: theme === 'xmas' ? 'flake' : 'rect', vr: rand(-4, 4), rot: rand(0, 6) }); }
+  function themeSwap() { if (REDUCED) return; if (theme === 'cola') { for (let i = 0; i < 30; i++) setTimeout(() => bubble(rand(0, W), H + 8, -rand(180, 420), rand(3, 9), rand(1.2, 2.2), 0), i * 25); return; } for (let i = 0; i < 24; i++) add({ x: rand(0, W), y: -10, vx: rand(-30, 30), vy: rand(120, 300), g: 80, life: rand(1.2, 2), size: rand(3, 6), color: pick(cols()), shape: theme === 'xmas' ? 'flake' : 'rect', vr: rand(-4, 4), rot: rand(0, 6) }); }
   function draw(p, a) {
     g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = a; g.fillStyle = p.color; g.strokeStyle = p.color; const s = p.size;
     switch (p.shape) {
       case 'circle': g.beginPath(); g.arc(0, 0, s * 0.7, 0, 6.283); g.fill(); break;
+      case 'bubble': g.lineWidth = Math.max(1, s * 0.2); g.strokeStyle = '#fff'; g.globalAlpha = a * 0.85; g.beginPath(); g.arc(0, 0, s, 0, 6.283); g.stroke(); g.globalAlpha = a * 0.22; g.fill(); g.globalAlpha = a; g.beginPath(); g.arc(-s * 0.35, -s * 0.35, Math.max(0.9, s * 0.22), 0, 6.283); g.fill(); break;
       case 'rect': g.fillRect(-s, -s * 0.34, s * 2, s * 0.68); break;
       case 'shard': g.beginPath(); g.moveTo(0, -s); g.lineTo(s * 0.8, s * 0.7); g.lineTo(-s * 0.9, s * 0.5); g.closePath(); g.fill(); break;
       case 'heart': g.beginPath(); g.moveTo(0, s * 0.7); g.bezierCurveTo(-s * 1.5, -s * 0.2, -s * 0.6, -s * 1.1, 0, -s * 0.4); g.bezierCurveTo(s * 0.6, -s * 1.1, s * 1.5, -s * 0.2, 0, s * 0.7); g.fill(); break;
@@ -934,7 +996,9 @@ const FX = (() => {
     g.restore();
   }
   function step(dt) {
-    if (rain > 0) { rain -= dt; const n = Math.ceil(dt * 70); for (let i = 0; i < n; i++) add({ x: rand(0, W), y: -12, vx: rand(-40, 40), vy: rand(160, 340), g: 60, drag: 0.995, life: rand(1.4, 2.6), size: rand(3.5, 7.5), color: pick(PALETTE[rainKind]), shape: rainKind === 'xmas' ? pick(['flake', 'flake', 'spark', 'circle']) : pick(['rect', 'rect', 'circle', 'spark', 'heart']), vr: rand(-6, 6), rot: rand(0, 6) }); }
+    if (rain > 0) { rain -= dt; const n = Math.ceil(dt * 70);
+      if (rainKind === 'cola') { for (let i = 0; i < n; i++) add({ x: rand(0, W), y: H + 12, vx: rand(-30, 30), vy: -rand(220, 520), g: -40, drag: 0.996, life: rand(1.4, 2.4), size: rand(3, 10), color: pick(PALETTE.cola), shape: pick(['bubble', 'bubble', 'bubble', 'spark', 'rect']), vr: rand(-6, 6), rot: rand(0, 6) }); }
+      else for (let i = 0; i < n; i++) add({ x: rand(0, W), y: -12, vx: rand(-40, 40), vy: rand(160, 340), g: 60, drag: 0.995, life: rand(1.4, 2.6), size: rand(3.5, 7.5), color: pick(PALETTE[rainKind]), shape: rainKind === 'xmas' ? pick(['flake', 'flake', 'spark', 'circle']) : pick(['rect', 'rect', 'circle', 'spark', 'heart']), vr: rand(-6, 6), rot: rand(0, 6) }); }
     if (!P.length) { if (cv._dirty) { g.clearRect(0, 0, W, H); cv._dirty = false; } return; }
     g.clearRect(0, 0, W, H); cv._dirty = true;
     for (let i = P.length - 1; i >= 0; i--) {
@@ -950,9 +1014,10 @@ const Ambient = (() => {
   const cv = $('bg'), g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, items = [], t = 0;
   function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); init(); }
   function init() {
-    const area = W * H, n = Math.max(24, Math.min(REDUCED ? 14 : 64, Math.round(area / 9000))); items = [];
+    const area = W * H, n = Math.max(24, Math.min(REDUCED ? 14 : 64, Math.round(area / 9000))) * (theme === 'cola' && !REDUCED ? 2 : 1); items = [];
     for (let i = 0; i < n; i++) {
-      if (theme === 'xmas') items.push({ x: rand(0, W), y: rand(0, H), r: rand(1.2, 4.2), vy: rand(16, 46), sw: rand(0.4, 1.4), ph: rand(0, 6.28), amp: rand(8, 26), a: rand(0.45, 0.95), kind: i % 11 === 0 ? 'twinkle' : 'snow' });
+      if (theme === 'cola') { const r = Math.pow(Math.random(), 1.6) * 13 + 2; items.push({ x: rand(0, W), y: rand(0, H), r, vy: -(rand(26, 75) + r * 5), sw: rand(0.6, 1.8), ph: rand(0, 6.28), amp: rand(4, 16), a: rand(0.35, 0.8), kind: 'bubble' }); }
+      else if (theme === 'xmas') items.push({ x: rand(0, W), y: rand(0, H), r: rand(1.2, 4.2), vy: rand(16, 46), sw: rand(0.4, 1.4), ph: rand(0, 6.28), amp: rand(8, 26), a: rand(0.45, 0.95), kind: i % 11 === 0 ? 'twinkle' : 'snow' });
       else items.push({ x: rand(0, W), y: rand(0, H), r: rand(3, 7), vy: -rand(8, 26), sw: rand(0.3, 1.1), ph: rand(0, 6.28), amp: rand(6, 20), rot: rand(0, 6.28), vr: rand(-1.2, 1.2), a: rand(0.5, 0.9), col: pick(PALETTE.candy.slice(0, 6)), kind: i % 5 === 0 ? 'twinkle' : 'sprinkle' });
     }
   }
@@ -963,7 +1028,8 @@ const Ambient = (() => {
       it.y += it.vy * dt; it.x += Math.sin(t * it.sw + it.ph) * it.amp * dt;
       if (it.vy > 0 && it.y > H + 10) { it.y = -10; it.x = rand(0, W); } else if (it.vy < 0 && it.y < -12) { it.y = H + 10; it.x = rand(0, W); }
       if (it.x < -12) it.x = W + 10; else if (it.x > W + 12) it.x = -10;
-      if (it.kind === 'snow') { g.globalAlpha = it.a; g.fillStyle = '#fff'; g.beginPath(); g.arc(it.x, it.y, it.r, 0, 6.283); g.fill(); }
+      if (it.kind === 'bubble') { g.save(); g.globalAlpha = it.a; g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, it.r * 0.14); g.beginPath(); g.arc(it.x, it.y, it.r, 0, 6.283); g.stroke(); g.globalAlpha = it.a * 0.18; g.fillStyle = '#fff'; g.fill(); g.globalAlpha = it.a; g.beginPath(); g.arc(it.x - it.r * 0.35, it.y - it.r * 0.35, Math.max(0.8, it.r * 0.2), 0, 6.283); g.fillStyle = '#fff'; g.fill(); g.restore(); }
+      else if (it.kind === 'snow') { g.globalAlpha = it.a; g.fillStyle = '#fff'; g.beginPath(); g.arc(it.x, it.y, it.r, 0, 6.283); g.fill(); }
       else if (it.kind === 'sprinkle') { it.rot += it.vr * dt; g.save(); g.translate(it.x, it.y); g.rotate(it.rot); g.globalAlpha = it.a; g.fillStyle = it.col; g.fillRect(-it.r, -it.r * 0.3, it.r * 2, it.r * 0.6); g.restore(); }
       else { const tw = 0.5 + 0.5 * Math.sin(t * 2.4 + it.ph); drawStar(it.x, it.y, 2 + it.r * 0.5 * tw, theme === 'xmas' ? '#ffe9a0' : '#fff', 0.35 + 0.65 * tw); }
     }
@@ -1006,7 +1072,7 @@ function fit() {
 function heartSVG(i) {
   return '<svg class="heart" viewBox="0 0 32 30" aria-hidden="true"><defs><linearGradient id="hg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--life-a)"/><stop offset="1" style="stop-color:var(--life-b)"/></linearGradient></defs>' +
     '<path d="M16 28.5C6.5 21 1.8 15.6 1.8 9.8 1.8 5.2 5.2 2 9.4 2c2.7 0 4.900 1.400 6.600 3.900C17.700 3.400 19.900 2 22.600 2c4.200 0 7.600 3.200 7.600 7.800 0 5.800-4.700 11.200-14.200 18.700z" fill="url(#hg' + i + ')" stroke="#fff" stroke-width="2"/>' +
-    '<ellipse cx="9.500" cy="8.500" rx="3.600" ry="2.100" fill="#fff" opacity=".75" transform="rotate(-32 9.500 8.500)"/></svg><div class="mint"></div>';
+    '<ellipse cx="9.500" cy="8.500" rx="3.600" ry="2.100" fill="#fff" opacity=".75" transform="rotate(-32 9.500 8.500)"/></svg><div class="mint"></div><div class="cap"></div>';
 }
 function renderLives(animateBack) {
   livesEl.innerHTML = '';
@@ -1019,7 +1085,7 @@ function renderLives(animateBack) {
   livesEl.setAttribute('aria-label', S.lives + ' of ' + CONFIG.lives + ' lives left');
 }
 function setHint() {
-  const h = $('hint'), used = S.guesses.length, free = Math.max(0, CONFIG.freeGuesses - used), item = theme === 'xmas' ? 'peppermint' : 'heart';
+  const h = $('hint'), used = S.guesses.length, free = Math.max(0, CONFIG.freeGuesses - used), item = THEME[theme].item;
   if (S.over) { h.textContent = ''; h.className = ''; return; }
   if (free > 0) { h.textContent = free === 1 ? 'Sugar rush: 1 free guess left' : 'Sugar rush: ' + free + ' free guesses'; h.className = ''; }
   else if (S.lives === 1) { h.textContent = 'Last ' + item + '! Make it count'; h.className = 'warn'; }
@@ -1143,16 +1209,16 @@ function wordTiles(word, state) { return '<div class="word">' + [...word].map((c
 function showSheet(kind, n) {
   const sh = $('sheet'); let h = '';
   if (kind === 'win') {
-    h = '<h2>' + (theme === 'xmas' ? 'Merry!' : 'Sweet!') + '</h2><p>' + (WIN_LINES[Math.min(n - 1, WIN_LINES.length - 1)]) + '</p>' + wordTiles(S.target, 'correct') +
+    h = '<h2>' + THEME[theme].win + '</h2><p>' + (WIN_LINES[Math.min(n - 1, WIN_LINES.length - 1)]) + '</p>' + wordTiles(S.target, 'correct') +
       '<div class="stats"><div><b>' + S.streak + '</b>Streak</div><div><b>' + S.best + '</b>Best</div><div><b>' + n + '</b>Guesses</div></div><button class="go" id="goNext" type="button">Next word</button>';
   } else if (kind === 'lose') {
-    h = '<h2>' + (theme === 'xmas' ? 'Bah, humbug!' : 'Oh no!') + '</h2><p>You ran out of ' + (theme === 'xmas' ? 'peppermints' : 'hearts') + '. The word was</p>' + wordTiles(S.target, 'present') +
+    h = '<h2>' + THEME[theme].lose + '</h2><p>You ran out of ' + THEME[theme].items + '. The word was</p>' + wordTiles(S.target, 'present') +
       '<div class="stats"><div><b>0</b>Streak</div><div><b>' + S.best + '</b>Best</div></div><button class="go" id="goAgain" type="button">Play again</button>';
   } else {
-    const item = theme === 'xmas' ? 'peppermints' : 'hearts';
+    const item = THEME[theme].items, nm = THEME[theme].names;
     const eg = (w, st) => '<div class="eg">' + [...w].map((c, i) => '<div class="tile"' + (st[i] ? ' data-state="' + st[i] + '"' : '') + '><span>' + c + '</span></div>').join('') + '</div>';
     h = '<h2>How to play</h2><p style="margin-top:0">Guess the secret ' + COLS + '-letter word.</p>' + eg('candy', ['correct', '', '', '', '']) +
-      '<ul class="how"><li><b>Mint</b> letter: right letter, right spot.</li><li><b>Gold</b> letter: right letter, wrong spot.</li><li><b>Dark</b> letter: not in the word.</li>' +
+      '<ul class="how"><li><b>' + nm[0] + '</b> letter: right letter, right spot.</li><li><b>' + nm[1] + '</b> letter: right letter, wrong spot.</li><li><b>' + nm[2] + '</b> letter: not in the word.</li>' +
       '<li>You have <b>' + CONFIG.lives + ' ' + item + '</b>. ' + (CONFIG.freeGuesses ? 'Your first <b>' + CONFIG.freeGuesses + ' guesses are free</b>, then' : 'Every time') + ' a wrong word costs you one. Lose them all and it is game over!</li>' +
       '<li>Solve it to refill your ' + item + ' and grow your streak.</li></ul><button class="go" id="goHelp" type="button">Let&rsquo;s play!</button>';
   }
@@ -1178,7 +1244,7 @@ $('btnHelp').addEventListener('click', () => { if (!S.modal) { Snd.ui(); showShe
     for (let i = 0; i < 5; i++) setTimeout(() => { Snd.tile('correct', i); FX.popAt(r.left + r.width * (0.15 + i * 0.175), y); }, i * 90); FX.tileBurst(x, y, 'correct'); vibrate(10);
     setTimeout(() => { t.classList.remove('jump'); busy = false; }, 900); });
 })();
-$('btnTheme').addEventListener('click', () => setTheme(theme === 'xmas' ? 'candy' : 'xmas'));
+$('btnTheme').addEventListener('click', () => { const next = { candy: 'xmas', xmas: 'cola', cola: 'candy' }[theme]; store.set('sugarspell.theme', next === 'cola' ? 'cola' : ''); setTheme(next); });   // choosing the diet cola look sticks for next visit
 function syncMute() { $('btnMute').setAttribute('aria-pressed', Snd.muted ? 'true' : 'false'); }
 $('btnMute').addEventListener('click', () => { Snd.setMuted(!Snd.muted); syncMute(); });
 function syncMusic() { $('btnMusic').setAttribute('aria-pressed', Snd.musicOn ? 'true' : 'false'); }
@@ -1188,7 +1254,8 @@ if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 
 (function boot() {
   const forced = query.get('theme');
-  theme = forced === 'xmas' || forced === 'candy' ? forced : (inChristmasSeason() ? 'xmas' : 'candy');
+  const saved = store.get('sugarspell.theme');
+  theme = (forced === 'xmas' || forced === 'candy' || forced === 'cola') ? forced : (saved === 'cola' ? 'cola' : (inChristmasSeason() ? 'xmas' : 'candy'));
   buildKeyboard(); syncMute(); syncMusic();
   document.documentElement.dataset.theme = theme;
   newRound(false); setTheme(theme, true);
