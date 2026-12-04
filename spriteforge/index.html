@@ -1145,15 +1145,35 @@ function analyzeBaseSprite(grid) {
 
 // ---------- the movers ----------
 // Re-draws a layer row by row between key rows, so nothing can tear: rows are repeated or dropped as the keys move.
+// Picks which source rows fill n destination rows. Squashing drops the rows most like their neighbours and
+// stretching repeats them, so the distinctive rows (a foot, a belt, an eye line) are never the ones lost.
+function sprPickRows(src, s0, s1, n, keepLast) {
+  const rows = []; for (let y = s0; y <= s1; y++) rows.push(y);
+  if (!rows.length) rows.push(s0);
+  const N = src.length, diff = (a, b) => { const A = src[a], B = src[b]; if (!A || !B) return N; let d = 0; for (let x = 0; x < N; x++) if ((A[x] || '') !== (B[x] || '')) d++; return d; };
+  const redundancy = i => { const p = i > 0 ? diff(rows[i], rows[i - 1]) : 99, q = i < rows.length - 1 ? diff(rows[i], rows[i + 1]) : 99; return Math.min(p, q); };
+  while (rows.length > n && rows.length > 1) {
+    let bi = -1, bc = 1e9;
+    for (let i = 1; i < rows.length - (keepLast ? 1 : 0); i++) { const c = redundancy(i) + Math.abs(i - rows.length / 2) * 0.001; if (c < bc) { bc = c; bi = i; } }
+    if (bi < 0) break; rows.splice(bi, 1);
+  }
+  while (rows.length < n && n <= 96) {
+    let bi = 0, bc = 1e9;
+    for (let i = 0; i < rows.length; i++) { const c = redundancy(i) + (i === rows.length - 1 && keepLast ? 50 : 0) + Math.abs(i - rows.length / 2) * 0.001; if (c < bc) { bc = c; bi = i; } }
+    rows.splice(bi, 0, rows[bi]);
+  }
+  return rows;
+}
+// Re-draws a layer row by row between key rows, so nothing can tear.
 function sprRemapRows(src, sK, dK, xK, sx, cx) {
   const N = src.length, out = createEmptyGrid(N); sx = sx || 1;
   for (let i = 0; i < dK.length - 1; i++) {
     const d0 = dK[i], d1 = dK[i + 1]; if (d1 < d0) continue;
-    const last = i === dK.length - 2;
-    for (let y = d0; y <= (last ? d1 : d1 - 1); y++) {
+    const last = i === dK.length - 2, dEnd = last ? d1 : d1 - 1, sEnd = last ? sK[i + 1] : sK[i + 1] - 1;
+    const pick = sprPickRows(src, sK[i], Math.max(sK[i], sEnd), dEnd - d0 + 1, last);
+    for (let y = d0; y <= dEnd; y++) {
       if (y < 0 || y >= N) continue;
-      const t = d1 === d0 ? 0 : (y - d0) / (d1 - d0);
-      const ys = Math.round(sK[i] + (sK[i + 1] - sK[i]) * t), dx = Math.round(xK[i] + (xK[i + 1] - xK[i]) * t), row = src[ys];
+      const t = d1 === d0 ? 0 : (y - d0) / (d1 - d0), dx = Math.round(xK[i] + (xK[i + 1] - xK[i]) * t), row = src[pick[y - d0]];
       if (!row) continue;
       for (let x = 0; x < N; x++) { const xs = sx === 1 ? x - dx : Math.round(cx + (x - dx - cx) / sx); if (xs >= 0 && xs < N && row[xs]) out[y][x] = row[xs]; }
     }
@@ -1197,8 +1217,8 @@ function sprRender(R, P) {
   const fx = y => { const s = sk; return y <= s[1] ? dTop + (dMid - dTop) * (y - s[0]) / Math.max(1, s[1] - s[0]) : dMid + (dBot - dMid) * (y - s[1]) / Math.max(1, s[2] - s[1]); };
   // legs (stretchy: they follow the hip down or up, and shorten when the foot lifts)
   if (!blob) for (const k of ['legL', 'legR']) {
-    const lg = R.legs[k]; if (!lg) continue; const q = P[k] || {}, lift = Math.max(0, Math.min(q.lift || 0, lg.y1 - lg.y0));
-    const top = dk[2] + 1, bot = Math.max(top, R.maxY - lift);
+    const lg = R.legs[k]; if (!lg) continue; const q = P[k] || {}, lift = Math.max(0, Math.min(q.lift || 0, Math.max(1, Math.floor((lg.y1 - lg.y0 + 1) * 0.4))));
+    const len = lg.y1 - lg.y0 + 1, bot = R.maxY - lift, top = Math.min(dk[2] + 1, bot - Math.max(2, Math.ceil(len * 0.6)) + 1);   // legs never get squashed below 60%: the hem overlaps them instead
     out = sprMerge(out, sprRemapRows(lg.layer, [lg.y0, lg.y1], [top, bot], [dBot, dBot + (q.dx || 0)], 1, R.cx));
   }
   sprBlit(out, body);
@@ -1206,11 +1226,11 @@ function sprRender(R, P) {
   for (const k of ['armL', 'armR']) {
     const a = R.arms[k]; if (!a) continue; const q = P[k] || {}, sdy = Math.round(fy(a.py) - a.py), sdx = Math.round(fx(a.py));
     let layer;
-    if (a.prop || a.long) { layer = sprXform(a.layer, { px: a.px, py: a.py, rot: -a.side * (q.rot || 0), dx: sdx + a.side * (q.out || 0), dy: sdy - (q.hand || 0) }); }
+    if (a.prop || a.long) { layer = sprXform(a.layer, { px: a.px, py: a.py, rot: -a.side * (q.rot || 0), dx: sdx + a.side * (q.out || 0), dy: sdy - (q.hand || 0) }); if (q.rot) layer = sprCloseCracks(layer); }
     else {
       const hand = q.hand || 0, y1 = Math.max(a.y0 + sdy + 1, a.y1 + sdy - hand);
       layer = sprRemapRows(a.layer, [a.y0, a.y1], [a.y0 + sdy, y1], [sdx, sdx + a.side * (q.out || 0)], 1, R.cx);
-      if (q.rot) layer = sprXform(layer, { px: a.px + sdx, py: a.py + sdy, rot: -a.side * q.rot });
+      if (q.rot) layer = sprCloseCracks(sprXform(layer, { px: a.px + sdx, py: a.py + sdy, rot: -a.side * q.rot }));
     }
     sprBlit(out, layer);
     info[k] = { tip: sprFarthest(layer, a.px + sdx, a.py + sdy) || [a.px, a.py], sh: [a.px + sdx, a.py + sdy], len: a.len };
@@ -1234,16 +1254,20 @@ function sprRotateWhole(g, R, deg) {
 }
 
 // ---------- tidy-up ----------
-function sprTidy(g, baseHoles) {
+function sprTidy(g) {   // removes isolated specks
   const N = g.length, out = cloneGrid(g);
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    if (out[y][x]) { // remove specks
-      let n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && sprAt(g, x + dx, y + dy)) n++;
-      if (n === 0) out[y][x] = null;
-    } else if (!baseHoles[y][x]) { // close one-pixel cracks made by the movers
-      const l = sprAt(g, x - 1, y), r = sprAt(g, x + 1, y), u = sprAt(g, x, y - 1), d = sprAt(g, x, y + 1);
-      if (l && r) out[y][x] = l; else if (u && d) out[y][x] = u;
-    }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (out[y][x]) {
+    let n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && sprAt(g, x + dx, y + dy)) n++;
+    if (n === 0) out[y][x] = null;
+  }
+  return out;
+}
+// closes one-pixel cracks that rotating a thin arm or sword can leave (only ever used on the rotated layer itself)
+function sprCloseCracks(g) {
+  const N = g.length, out = cloneGrid(g);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!g[y][x]) {
+    const l = sprAt(g, x - 1, y), r = sprAt(g, x + 1, y), u = sprAt(g, x, y - 1), d = sprAt(g, x, y + 1);
+    if (l && r) out[y][x] = l; else if (u && d) out[y][x] = u;
   }
   return out;
 }
@@ -1290,7 +1314,7 @@ function sprPoses(R, st) {
         for (let i = 0; i < 6; i++) P.push({ kTop: hip[i], kMid: hip[i], kBot: hip[i], dxTop: lean[i], dxMid: lean[i] > 0 ? 1 : lean[i] < 0 ? -1 : 0, legL: { lift: lL[i] }, legR: { lift: lR[i] }, armL: { hand: hL[i] }, armR: { hand: -hL[i] } });
         break; }
       case 'RUN': {
-        const lL = [0, 3, 3, 0, 0, 0], lR = [0, 0, 0, 0, 3, 3], fL = [-2, 0, 2, 2, 0, -2], fR = [2, 0, -2, -2, 0, 2], hip = [1, 0, -1, 1, 0, -1], aR = [-1, 0, 2, 2, 0, -1];
+        const lL = [0, 3, 3, 0, 0, 0], lR = [0, 0, 0, 0, 3, 3], fL = [-2, 0, 2, 2, 0, -2], fR = [2, 0, -2, -2, 0, 2], hip = [1, 0, -1, 1, 0, -1].map(v => v > 0 ? Math.min(v, Math.max(0, R.legRows - 5)) : v), aR = [-1, 0, 2, 2, 0, -1];
         for (let i = 0; i < 6; i++) P.push({ kTop: hip[i] + 1, kMid: hip[i], kBot: hip[i], dxTop: 2, dxMid: 1, legL: { lift: lL[i], dx: fL[i] }, legR: { lift: lR[i], dx: fR[i] }, armR: { hand: aR[i], out: 1 }, armL: { hand: aR[(i + 3) % 6], out: 1 } });
         break; }
       case 'JUMP': {
@@ -1388,7 +1412,7 @@ function sprPoses(R, st) {
 // ---------- building the frames ----------
 function sprBuildFrame(R, P, holes, base) {
   const r = sprRender(R, P), g = r.grid, I = r.info;
-  let out = sprTidy(g, holes);
+  let out = sprTidy(g);
   if (P.tint) sprTint(out, P.tint[0], P.tint[1]);
   if (P.dissolve) sprDissolve(out, P.dissolve);
   const wa = I.armR && R.arms.armR && R.arms.armR.prop ? I.armR : (I.armR || I.armL), N = R.size;
