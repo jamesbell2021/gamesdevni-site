@@ -744,3 +744,5 @@ nav ul a.nav-music:hover{background:#ff4fa3;color:var(--bg);text-shadow:none}
 .turnout .video-note{font-size:12px;opacity:.7;margin-bottom:28px}
 .turnout .pitch{margin-bottom:36px}
 .turnout ul.ticks li::before{background:#d9b45a}
+.turnout .to-wip{margin-top:18px;max-width:78ch;border-left:4px solid #d9b45a;background:rgba(217,180,90,.12);padding:14px 18px;color:#efe3c4;font-size:15px}
+.turnout .to-wip strong{color:#d9b45a}
