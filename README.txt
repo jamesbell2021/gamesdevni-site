@@ -19,6 +19,18 @@ section. Its styles are the ABOUT PAGE block at the end of site.css.
 Upload the whole folder as it is: index.html, games.html, site.css,
 screenshots/, video/.
 
+MAKE PIXEL SPRITES (added 4 December 2026): spriteforge/index.html is SpriteForge,
+a single-file pixel sprite editor with an auto-animator (draw one base sprite, get
+12 animations), a playable test stage and PNG sheet + JSON atlas + Godot 4 .tres
+export. It is hosted here (not in free_music_makers) because it is not music. The
+front page has a "Make your own pixel sprites" section (#sprites, right after #music;
+styles in the MAKE PIXEL SPRITES block at the end of site.css) and a footer link. The
+menu button that used to say "Free Music" now says "Free Tools" and still jumps to #music
+(the sprites section sits directly under it). spriteforge/thumb.jpg and share.jpg are
+the card and social images. Based on a user-supplied "SPRITEFORGE 8-BIT" file that did
+not run (duplicate const declarations); the animator, presets and backdrops are its
+code, the interface and save/export code were rewritten.
+
 MAKE GAME MUSIC (added 29 November 2026): two free chiptune tools for games
 students, Bit Pocket, Jingle Bits, Grave Bits (horror), Astro Theremin
 (a 1950s sci-fi touch theremin), Buzz Box (a 1970s pen organ) Chroma Sampler

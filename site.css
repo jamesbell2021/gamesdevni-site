@@ -721,3 +721,13 @@ nav ul a.nav-music:hover{background:#ff4fa3;color:var(--bg);text-shadow:none}
 @media (min-width:1241px) and (max-width:1420px){nav ul{gap:12px;letter-spacing:.06em}}
 /* five music cards: three then two */
 .tools .silly-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+
+/* ============ MAKE PIXEL SPRITES (index.html #sprites; the tool lives in spriteforge/) ============ */
+.tools.sprites{background:linear-gradient(180deg,rgba(41,173,255,.08),transparent 60%),var(--bg)}
+.tools.sprites .eyebrow{color:#7cc8ff}
+.tools.sprites h2 .hl{color:#29adff;transform:rotate(1.5deg)}
+.tools.sprites .tool-card{background:#e8f4ff;box-shadow:6px 6px 0 #29adff}
+.tools.sprites .tool-card:hover{box-shadow:8px 10px 0 #29adff}
+.tools.sprites .tool-card h3{color:#0a5a99}
+.tools.sprites .tool-card:hover .silly-btn{background:#29adff;border-color:#29adff;color:#06121f}
+.tools.sprites .silly-grid{grid-template-columns:minmax(0,420px)}

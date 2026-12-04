@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="SpriteForge: a free pixel sprite editor that animates your character for you. Draw once and get 12 game-ready animations, then export a sprite sheet, atlas JSON and a Godot 4 SpriteFrames file. Works on phones. From 3BL_Indie.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SpriteForge | Free Pixel Sprite Animator by 3BL_Indie">
+<meta property="og:description" content="Draw one pixel character and SpriteForge animates it: idle, walk, run, jump, climb, attack and more. Free sprite sheet, JSON and Godot 4 export.">
+<meta property="og:url" content="https://jamesbell2021.github.io/gamesdevni-site/spriteforge/">
+<meta property="og:image" content="https://jamesbell2021.github.io/gamesdevni-site/spriteforge/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jamesbell2021.github.io/gamesdevni-site/spriteforge/share.jpg">
+<!--ARTIFACT-START-->
+<title>SpriteForge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#16171d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@400;600;700&display=swap">
+<style>
+/* Layout: phone-portrait first. One device column (drawing screen, tools, palette, frames,
+   animator, preview stage); saving, export, backdrops and help sit beside it on wide screens.
+   The pixel-colour barber-pole case is SpriteForge's own look; the LCD is the shared look of the
+   other 3BL_Indie makers. Single dark page, so no light theme. */
+:root{
+  color-scheme:dark;
+  --bg:#16171d; --fg:#f3f1ea; --dim:#a9a6b8; --edge:#0a0a10; --panel:#1d1e27;
+  --gold:#ffb800; --cyan:#00e5ff; --lime:#a3ff12; --pink:#ff2a85; --orange:#ff5500; --coral:#ff4a36;
+  --font-pixel:"Press Start 2P",ui-monospace,"Courier New",monospace;
+  --font-body:"Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+  --lcd-bg:#a9bb6c; --lcd-off:#9cae61; --lcd-mid:#62803c; --lcd-ink:#1d3317;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{margin:0;font-family:var(--font-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 56px;
+  -webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle at 12% 8%,rgba(255,0,77,.16),transparent 38%),radial-gradient(circle at 88% 70%,rgba(41,173,255,.15),transparent 40%),
+    radial-gradient(#2a2c37 1px,transparent 1px) 0 0/20px 20px,var(--bg)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,470px) minmax(0,1fr);align-items:start}}
+
+/* ---------- the case: pixel-colour barber pole, four shell colours ---------- */
+.device{--shell:#2d323c;--shell2:#1d2129;--label:#e9ebef;--sub:rgba(233,235,239,.72);
+  width:100%;max-width:470px;margin:0 auto 14px;padding:12px 12px 14px;border-radius:24px;display:flex;flex-direction:column;gap:10px;color:var(--label);
+  border:7px solid transparent;
+  background:linear-gradient(180deg,var(--shell),var(--shell2)) padding-box,
+    repeating-linear-gradient(-45deg,#ff004d 0 12px,#ffa300 12px 24px,#ffec27 24px 36px,#00e436 36px 48px,#29adff 48px 60px,#8b5cf6 60px 72px) border-box;
+  box-shadow:0 14px 0 #0a0b0f,0 26px 46px rgba(0,0,0,.65),inset 0 2px 1px rgba(255,255,255,.12)}
+.device.case-pvc{--shell:#eef0f2;--shell2:#d5d9de;--label:#23262d;--sub:rgba(35,38,45,.7)}
+.device.case-safety{--shell:#ff7a2e;--shell2:#e65a12;--label:#1b0d03;--sub:rgba(27,13,3,.72)}
+.device.case-blue{--shell:#2f6bff;--shell2:#1f4fd8;--label:#f3f6ff;--sub:rgba(243,246,255,.78)}
+.plate{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bolt{width:20px;height:20px;border-radius:5px;flex:none;background:linear-gradient(135deg,#c7ccd4,#7b828e);border:2px solid #14161b;position:relative;box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
+.bolt::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:3px;margin-top:-1.5px;background:#14161b;transform:rotate(35deg)}
+.brand{flex:1 1 auto;min-width:0}
+.brand .bn{display:flex;align-items:center;gap:6px}
+.brand b{font-family:var(--font-pixel);font-size:12px;letter-spacing:1px;line-height:1;white-space:nowrap}
+.brand i{white-space:nowrap;font-style:normal;font-family:var(--font-pixel);font-size:7px;background:#ff004d;color:#fff;padding:4px 5px;border-radius:4px}
+.brand small{display:block;font-size:9px;letter-spacing:1.5px;font-weight:700;color:var(--sub);margin-top:5px}
+.mini{font-family:var(--font-pixel);font-size:7px;letter-spacing:.5px;padding:8px 8px;border-radius:7px;border:2px solid var(--edge);background:#23252e;color:#f1f3f5;box-shadow:0 2px 0 var(--edge);line-height:1.2}
+.mini:active{transform:translateY(2px);box-shadow:none}
+.mini:disabled{opacity:.4}
+.minis{display:flex;gap:6px;flex:none}
+
+/* ---------- the LCD (same look as the other 3BL_Indie makers; four screen colours) ---------- */
+.bezel{background:#0b0c10;border-radius:12px;padding:8px;border:2px solid var(--edge);box-shadow:inset 0 2px 8px rgba(0,0,0,.8)}
+.lcdbar{display:flex;justify-content:space-between;gap:8px;background:var(--lcd-bg);color:var(--lcd-ink);font-family:var(--font-pixel);font-size:7px;line-height:1;padding:6px 6px 5px;border-radius:4px 4px 0 0;border-bottom:2px solid var(--lcd-mid);white-space:nowrap;overflow:hidden}
+.lcdbar span:first-child{overflow:hidden;text-overflow:ellipsis}
+.lcd-wrap{position:relative;overflow:hidden;background:var(--lcd-bg);display:flex;justify-content:center;border-radius:0 0 4px 4px}
+.lcd-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 18px rgba(0,0,0,.35)}
+#editorCanvas{display:block;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;image-rendering:pixelated;image-rendering:crisp-edges}
+#stage{display:block;width:100%;aspect-ratio:4/3;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;outline:none}
+#sheetCanvas{display:block;max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.lcd-wrap.sheet{padding:8px;min-height:60px;align-items:center}
+
+/* ---------- coloured rubber keys ---------- */
+.c-orange{--p1:#ff8a3d;--p2:#ff5500;--p3:#9c2f00;--ink:#1c0a00}
+.c-cyan{--p1:#25dcf5;--p2:#00b4d8;--p3:#006d85;--ink:#072229}
+.c-yellow{--p1:#ffd43b;--p2:#f5b800;--p3:#9c7400;--ink:#291e00}
+.c-lime{--p1:#a9f536;--p2:#82d60d;--p3:#4d8202;--ink:#162600}
+.c-magenta{--p1:#ff5ca8;--p2:#e0287d;--p3:#8a0f48;--ink:#fff}
+.c-coral{--p1:#ff6b57;--p2:#f04832;--p3:#9e2314;--ink:#fff}
+.c-violet{--p1:#9b7bff;--p2:#7048e8;--p3:#3d1f9e;--ink:#fff}
+.c-dark{--p1:#3b3f4c;--p2:#262932;--p3:#0f1116;--ink:#f1f3f5}
+.btn{border:0;color:var(--ink,#fff);background:linear-gradient(180deg,var(--p1),var(--p2));
+  box-shadow:0 5px 0 var(--p3),0 7px 10px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.5);transition:transform .06s,box-shadow .06s;
+  font-family:var(--font-pixel);font-size:7px;line-height:1.4;padding:8px 2px;min-height:44px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;
+  user-select:none;-webkit-user-select:none}
+.btn:active,.btn.on{transform:translateY(4px);box-shadow:0 1px 0 var(--p3),0 2px 4px rgba(0,0,0,.3)}
+.btn.on{outline:3px solid #fff;outline-offset:-3px}
+.btn:disabled{opacity:.45}
+.btn.row1{flex-direction:row;gap:6px;font-size:8px}
+.btn.big{min-height:54px;font-size:9px}
+.btn small{font-size:6px;opacity:.8}
+.btn .ar{font-family:var(--font-body);font-size:16px;line-height:1;font-weight:700}
+.btn.armed{background:var(--coral);color:#fff;animation:blink .5s steps(2) infinite}
+.k{display:grid;gap:7px}
+.k3{grid-template-columns:repeat(3,1fr)}.k4{grid-template-columns:repeat(4,1fr)}.k5{grid-template-columns:repeat(5,1fr)}.k6{grid-template-columns:repeat(6,1fr)}
+.label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--font-pixel);font-size:7px;letter-spacing:.5px;line-height:1.5}
+.label b{font-weight:normal;color:var(--sub)}
+.dev-in{display:flex;gap:7px;align-items:stretch}
+.dev-in input,.dev-in select{background:#0f1015;color:#f1f3f5;border:2px solid var(--edge);border-radius:8px;padding:9px 10px;min-width:0;font-size:14px;font-weight:600;text-transform:uppercase}
+.dev-in input{flex:1 1 40%}
+.dev-in select{flex:1 1 55%}
+.sizes{display:flex;gap:6px;flex:none}
+.sizes .btn{min-width:38px;min-height:42px;font-size:8px}
+
+/* palette */
+.pal-top{display:flex;gap:8px;align-items:center}
+.chip{width:44px;height:44px;border-radius:9px;border:3px solid #fff;box-shadow:0 3px 0 var(--edge);flex:none;background:#ff004d}
+.pal-top .hex{font-family:var(--font-pixel);font-size:8px;flex:1;min-width:0}
+.pal-top select{background:#0f1015;color:#f1f3f5;border:2px solid var(--edge);border-radius:8px;padding:8px 6px;font-size:13px;font-weight:600;max-width:46%}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.sw{aspect-ratio:1;border-radius:7px;border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);padding:0}
+.sw:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.sw.cur{outline:3px solid #fff;outline-offset:1px}
+.recent{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.recent .sw{width:26px;aspect-ratio:1;flex:none}
+.recent .rl{font-family:var(--font-pixel);font-size:6px;color:var(--sub);margin-right:2px}
+
+/* frames */
+.strip{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;background:rgba(0,0,0,.16);border-radius:12px;padding-inline:8px}
+.fr{flex:none;width:58px;border-radius:9px;background:#0f1015;border:3px solid var(--edge);padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#f1f3f5}
+.fr canvas{width:44px;height:44px;image-rendering:pixelated;background:repeating-conic-gradient(#1b202e 0 25%,#151924 0 50%) 0 0/8px 8px}
+.fr span{font-family:var(--font-pixel);font-size:6px}
+.fr.on{border-color:var(--gold);box-shadow:0 0 10px rgba(255,184,0,.5)}
+
+/* stage controls */
+.fps{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.16);border-radius:12px;padding:6px 10px}
+.fps label{font-family:var(--font-pixel);font-size:7px;white-space:nowrap}
+.fps input{flex:1;min-width:0;accent-color:var(--gold);height:32px}
+.fps b{font-family:var(--font-pixel);font-size:8px;min-width:2.4em;text-align:right;font-weight:normal}
+.bgrow{display:flex;gap:7px;align-items:stretch}
+.bgrow .btn{flex:none;width:52px}
+.bgname{flex:1;display:flex;align-items:center;justify-content:center;font-family:var(--font-pixel);font-size:8px;background:rgba(0,0,0,.2);border-radius:10px;text-align:center;padding:4px}
+.pad4{display:grid;gap:7px;grid-template-columns:repeat(4,1fr)}
+.pad4 .btn{min-height:50px;touch-action:none}
+.hidden{display:none!important}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;font-weight:600;color:var(--sub);text-align:center;line-height:1.3}
+
+/* ---------- side panels ---------- */
+.side{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:470px;width:100%;margin:0 auto}
+@media (min-width:900px){.side{max-width:none}}
+details.panel{background:var(--panel);border:2px solid var(--edge);border-radius:var(--r);box-shadow:0 4px 0 var(--edge)}
+details.panel>summary{list-style:none;cursor:pointer;padding:14px;font-family:var(--font-pixel);font-size:10px;display:flex;align-items:center;gap:10px}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary::before{content:"\25B6";font-size:8px;color:var(--gold);transition:transform .15s}
+details.panel[open]>summary::before{transform:rotate(90deg)}
+details.panel>summary .tag{margin-left:auto;font-size:7px;color:var(--dim);text-align:right}
+.pbody{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{min-width:0}
+.fld{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}
+.fld>span{font-family:var(--font-pixel);font-size:7px;color:var(--dim)}
+select.sel,input.txt{background:#0f1015;border:2px solid var(--edge);border-radius:7px;padding:9px 10px;width:100%;font-size:15px}
+.pbtn{border:2px solid var(--edge);border-radius:7px;background:#2a2c36;padding:10px 12px;font-family:var(--font-pixel);font-size:8px;box-shadow:0 3px 0 var(--edge);line-height:1.3}
+.pbtn:active{transform:translateY(3px);box-shadow:none}
+.pbtn.go{background:var(--lime);color:#162600}
+.pbtn.armed{background:var(--coral);color:#fff;animation:blink .5s steps(2) infinite}
+.pbtn.on{outline:3px solid #fff;outline-offset:-3px}
+@keyframes blink{50%{opacity:.6}}
+.note{font-size:13px;color:var(--dim);margin:0}
+.status{font-family:var(--font-pixel);font-size:8px;color:var(--lime);min-height:10px;line-height:1.5}
+.lib{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.libi{display:flex;gap:6px;align-items:center;background:#0f1015;border:1px solid var(--edge);border-radius:7px;padding:6px 6px 6px 10px}
+.libi .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-pixel);font-size:8px}
+.libi .dt{font-size:12px;color:var(--dim);white-space:nowrap}
+.libi .pbtn{padding:8px}
+.bggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.bggrid .pbtn{padding:10px 6px;font-size:7px;text-align:center}
+.help h3{font-family:var(--font-pixel);font-size:9px;color:var(--gold);margin:6px 0 0;font-weight:normal}
+.help ol,.help ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.help p{margin:0}
+kbd{font-family:var(--font-pixel);font-size:8px;background:#0f1015;border:1px solid var(--edge);border-radius:4px;padding:2px 5px}
+.keytable{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;align-items:center}
+.promo{background:linear-gradient(135deg,#1b1206,#0b0705);border:2px solid #FF8C2B;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 0 var(--edge),0 0 24px rgba(255,140,43,.18)}
+.promo .eyebrow{font-family:var(--font-pixel);font-size:7px;color:#FF8C2B;letter-spacing:1px;margin:0}
+.promo h2{font-family:var(--font-pixel);font-size:12px;line-height:1.5;margin:0;color:#fff4e6}
+.promo p{margin:0;font-size:14px;color:#e8d6c2}
+.promo a{text-decoration:none;color:inherit}
+.promo .pbtn.fif{background:#FF8C2B;color:#1b1206}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120px);visibility:hidden;
+  background:#0f1015;border:2px solid var(--gold);color:var(--fg);padding:10px 14px;border-radius:8px;font-family:var(--font-pixel);font-size:8px;
+  transition:transform .2s,visibility .2s;z-index:50;max-width:calc(100% - 32px);text-align:center;line-height:1.6}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.footer{font-size:12px;color:var(--dim);text-align:center}
+@media (max-width:380px){.btn{font-size:6px}.brand b{font-size:11px}.mini{padding:8px 6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<noscript><p>SpriteForge needs JavaScript turned on.</p></noscript>
+<div class="wrap">
+  <main class="device" id="device" aria-label="SpriteForge pixel sprite animator">
+    <div class="plate">
+      <span class="bolt"></span>
+      <div class="brand"><div class="bn"><b>SPRITEFORGE</b><i>SF-8</i></div><small>DRAW ONCE. GET 12 ANIMATIONS.</small></div>
+      <div class="minis">
+        <button class="mini" id="caseBtn" title="Change the case colour">CASE</button>
+        <button class="mini" id="lcdBtn" title="Change the screen colour">LCD</button>
+        <button class="mini" id="helpBtn" title="How to use">?</button>
+      </div>
+    </div>
+
+    <div class="dev-in">
+      <input type="text" id="nameIn" maxlength="24" autocomplete="off" spellcheck="false" value="HERO KNIGHT" aria-label="Sprite name">
+      <div class="sizes" role="group" aria-label="Canvas size">
+        <button class="btn c-dark" data-size="16" aria-pressed="false">16</button>
+        <button class="btn c-dark" data-size="24" aria-pressed="false">24</button>
+        <button class="btn c-dark" data-size="32" aria-pressed="false">32</button>
+      </div>
+    </div>
+    <div class="dev-in">
+      <select id="presetSel" aria-label="Load a starter character">
+        <option value="">LOAD A STARTER CHARACTER...</option>
+        <optgroup label="HEROES">
+          <option value="knight">HERO KNIGHT</option><option value="pikeman">1798 PIKEMAN</option><option value="marine">SPACE MARINE</option>
+          <option value="rogue">HOODED ROGUE</option><option value="ninja">CYBER NINJA</option><option value="slime">CUTE SLIME</option>
+        </optgroup>
+        <optgroup label="CHRISTMAS">
+          <option value="santa">SANTA CLAUS</option><option value="snowman">FROSTY SNOWMAN</option><option value="reindeer">RUDOLPH REINDEER</option><option value="elf">FESTIVE ELF</option>
+        </optgroup>
+        <optgroup label="HALLOWEEN">
+          <option value="pumpkin">PUMPKIN JACK</option><option value="ghost">SPOOKY GHOST</option><option value="vampire">COUNT VAMPIRE</option><option value="skeleton">BONE SKELETON</option>
+        </optgroup>
+        <option value="blank">BLANK CANVAS</option>
+      </select>
+    </div>
+
+    <div class="bezel">
+      <div class="lcdbar"><span id="edStatus">EDIT BASE 1/1</span><span id="cursorBadge">X:0 Y:0</span></div>
+      <div class="lcd-wrap" id="edWrap"><canvas id="editorCanvas" aria-label="Pixel drawing screen. Touch or click to paint pixels."></canvas></div>
+    </div>
+
+    <div class="label"><span>TOOLS</span><b id="toolHint">PEN</b></div>
+    <div class="k k6">
+      <button class="btn c-yellow" data-tool="pencil" title="Pen (P)">PEN<small>P</small></button>
+      <button class="btn c-coral" data-tool="eraser" title="Eraser (E)">ERASE<small>E</small></button>
+      <button class="btn c-cyan" data-tool="bucket" title="Fill (G)">FILL<small>G</small></button>
+      <button class="btn c-lime" data-tool="eyedropper" title="Pick a colour (I)">PICK<small>I</small></button>
+      <button class="btn c-magenta" data-tool="line" title="Line (L)">LINE<small>L</small></button>
+      <button class="btn c-orange" id="mirrorBtn" title="Mirror left to right (M)">MIRROR<small id="mirrorTxt">OFF</small></button>
+    </div>
+    <div class="k k5">
+      <button class="btn c-dark" id="undoBtn" title="Undo (Ctrl+Z)">UNDO</button>
+      <button class="btn c-dark" id="redoBtn" title="Redo (Ctrl+Y)">REDO</button>
+      <button class="btn c-dark" id="gridBtn" aria-pressed="true">GRID</button>
+      <button class="btn c-dark" id="onionBtn" aria-pressed="false" title="Show the previous frame faintly">ONION</button>
+      <button class="btn c-dark" id="clearBtn">CLEAR</button>
+    </div>
+    <div class="k k6">
+      <button class="btn c-dark" data-nudge="-1,0" aria-label="Nudge left"><span class="ar">&#9664;</span></button>
+      <button class="btn c-dark" data-nudge="0,-1" aria-label="Nudge up"><span class="ar">&#9650;</span></button>
+      <button class="btn c-dark" data-nudge="0,1" aria-label="Nudge down"><span class="ar">&#9660;</span></button>
+      <button class="btn c-dark" data-nudge="1,0" aria-label="Nudge right"><span class="ar">&#9654;</span></button>
+      <button class="btn c-violet" id="flipBtn">FLIP</button>
+      <button class="btn c-violet" id="outlineBtn">OUTLINE</button>
+    </div>
+
+    <div class="label"><span>COLOUR</span><b id="palName">FESTIVE &amp; SPOOKY</b></div>
+    <div class="pal-top">
+      <div class="chip" id="chip"></div>
+      <div class="hex" id="hexTxt">#FF004D</div>
+      <label class="mini" style="cursor:pointer">CUSTOM<input type="color" id="colorIn" value="#ff004d" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></label>
+      <select id="palSel" aria-label="Colour palette">
+        <option value="seasonal">FESTIVE (24)</option><option value="pico8">PICO-8 (16)</option><option value="endesga">ENDESGA (24)</option>
+        <option value="nes">NES (16)</option><option value="gameboy">GAMEBOY (4)</option><option value="mono">1-BIT (2)</option>
+      </select>
+    </div>
+    <div class="swatches" id="swatches"></div>
+    <div class="recent" id="recent"></div>
+
+    <div class="label"><span>ANIMATIONS</span><b id="editBanner">BASE</b></div>
+    <div class="k k5" id="tabs"></div>
+
+    <div class="label"><span>FRAMES</span><b id="frameCount">1</b></div>
+    <div class="strip" id="strip" role="list" aria-label="Frames"></div>
+    <div class="k k5">
+      <button class="btn c-lime" id="frNew">+ NEW</button>
+      <button class="btn c-cyan" id="frDup">DUP</button>
+      <button class="btn c-dark" id="frLeft" aria-label="Move frame earlier"><span class="ar">&#9664;</span></button>
+      <button class="btn c-dark" id="frRight" aria-label="Move frame later"><span class="ar">&#9654;</span></button>
+      <button class="btn c-coral" id="frDel">DEL</button>
+    </div>
+
+    <div class="label"><span>AUTO-ANIMATOR</span><b>12 STATES</b></div>
+    <button class="btn c-lime big row1" id="autoBtn">ANIMATE MY SPRITE (ALL 12)</button>
+    <div class="k k3">
+      <button class="btn c-cyan" id="regenBtn">REDO THIS ONE</button>
+      <button class="btn c-dark" id="toBaseBtn">EDIT BASE</button>
+      <button class="btn c-dark" id="syncBtn">COPY BASE HERE</button>
+    </div>
+
+    <div class="label"><span>LIVE PREVIEW</span><b id="stageHint">SINGLE</b></div>
+    <div class="bezel">
+      <div class="lcdbar"><span id="stBar">IDLE 1/4</span><span id="bgBadge">CHECKER</span></div>
+      <div class="lcd-wrap"><canvas id="stage" tabindex="0" aria-label="Animation preview stage"></canvas></div>
+    </div>
+    <div class="k k3">
+      <button class="btn c-cyan" data-mode="single">SINGLE</button>
+      <button class="btn c-magenta" data-mode="all">ALL 12</button>
+      <button class="btn c-lime" data-mode="play">TEST PLAY</button>
+    </div>
+    <div class="pad4 hidden" id="playPad" aria-label="Test play controls">
+      <button class="btn c-dark" data-hold="ArrowLeft"><span class="ar">&#9664;</span></button>
+      <button class="btn c-dark" data-hold="ArrowUp"><span class="ar">&#9650;</span><small>CLIMB</small></button>
+      <button class="btn c-dark" data-hold="ArrowDown"><span class="ar">&#9660;</span><small>DUCK</small></button>
+      <button class="btn c-dark" data-hold="ArrowRight"><span class="ar">&#9654;</span></button>
+      <button class="btn c-yellow" data-hold=" ">JUMP</button>
+      <button class="btn c-coral" data-hold="z">ATTACK</button>
+      <button class="btn c-cyan" data-hold="x">DASH</button>
+      <button class="btn c-violet" data-hold="c">CAST</button>
+    </div>
+    <div class="fps">
+      <button class="mini" id="playBtn">PAUSE</button>
+      <label for="fpsIn">SPEED</label><input type="range" id="fpsIn" min="2" max="24" step="1" value="10"><b id="fpsTxt">10</b>
+    </div>
+    <div class="bgrow">
+      <button class="btn c-dark" id="bgPrev" aria-label="Previous backdrop"><span class="ar">&#9664;</span></button>
+      <div class="bgname" id="bgName">CHECKER</div>
+      <button class="btn c-dark" id="bgNext" aria-label="Next backdrop"><span class="ar">&#9654;</span></button>
+    </div>
+
+    <div class="foot"><span class="bolt"></span><span>TOUCH TO DRAW &middot; P E G I L M KEYS ON A KEYBOARD</span><span class="bolt"></span></div>
+  </main>
+
+  <aside class="side">
+    <details class="panel" id="pLib">
+      <summary>SAVE &amp; OPEN<span class="tag" id="libTag">0</span></summary>
+      <div class="pbody">
+        <div class="row">
+          <button class="pbtn go" id="saveBtn">SAVE IN BROWSER</button>
+          <button class="pbtn" id="expProj">BACKUP FILE</button>
+          <button class="pbtn" id="impFile">OPEN FILE / PNG</button>
+          <input type="file" id="fileIn" accept=".sforge,.json,application/json,image/png,image/gif,image/webp,image/jpeg" hidden>
+        </div>
+        <div class="lib" id="lib"></div>
+        <p class="note">Your work autosaves in this browser. Saved sprites stay in this browser only: use BACKUP FILE to keep a copy. OPEN FILE also takes any PNG: it becomes your base sprite and gets animated.</p>
+      </div>
+    </details>
+
+    <details class="panel" open id="pExp">
+      <summary>EXPORT FOR YOUR GAME<span class="tag">PNG + JSON + GODOT 4</span></summary>
+      <div class="pbody">
+        <div class="bezel"><div class="lcd-wrap sheet"><canvas id="sheetCanvas" aria-label="Sprite sheet preview"></canvas></div></div>
+        <div class="row"><span class="status" id="sheetDim"></span></div>
+        <div class="row">
+          <label class="fld"><span>SCALE</span><select class="sel" id="scaleSel"><option value="1">1x (native)</option><option value="2">2x</option><option value="4" selected>4x</option><option value="8">8x</option></select></label>
+        </div>
+        <div class="row">
+          <button class="pbtn go" id="expZip">ALL FILES (.ZIP)</button>
+          <button class="pbtn" id="expSheet">SHEET PNG</button>
+          <button class="pbtn" id="expJson">ATLAS JSON</button>
+          <button class="pbtn" id="expTres">GODOT .TRES</button>
+          <button class="pbtn" id="expStrip">THIS ANIMATION PNG</button>
+        </div>
+        <span class="status" id="expStatus"></span>
+        <p class="note">One row per animation, one column per frame. The ZIP holds the sheet, the atlas, the Godot 4 SpriteFrames file and a backup of your project. Everything has a transparent background.</p>
+      </div>
+    </details>
+
+    <details class="panel" id="pBg">
+      <summary>STAGE BACKDROPS<span class="tag" id="bgTag">16 SCENES</span></summary>
+      <div class="pbody">
+        <div class="bggrid" id="bggrid"></div>
+        <p class="note">Test your sprite against a scene before it goes in the game. Use TEST PLAY to walk, jump, climb the ladder and attack.</p>
+      </div>
+    </details>
+
+    <details class="panel help" id="pHelp">
+      <summary>HOW TO USE</summary>
+      <div class="pbody">
+        <h3>MAKE A SPRITE</h3>
+        <ol>
+          <li>Pick a starter character from the list, or choose BLANK CANVAS and draw your own on the <b>BASE</b> animation. Draw it standing, facing right.</li>
+          <li>Touch the screen to paint. PEN draws, ERASE rubs out, FILL floods an area, PICK copies a colour from the sprite, LINE drags a straight line. MIRROR paints both sides at once.</li>
+          <li>Pick colours from the palette, or tap CUSTOM for any colour. UNDO and REDO go back up to 35 steps.</li>
+        </ol>
+        <h3>ANIMATE IT</h3>
+        <ol>
+          <li>Press <b>ANIMATE MY SPRITE</b>. SpriteForge finds the head, arms and legs in your drawing and makes IDLE, WALK, RUN, JUMP, FALL, CLIMB, CROUCH, DASH, CAST, ATTACK, HIT and DEAD.</li>
+          <li>Tap an animation tab to look at it and touch up any frame. <b>REDO THIS ONE</b> remakes just that animation from your base sprite.</li>
+          <li>Add, copy and reorder frames with the frame keys. ONION shows the previous frame faintly so you can keep the motion smooth.</li>
+          <li>The preview plays everything live. ALL 12 shows every animation at once. <b>TEST PLAY</b> lets you walk, jump, duck, dash and attack your sprite, and climb the ladder.</li>
+        </ol>
+        <h3>USE IT IN YOUR GAME</h3>
+        <ul>
+          <li><b>Any engine:</b> ALL FILES (.ZIP) gives you a sprite sheet PNG and an atlas JSON with the exact position of every frame.</li>
+          <li><b>Godot 4:</b> put the PNG and the .tres file together in your project folder, then give an AnimatedSprite2D the .tres as its Sprite Frames. Set Texture Filter to Nearest so the pixels stay sharp.</li>
+          <li><b>Scale:</b> 4x is a good size for a game; 1x is the real pixel size for engines that scale for you.</li>
+        </ul>
+        <h3>PHONE NOTES</h3>
+        <p>Draw with your finger. The drawing screen does not scroll while you paint, so scroll from the keys or the sides. Use SAVE IN BROWSER or BACKUP FILE to keep your sprite.</p>
+        <h3>KEYBOARD SHORTCUTS</h3>
+        <div class="keytable">
+          <kbd>P E G I L</kbd><span>Pen, eraser, fill, picker, line</span>
+          <kbd>M</kbd><span>Mirror on or off</span>
+          <kbd>Ctrl Z / Y</kbd><span>Undo and redo</span>
+          <kbd>Shift+Arrows</kbd><span>Nudge the sprite</span>
+          <kbd>Test play</kbd><span>Arrows or WASD move, Space jumps, Z attack, X dash, C cast, Shift runs</span>
+        </div>
+      </div>
+    </details>
+
+    <section class="promo" aria-label="Made by 3BL_Indie">
+      <p class="eyebrow">MADE BY 3BL_INDIE</p>
+      <h2>LIKE THIS? PLAY OUR GAMES</h2>
+      <p>We're a dad and twin sons making games in County Down. Our first big game, <b>Forged in Formation</b>, is coming to Steam, and there are free music makers on our site too.</p>
+      <div class="row">
+        <a class="pbtn fif" href="https://jamesbell2021.github.io/gamesdevni-site/#wishlist" target="_blank" rel="noopener">WISHLIST ON STEAM</a>
+        <a class="pbtn" href="https://jamesbell2021.github.io/free_music_makers/" target="_blank" rel="noopener">FREE MUSIC MAKERS</a>
+      </div>
+    </section>
+    <p class="footer">An original pixel sprite animator for game art lessons. Your sprites stay in this browser.</p>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   SPRITEFORGE: a pixel sprite editor with a procedural auto-animator.
+   Draw one character (the BASE sprite). The animator finds the head, arms and legs by
+   position and colour, then moves those parts to build 12 game-ready animations.
+   Every sprite is just a grid of colours, so saving and exporting are exact.
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function lsGet(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+let toastT = 0;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2400); }
+function showToast(m) { toast(m); }
+const cleanName = (s, n) => String(s || '').toUpperCase().replace(/[^A-Z0-9 \-]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+function getSanitizedSpriteName() { return String(($('nameIn') && $('nameIn').value) || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'sprite'; }
+const LCD_THEMES = [   // the same four screens as the other 3BL_Indie makers
+  { bg:'#a9bb6c', off:'#9cae61', mid:'#62803c', ink:'#1d3317' },
+  { bg:'#f3a640', off:'#e59833', mid:'#a65f17', ink:'#3b1c04' },
+  { bg:'#92d5ea', off:'#83c6dc', mid:'#3e809b', ink:'#0b2a3a' },
+  { bg:'#141f1a', off:'#1a2922', mid:'#3a7a50', ink:'#8dffb0' },
+];
+const CASES = ['steel', 'pvc', 'safety', 'blue'];
+const BGS = [['checker','CHECKER'],['dungeon','DUNGEON'],['grass','MEADOW'],['sky','SKY'],['snow','SNOW NIGHT'],['spooky','GRAVEYARD'],['manor','HAUNTED MANOR'],['candycane','CANDY WORKSHOP'],
+  ['shipyard','SHIPYARD'],['wall1798','1798 WALL'],['neon','VECTOR GRID'],['volcano','VOLCANO'],['cyber','CYBER RAIN'],['pirate','PIRATE PIER'],['space','DEEP SPACE'],['desert','DESERT']];
+const PRESET_NAMES = { knight:'HERO KNIGHT', pikeman:'1798 PIKEMAN', marine:'SPACE MARINE', rogue:'HOODED ROGUE', ninja:'CYBER NINJA', slime:'CUTE SLIME', santa:'SANTA CLAUS', snowman:'FROSTY SNOWMAN',
+  reindeer:'RUDOLPH REINDEER', elf:'FESTIVE ELF', pumpkin:'PUMPKIN JACK', ghost:'SPOOKY GHOST', vampire:'COUNT VAMPIRE', skeleton:'BONE SKELETON', blank:'MY SPRITE' };
+const UI = { lcd:0, cas:0, saveT:0, lazyT:0, lazyFlags:0 };
+
+    const PALETTES = {
+      seasonal: [
+        '#181425', '#262b44', '#5a6988', '#c0cbdc', '#ffffff', '#fff1e8',
+        '#ff004d', '#be123c', '#ff77a8', '#ffa300', '#ffec27', '#ab5236',
+        '#008751', '#00e436', '#38b764', '#2ce8f5', '#29adff', '#1d2b53',
+        '#7e2553', '#8b5cf6', '#4c1d95', '#ffccaa', '#f4cca1', '#5f574f'
+      ],
+      pico8: [
+        '#000000', '#1d2b53', '#7e2553', '#008751',
+        '#ab5236', '#5f574f', '#c2c3c7', '#fff1e8',
+        '#ff004d', '#ffa300', '#ffec27', '#00e436',
+        '#29adff', '#83769c', '#ff77a8', '#ffccaa'
+      ],
+      endesga: [
+        '#181425', '#262b44', '#3a4466', '#5a6988', '#8b9bb4', '#c0cbdc',
+        '#ffffff', '#ff0044', '#e43b44', '#f77622', '#feae34', '#fee761',
+        '#63c74d', '#3e8948', '#265c42', '#193c3e', '#124e89', '#0099db',
+        '#2ce8f5', '#b55088', '#68386c', '#e8b796', '#c28569', '#743f39'
+      ],
+      nes: [
+        '#000000', '#fcfcfc', '#f8f8f8', '#bcbcbc',
+        '#7c7c7c', '#a4e4fc', '#3cbcfc', '#0078f8',
+        '#0000fc', '#b8b8f8', '#6888fc', '#0058f8',
+        '#f83800', '#e45c10', '#fca044', '#00a800'
+      ],
+      gameboy: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'],
+      mono: ['#0b0d13', '#fff1e8']
+    };
+
+    const ANIM_STATES = ['BASE', 'IDLE', 'WALK', 'RUN', 'JUMP', 'FALL', 'CLIMB', 'CROUCH', 'DASH', 'CAST', 'ATTACK', 'HIT', 'DEAD'];
+    const EXPORT_STATES = ['IDLE', 'WALK', 'RUN', 'JUMP', 'FALL', 'CLIMB', 'CROUCH', 'DASH', 'CAST', 'ATTACK', 'HIT', 'DEAD'];
+
+    const state = {
+      size: 24,
+      currentState: 'BASE',
+      currentFrameIdx: 0,
+      tool: 'pencil', // 'pencil' | 'eraser' | 'bucket' | 'eyedropper' | 'line'
+      activeColor: '#ff004d',
+      paletteName: 'seasonal',
+      recentColors: ['#ff004d', '#00e436', '#ffa300', '#2ce8f5', '#ffffff', '#7e2553'],
+      mirrorX: false,
+      showGrid: true,
+      onionSkin: false,
+      showLadderProp: true,
+
+      // Drawing pointer state
+      isDrawing: false,
+      lineStart: null,
+      hoverCell: null,
+
+      // Preview playback state
+      isPlaying: true,
+      fps: 10,
+      previewMode: 'single', // 'single' | 'all' | 'play'
+      backdrop: 'checker',   // 16 atmospheric pixel environments
+      animTick: 0,
+      lastFrameTime: 0,
+      visualTime: 0,
+      // Mini-Testbed Playable Character Physics State
+      hero: {
+        x: 68,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        facing: 1,
+        onGround: true,
+        onLadder: false,
+        actionTimer: 0,
+        actionState: null // 'ATTACK' | 'DASH' | 'CAST'
+      },
+      keysDown: {},
+
+      // Frame storage per animation state
+      frames: {
+        BASE:   [],
+        IDLE:   [],
+        WALK:   [],
+        RUN:    [],
+        JUMP:   [],
+        FALL:   [],
+        CLIMB:  [],
+        CROUCH: [],
+        DASH:   [],
+        CAST:   [],
+        ATTACK: [],
+        HIT:    [],
+        DEAD:   []
+      },
+
+      // Undo / Redo stacks
+      undoStack: [],
+      redoStack: []
+    };
+
+// ---------- grid helpers and undo ----------
+function createEmptyGrid(size) { return Array.from({ length: size }, () => Array(size).fill(null)); }
+function cloneGrid(grid) { return grid.map(row => [...row]); }
+function snapshotNow() {
+  const snap = { size: state.size, stateName: state.currentState, frameIdx: state.currentFrameIdx, framesCopy: {} };
+  ANIM_STATES.forEach(st => { snap.framesCopy[st] = state.frames[st].map(cloneGrid); });
+  return snap;
+}
+function pushUndoSnapshot() {   // always call this BEFORE changing anything
+  state.undoStack.push(snapshotNow());
+  if (state.undoStack.length > 35) state.undoStack.shift();
+  state.redoStack = [];
+}
+function restoreSnapshot(s) {
+  state.frames = s.framesCopy; state.size = s.size; state.currentState = s.stateName;
+  state.currentFrameIdx = clamp(s.frameIdx, 0, Math.max(0, state.frames[state.currentState].length - 1));
+  state.hoverCell = null; refreshAllUI();
+}
+function undoAction() {
+  if (!state.undoStack.length) { showToast('NOTHING TO UNDO'); return; }
+  state.redoStack.push(snapshotNow()); restoreSnapshot(state.undoStack.pop()); showToast('UNDO');
+}
+function redoAction() {
+  if (!state.redoStack.length) { showToast('NOTHING TO REDO'); return; }
+  state.undoStack.push(snapshotNow()); restoreSnapshot(state.redoStack.pop()); showToast('REDO');
+}
+
+// ---------- starter characters, canvas size ----------
+function resampleGridNearest(srcGrid, targetSize) {
+  const srcSize = srcGrid.length;
+  if (srcSize === targetSize) return cloneGrid(srcGrid);
+  const dst = createEmptyGrid(targetSize);
+  for (let y = 0; y < targetSize; y++) {
+    const sy = Math.floor((y / targetSize) * srcSize);
+    for (let x = 0; x < targetSize; x++) dst[y][x] = srcGrid[sy][Math.floor((x / targetSize) * srcSize)];
+  }
+  return dst;
+}
+function loadPresetCharacter(type, silent) {
+  if (!silent) pushUndoSnapshot();
+  state.frames.BASE = [type === 'blank' ? createEmptyGrid(state.size) : resampleGridNearest(buildPreset24(type), state.size)];
+  state.currentState = 'BASE'; state.currentFrameIdx = 0;
+  $('nameIn').value = PRESET_NAMES[type] || 'MY SPRITE';
+  if (type !== 'blank') {
+    autoGenerateAllAnimations(true); refreshAllUI();
+    if (!silent) showToast('LOADED ' + PRESET_NAMES[type] + ' AND ANIMATED IT');
+  } else {
+    EXPORT_STATES.forEach(st => { state.frames[st] = [createEmptyGrid(state.size)]; });
+    refreshAllUI(); if (!silent) showToast('BLANK CANVAS: DRAW ON BASE');
+  }
+}
+function changeCanvasSize(newSize) {
+  if (newSize === state.size) return;
+  pushUndoSnapshot();
+  ANIM_STATES.forEach(st => { state.frames[st] = state.frames[st].map(g => resampleGridNearest(g, newSize)); });
+  state.size = newSize; state.hoverCell = null; refreshAllUI();
+  showToast('CANVAS IS NOW ' + newSize + 'x' + newSize);
+}
+
+    function buildPreset24(type) {
+      const g = createEmptyGrid(24);
+      if (type === 'blank') return g;
+
+      const paintRows = (startY, rows, colorMap) => {
+        rows.forEach((rowStr, dy) => {
+          const y = startY + dy;
+          if (y < 0 || y >= 24) return;
+          for (let x = 0; x < rowStr.length && x < 24; x++) {
+            const ch = rowStr[x];
+            if (colorMap[ch]) {
+              g[y][x] = colorMap[ch];
+            }
+          }
+        });
+      };
+
+      if (type === 'knight') {
+        const pal = {
+          K: '#181425', // Outline
+          S: '#c0cbdc', // Steel armor
+          L: '#ffffff', // Highlight
+          D: '#5a6988', // Dark steel
+          R: '#ff004d', // Plume / Cape
+          F: '#ffccaa', // Face
+          G: '#feae34', // Gold trim
+          B: '#7e2553'  // Boots
+        };
+        paintRows(3, [
+          '.........RRR............',
+          '........RRRRR...........',
+          '........KKKKK...........',
+          '.......KSSSSSK..........',
+          '......KSSLLLSSK.........',
+          '......KSKKKKKSK.........',
+          '......KSKFFKFSK.........',
+          '......KSKFFKFSK.........',
+          '.......KKKKKKK..........',
+          '.....RRKSSSSSKRR........',
+          '....RRKSSGGGSSKRR..L....',
+          '....R.KSSSSSSSK.R..L....',
+          '......KDDDDDDDK....L....',
+          '......KSSGGGSSK...GLG...',
+          '.......KKKKKKK.....B....',
+          '.......KSS.SSK..........',
+          '.......KDD.DDK..........',
+          '.......KBB.BBK..........',
+          '......KKBB.BBKK.........'
+        ], pal);
+      } else if (type === 'marine') {
+        const pal = {
+          K: '#181425',
+          G: '#008751', // Armor green
+          L: '#00e436', // Bright green
+          V: '#29adff', // Visor cyan
+          W: '#fff1e8', // Visor glint
+          D: '#5f574f', // Gun / boots
+          M: '#c2c3c7'  // Metal
+        };
+        paintRows(4, [
+          '........KKKKK...........',
+          '.......KGGGGGK..........',
+          '......KGLLLLLGK.........',
+          '......KGVVVVVGK.........',
+          '......KGVWWWVGK.........',
+          '......KGGGGGGGK.........',
+          '.......KKKKKKK..........',
+          '.....KKGGGGGGGKK........',
+          '....KGGLLLLLLLGGK.......',
+          '....KG.GGGGGGG.GDDDD....',
+          '....KD.GDDDDDG.DMMMM....',
+          '.......GGGGGGG..........',
+          '.......KKKKKKK..........',
+          '.......KGG.GGK..........',
+          '.......KGG.GGK..........',
+          '.......KDD.DDK..........',
+          '......KKDD.DDKK.........'
+        ], pal);
+      } else if (type === 'rogue') {
+        const pal = {
+          K: '#181425',
+          P: '#7e2553', // Hood plum
+          M: '#b55088', // Hood highlight
+          E: '#ffec27', // Glowing eyes
+          C: '#262b44', // Cloak dark
+          S: '#c0cbdc', // Dagger steel
+          G: '#feae34'  // Belt gold
+        };
+        paintRows(4, [
+          '.........KKK............',
+          '........KPPPK...........',
+          '.......KPPMMPK..........',
+          '......KPPPPPPPK.........',
+          '......KPKKKKKPK.........',
+          '......KPKE.EKPK.........',
+          '.......KKKKKKK..........',
+          '.....KKCCCCCCCKK........',
+          '....KCCPPPPPPPCCK.......',
+          '....KCC.CCCCC.CCK.......',
+          '....KS..CCGCC..SK.......',
+          '....KS..CCCCC..SK.......',
+          '.......KCC.CCK..........',
+          '.......KCC.CCK..........',
+          '.......KPP.PPK..........',
+          '......KKPP.PPKK.........'
+        ], pal);
+      } else if (type === 'slime') {
+        const pal = {
+          K: '#181425',
+          B: '#29adff',
+          L: '#2ce8f5',
+          W: '#ffffff',
+          D: '#124e89'
+        };
+        paintRows(8, [
+          '.........KKKKKK.........',
+          '.......KKBBBBBBKK.......',
+          '......KBBLLLLLLBBK......',
+          '.....KBBLLWWBBBBBBK.....',
+          '.....KBBLWBBBBBBBBK.....',
+          '....KBBBBBBBBBBBBBBK....',
+          '....KBBBBKBBBBKBBBBK....',
+          '....KBBBBKBBBBKBBBBK....',
+          '....KBBBBBBBBBBBBBBK....',
+          '....KDDDDBBBBBDDDDDK....',
+          '.....KKKKKKKKKKKKKK.....'
+        ], pal);
+      } else if (type === 'pikeman') {
+        // 1798 Irish / Historical Pikeman with flat cap, coat, sash & pike
+        const pal = {
+          K: '#181425',
+          C: '#5f574f', // Wool cap
+          G: '#008751', // Emerald coat / sash
+          L: '#00e436', // Coat highlight
+          F: '#ffccaa', // Face
+          W: '#fff1e8', // Shirt / pike tip
+          B: '#ab5236', // Pike shaft / boots
+          D: '#262b44'  // Breeches
+        };
+        paintRows(2, [
+          '..................W.....',
+          '.......KKKKKK....WWW....',
+          '......KCCCCCCK....W.....',
+          '.....KKCCCCCCKK...B.....',
+          '.......KFFFFK.....B.....',
+          '.......KFKKFK.....B.....',
+          '.......KFFFFK.....B.....',
+          '......KKGGGGKK....B.....',
+          '.....KGGLLLLGGK...B.....',
+          '.....KG.GWWG.GK...B.....',
+          '.....KF.GGGG.FK...B.....',
+          '........GGGG......B.....',
+          '.......KDDDDK.....B.....',
+          '.......KD..DK.....B.....',
+          '.......KD..DK.....B.....',
+          '.......KB..BK.....B.....',
+          '......KKB..BKK....B.....'
+        ], pal);
+      } else if (type === 'ninja') {
+        // Cyber Ninja with glowing cyan visor, red scarf & katana
+        const pal = {
+          K: '#181425',
+          D: '#262b44', // Stealth suit
+          M: '#3a4466', // Suit highlight
+          C: '#2ce8f5', // Neon visor
+          R: '#ff004d', // Flowing scarf
+          S: '#c0cbdc', // Katana blade
+          G: '#feae34'  // Hilt
+        };
+        paintRows(4, [
+          '........KKKKK...........',
+          '.......KDDDDDK..........',
+          '......KDMMMMMDK.........',
+          '......KDCCCCCDK.........',
+          '......KDDDDDDDK.........',
+          '....RRKKKKKKKKK.........',
+          '...RRR.KDDDDDK...S......',
+          '..RR..KDDMMMDDK.S.......',
+          '......KD.DDD.DKG........',
+          '......KD.DDD.DK.........',
+          '.......KDDDDDK..........',
+          '.......KD...DK..........',
+          '.......KM...MK..........',
+          '.......KD...DK..........',
+          '......KKD...DKK.........'
+        ], pal);
+      } else if (type === 'santa') {
+        // 🎅 Santa Claus: Red hat with white pom-pom & trim, fluffy beard, red coat, gold buckle
+        const pal = {
+          K: '#181425',
+          R: '#ff004d', // Santa suit red
+          D: '#be123c', // Suit shadow
+          W: '#ffffff', // Fluffy white trim & beard
+          S: '#c0cbdc', // Beard shading
+          F: '#ffccaa', // Rosy face
+          P: '#ff77a8', // Rosy cheeks
+          G: '#ffec27'  // Gold belt buckle
+        };
+        paintRows(3, [
+          '..........WW............',
+          '........RRRRW...........',
+          '.......RRRRRR...........',
+          '......WWWWWWWW..........',
+          '......KFFFFKFK..........',
+          '......KPFFFFPK..........',
+          '.....WWWWWWWWWW.........',
+          '.....WSSWWWWSSW.........',
+          '....RRWWWWWWWWRR........',
+          '...RRKRRRRRRRRKRR.......',
+          '...WFKRRRRRRRRKFW.......',
+          '.....KKKKKKKKKK.........',
+          '.....KRRRRGGRRK.........',
+          '.....KDDDDDDDDK.........',
+          '......KRR..RRK..........',
+          '......KRR..RRK..........',
+          '......KKK..KKK..........',
+          '.....KKKK..KKKK.........'
+        ], pal);
+      } else if (type === 'snowman') {
+        // ⛄ Snowman: Top hat with red ribbon, carrot nose, coal buttons, red scarf & twig arms
+        const pal = {
+          K: '#181425',
+          W: '#ffffff', // Crisp snow
+          S: '#c0cbdc', // Snow shading
+          B: '#2ce8f5', // Ice shadow
+          R: '#ff004d', // Scarf & hat band
+          O: '#ffa300', // Carrot nose
+          T: '#ab5236'  // Twig arms
+        };
+        paintRows(3, [
+          '........KKKKKK..........',
+          '........KKKKKK..........',
+          '........RRRRRR..........',
+          '......KKKKKKKKKK........',
+          '.......KWWWWWWK.........',
+          '......KWKWWWWKWK........',
+          '......KWWWWWWOOO........',
+          '.......KSSSSSSK.........',
+          '......RRRRRRRRRR........',
+          '.....KWWWWWWWWWRR.......',
+          '...TTKWWWWKWWWWKRRTT....',
+          '..T..KWWWWWWWWWK....T...',
+          '.....KSSSSKSSSSK........',
+          '....KWWWWWWWWWWWK.......',
+          '....KWWWWWWWWWWWK.......',
+          '....KSSSSBBBBSSSK.......',
+          '.....KKKKKKKKKKK........'
+        ], pal);
+      } else if (type === 'reindeer') {
+        // 🦌 Reindeer: Antlers, glowing red nose, warm fur, festive green collar & hooves
+        const pal = {
+          K: '#181425',
+          A: '#feae34', // Golden antlers
+          B: '#ab5236', // Warm brown fur
+          L: '#c28569', // Light muzzle & belly
+          R: '#ff004d', // Glowing red nose
+          G: '#00e436', // Festive collar
+          Y: '#ffec27'  // Jingle bell
+        };
+        paintRows(3, [
+          '......A..A..A..A........',
+          '.......AA....AA.........',
+          '.......KBBBBBBK.........',
+          '......KBBBBBBBBK........',
+          '......KBKBBBBKBK........',
+          '......KBLLLLLLBKRR......',
+          '.......KLLLLLLKRRR......',
+          '........GGGGGG..........',
+          '.......KBBYYBBK.........',
+          '.....BBKBBBBBBKBB.......',
+          '....BB.KBLLLLBK.BB......',
+          '.......KBLLLLBK.........',
+          '.......KBBBBBBK.........',
+          '.......KBB..BBK.........',
+          '.......KBB..BBK.........',
+          '.......KKK..KKK.........',
+          '......KKKK..KKKK........'
+        ], pal);
+      } else if (type === 'elf') {
+        // 🎄 Festive Elf: Pointy hat with red feather, pointed ears, green tunic, striped stockings
+        const pal = {
+          K: '#181425',
+          G: '#008751', // Forest green
+          L: '#00e436', // Bright elf green
+          R: '#ff004d', // Festive red
+          W: '#ffffff', // Striped stockings
+          F: '#ffccaa', // Face & ears
+          Y: '#ffec27'  // Gold buckle
+        };
+        paintRows(3, [
+          '..........KKR...........',
+          '.........KGGKR..........',
+          '........KGGGGK..........',
+          '.......KLLLLLLK.........',
+          '.....FFKFFFFFFKFF.......',
+          '......KFKFFFFKFK........',
+          '.......KFFFFFFK.........',
+          '.....LLKGGGGGGKLL.......',
+          '....LL.KGLLLLGK.LL......',
+          '....F..KGGGGGGK..F......',
+          '.......KKKKYKKK.........',
+          '.......KLLLLLLK.........',
+          '.......KRR..RRK.........',
+          '.......KWW..WWK.........',
+          '.......KRR..RRK.........',
+          '......KGGK..KGGK........',
+          '.....KLLK....KLLK.......'
+        ], pal);
+      } else if (type === 'pumpkin') {
+        // 🎃 Pumpkin Jack: Carved glowing jack-o'-lantern head, green stem, purple scarecrow coat
+        const pal = {
+          K: '#181425',
+          G: '#00e436', // Pumpkin stem
+          O: '#ffa300', // Pumpkin orange
+          D: '#e43b44', // Pumpkin rib shade
+          Y: '#ffec27', // Glowing carved eyes & grin
+          P: '#7e2553', // Scarecrow coat
+          V: '#262b44', // Dark trousers
+          B: '#ab5236'  // Boots
+        };
+        paintRows(3, [
+          '..........GG............',
+          '.........KGGK...........',
+          '......KKKOOOOKKK........',
+          '.....KDOOOOOOOODK.......',
+          '.....KDOYYOOYYODK.......',
+          '.....KDOOOOOOOODK.......',
+          '.....KDOYYYYYYODK.......',
+          '......KKDOOOODKK........',
+          '.....PPKPPPPPPKPP.......',
+          '....PP.KPYYYYPK.PP......',
+          '....O..KPPPPPPK..O......',
+          '.......KPPPPPPK.........',
+          '.......KVVVVVVK.........',
+          '.......KVV..VVK.........',
+          '.......KVV..VVK.........',
+          '.......KBB..BBK.........',
+          '......KKBB..BBKK........'
+        ], pal);
+      } else if (type === 'ghost') {
+        // 👻 Spooky Ghost: Floating white sheet ghost with hollow dark eyes & wispy hem
+        const pal = {
+          K: '#181425',
+          W: '#ffffff', // Ectoplasm white
+          S: '#c0cbdc', // Ghostly shade
+          B: '#2ce8f5'  // Spectral cyan glow
+        };
+        paintRows(4, [
+          '........KKKKKK..........',
+          '.......KWWWWWWK.........',
+          '......KWWWWWWWWK........',
+          '.....KWWKKWWKKWWK.......',
+          '.....KWWKKWWKKWWK.......',
+          '.....KWWWWWWWWWWK.......',
+          '.....KWWWWKKWWWWK.......',
+          '...WWKWWWWWWWWWWKWW.....',
+          '..WW.KWWWWWWWWWWK.WW....',
+          '.....KSSWWWWWWSSK.......',
+          '.....KSSWWWWWWSSK.......',
+          '.....KSSBBBBBBSSK.......',
+          '.....KSSBBBBBBSSK.......',
+          '.....KW.KW..WK.WK.......',
+          '......K..K..K..K........'
+        ], pal);
+      } else if (type === 'vampire') {
+        // 🧛 Count Vampire: Widow's peak hair, pale face with red eyes/fangs, crimson-lined cape
+        const pal = {
+          K: '#181425',
+          P: '#fff1e8', // Pale vampire skin
+          R: '#ff004d', // Crimson eyes & cape lining
+          D: '#7e2553', // Deep plum vest
+          W: '#ffffff', // Fangs & shirt
+          S: '#5a6988'  // Cape highlight
+        };
+        paintRows(3, [
+          '.......KKKKKKKK.........',
+          '......KKKKKKKKKK........',
+          '......KKKPPPPKKK........',
+          '......KPRPPPPRPK........',
+          '......KPPPPPPPPK........',
+          '......KPPWPPWPPK........',
+          '.....RRKKKKKKKKRR.......',
+          '....RRRKDDDDDDKRRR......',
+          '...RR.KDDWWWWDDK.RR.....',
+          '..RR..KDDDDDDDDK..RR....',
+          '..S...KKKKKKKKKK...S....',
+          '......KKKKKKKKKK........',
+          '......KKKK..KKKK........',
+          '......KKKK..KKKK........',
+          '......KKKK..KKKK........',
+          '.....KKKKK..KKKKK.......'
+        ], pal);
+      } else if (type === 'skeleton') {
+        // 💀 Bone Skeleton: Crisp ivory skull, ribcage bones, pelvis & bony limbs
+        const pal = {
+          K: '#181425',
+          W: '#fff1e8', // Ivory bone
+          S: '#c0cbdc', // Bone shading
+          E: '#2ce8f5'  // Haunted eye glint
+        };
+        paintRows(3, [
+          '........KKKKKK..........',
+          '.......KWWWWWWK.........',
+          '......KWWWWWWWWK........',
+          '......KWKKWWKKWK........',
+          '......KWKEWWKEWK........',
+          '.......KWWKKWWK.........',
+          '.......KWKWKWK..........',
+          '........KKKKKK..........',
+          '.....WWKWWWWWWKWW.......',
+          '....WW.KSSSSSSK.WW......',
+          '....W..KWWWWWWK..W......',
+          '.......KSSSSSSK.........',
+          '.......KWWWWWWK.........',
+          '........KWWWWK..........',
+          '.......KW....WK.........',
+          '.......KS....SK.........',
+          '.......KW....WK.........',
+          '......KKW....WKK........'
+        ], pal);
+      }
+      return g;
+    }
+    function analyzeBaseSprite(grid) {
+      const size = grid.length;
+      let minX = size, maxX = -1, minY = size, maxY = -1;
+      let sumX = 0, count = 0;
+      const colorCounts = {};
+
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const c = grid[y][x];
+          if (c) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+            sumX += x;
+            count++;
+            colorCounts[c] = (colorCounts[c] || 0) + 1;
+          }
+        }
+      }
+
+      if (count === 0) {
+        return { empty: true, size };
+      }
+
+      const height = maxY - minY + 1;
+      const width = maxX - minX + 1;
+      const centerX = Math.round(sumX / count);
+
+      // Pick a bright accent color from the sprite (or fallback to cyan/white) for slash FX
+      let accentColor = '#fff1e8';
+      const sortedColors = Object.entries(colorCounts).sort((a, b) => a[1] - b[1]);
+      for (const [hex] of sortedColors) {
+        if (hex.toLowerCase() !== '#000000' && hex.toLowerCase() !== '#181425') {
+          accentColor = hex;
+          break;
+        }
+      }
+
+      return {
+        empty: false,
+        size,
+        minX,
+        maxX,
+        minY,
+        maxY,
+        width,
+        height,
+        centerX,
+        groundY: maxY,
+        // Anatomical cutoffs relative to character height
+        headEndY: minY + Math.floor(height * 0.36),
+        torsoEndY: minY + Math.floor(height * 0.72),
+        accentColor
+      };
+    }
+
+    /**
+     * Pure integer nearest-neighbor pixel sprite transformer
+     */
+    function transformPixels(baseGrid, info, opts = {}) {
+      const size = info.size;
+      const out = createEmptyGrid(size);
+      if (info.empty) return out;
+
+      const {
+        globalDx = 0,
+        globalDy = 0,
+        headDy = 0,
+        headDx = 0,
+        torsoDy = 0,
+        torsoDx = 0,
+        leftLegDx = 0,
+        leftLegDy = 0,
+        rightLegDx = 0,
+        rightLegDy = 0,
+        leftArmDx = 0,
+        leftArmDy = 0,
+        rightArmDx = 0,
+        rightArmDy = 0,
+        squashRows = 0, // Removes rows in torso to squash while keeping feet planted
+        tintColor = null,
+        rotateDeg = 0
+      } = opts;
+
+      // Handle rotation (used for DEAD collapse onto ground line)
+      if (rotateDeg !== 0) {
+        const rad = (rotateDeg * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+        const pivotX = info.centerX;
+        const pivotY = info.groundY;
+
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const c = baseGrid[y][x];
+            if (!c) continue;
+            const rx = x - pivotX;
+            const ry = y - pivotY;
+            const nx = Math.round(pivotX + rx * cos - ry * sin + globalDx);
+            const ny = Math.round(pivotY + rx * sin + ry * cos + globalDy);
+            if (nx >= 0 && nx < size && ny >= 0 && ny < size) {
+              out[ny][nx] = tintColor || c;
+            }
+          }
+        }
+        return out;
+      }
+
+      // Standard anatomical zone transform
+      for (let y = info.minY; y <= info.maxY; y++) {
+        for (let x = info.minX; x <= info.maxX; x++) {
+          const c = baseGrid[y][x];
+          if (!c) continue;
+
+          let dx = globalDx;
+          let dy = globalDy;
+
+          // Squash compensation pushes upper body down toward planted feet
+          if (squashRows > 0 && y < info.torsoEndY) {
+            dy += squashRows;
+          }
+
+          if (y <= info.headEndY) {
+            // Head zone
+            dx += headDx;
+            dy += headDy;
+          } else if (y <= info.torsoEndY) {
+            // Torso & Arms zone
+            dx += torsoDx;
+            dy += torsoDy;
+            if (x < info.centerX - 2) {
+              dx += leftArmDx;
+              dy += leftArmDy;
+            } else if (x > info.centerX + 2) {
+              dx += rightArmDx;
+              dy += rightArmDy;
+            }
+          } else {
+            // Legs & Feet zone
+            if (x <= info.centerX) {
+              dx += leftLegDx;
+              dy += leftLegDy;
+            } else {
+              dx += rightLegDx;
+              dy += rightLegDy;
+            }
+          }
+
+          const nx = Math.round(x + dx);
+          const ny = Math.round(y + dy);
+          if (nx >= 0 && nx < size && ny >= 0 && ny < size) {
+            out[ny][nx] = tintColor || c;
+          }
+        }
+      }
+
+      return out;
+    }
+
+    function setPixelSafe(grid, x, y, color) {
+      const s = grid.length;
+      if (x >= 0 && x < s && y >= 0 && y < s) {
+        grid[y][x] = color;
+      }
+    }
+
+    /**
+     * Generates frames for a specific animation state from the BASE drawing
+     */
+    function generateSingleState(targetState, updateUI = false) {
+      const base = state.frames.BASE[0];
+      const info = analyzeBaseSprite(base);
+      const sz = state.size;
+      const frames = [];
+
+      if (info.empty) {
+        state.frames[targetState] = [createEmptyGrid(sz)];
+        if (updateUI) {
+          state.currentState = targetState;
+          state.currentFrameIdx = 0;
+          refreshAllUI();
+        }
+        return;
+      }
+
+      if (targetState === 'IDLE') {
+        // 4-frame rhythmic breathing loop with planted feet
+        frames.push(transformPixels(base, info, {}));
+        frames.push(transformPixels(base, info, { headDy: 1, torsoDy: 1, rightArmDy: 1 }));
+        frames.push(transformPixels(base, info, { squashRows: 1, leftArmDy: 1, rightArmDy: 1 }));
+        frames.push(transformPixels(base, info, { headDy: 1, leftArmDy: 1 }));
+      } else if (targetState === 'WALK') {
+        // 6-frame classic side-scrolling stride cycle
+        frames.push(transformPixels(base, info, { leftLegDx: -1, rightLegDx: 1, leftArmDx: 1, rightArmDx: -1 }));
+        frames.push(transformPixels(base, info, { leftLegDx: -2, rightLegDx: 2, rightLegDy: -1, headDy: -1, torsoDy: -1, leftArmDx: 1, rightArmDx: -1 }));
+        frames.push(transformPixels(base, info, { leftLegDx: -1, rightLegDx: 1, rightLegDy: -1 }));
+        frames.push(transformPixels(base, info, { leftLegDx: 1, rightLegDx: -1, leftArmDx: -1, rightArmDx: 1 }));
+        frames.push(transformPixels(base, info, { leftLegDx: 2, rightLegDx: -2, leftLegDy: -1, headDy: -1, torsoDy: -1, leftArmDx: -1, rightArmDx: 1 }));
+        frames.push(transformPixels(base, info, { leftLegDx: 1, rightLegDx: -1, leftLegDy: -1 }));
+      } else if (targetState === 'RUN') {
+        // 6-frame fast forward-leaning sprint with airborne suspension
+        frames.push(transformPixels(base, info, { headDx: 2, torsoDx: 1, leftLegDx: -2, rightLegDx: 2, rightLegDy: -1, rightArmDx: -2, leftArmDx: 2 }));
+        frames.push(transformPixels(base, info, { headDx: 2, torsoDx: 1, globalDy: -1, leftLegDx: -2, rightLegDx: 3, rightLegDy: -1 }));
+        frames.push(transformPixels(base, info, { headDx: 1, torsoDx: 1, leftLegDx: -1, rightLegDx: 1 }));
+        frames.push(transformPixels(base, info, { headDx: 2, torsoDx: 1, leftLegDx: 2, rightLegDx: -2, leftLegDy: -1, leftArmDx: -2, rightArmDx: 2 }));
+        frames.push(transformPixels(base, info, { headDx: 2, torsoDx: 1, globalDy: -1, leftLegDx: 3, rightLegDx: -2, leftLegDy: -1 }));
+        frames.push(transformPixels(base, info, { headDx: 1, torsoDx: 1, leftLegDx: 1, rightLegDx: -1 }));
+      } else if (targetState === 'JUMP') {
+        // 4-frame anticipation crouch -> launch -> airborne tuck -> apex
+        frames.push(transformPixels(base, info, { squashRows: 2, leftArmDy: 1, rightArmDy: 1 }));
+        frames.push(transformPixels(base, info, { globalDy: -3, headDy: -1, leftArmDy: -2, rightArmDy: -2, leftLegDy: -1 }));
+        frames.push(transformPixels(base, info, { globalDy: -5, leftArmDy: -2, rightArmDy: -2, leftLegDy: -2, rightLegDy: -1, leftLegDx: -1, rightLegDx: 1 }));
+        frames.push(transformPixels(base, info, { globalDy: -4, leftArmDy: -1, rightArmDy: -1, leftLegDy: -1 }));
+      } else if (targetState === 'FALL') {
+        // 3-frame mid-air descent with raised fluttering arms & dangling legs
+        frames.push(transformPixels(base, info, { globalDy: -2, leftArmDy: -2, rightArmDy: -2, leftArmDx: -1, rightArmDx: 1, leftLegDy: 1 }));
+        frames.push(transformPixels(base, info, { globalDy: -1, headDy: -1, leftArmDy: -3, rightArmDy: -2, leftLegDx: -1, rightLegDx: 1 }));
+        frames.push(transformPixels(base, info, { globalDy: 0, leftArmDy: -2, rightArmDy: -3, rightLegDy: 1 }));
+      } else if (targetState === 'CLIMB') {
+        // 4-frame ladder climb: alternating left/right reaching arms & opposing knee step
+        frames.push(transformPixels(base, info, {
+          leftArmDy: -3, leftArmDx: 1,
+          rightArmDy: 1, rightArmDx: -1,
+          rightLegDy: -2, rightLegDx: -1,
+          headDx: -1
+        }));
+        frames.push(transformPixels(base, info, {
+          globalDy: -1,
+          leftArmDy: -1,
+          rightArmDy: -1,
+          leftLegDy: -1, rightLegDy: -1
+        }));
+        frames.push(transformPixels(base, info, {
+          rightArmDy: -3, rightArmDx: -1,
+          leftArmDy: 1, leftArmDx: 1,
+          leftLegDy: -2, leftLegDx: 1,
+          headDx: 1
+        }));
+        frames.push(transformPixels(base, info, {
+          globalDy: -1,
+          leftArmDy: -1,
+          rightArmDy: -1,
+          leftLegDy: -1, rightLegDy: -1
+        }));
+      } else if (targetState === 'CROUCH') {
+        // 3-frame ducking stance with lowered head/torso and subtle breathing
+        frames.push(transformPixels(base, info, { squashRows: 2, headDy: 1, leftArmDx: -1, rightArmDx: 1 }));
+        frames.push(transformPixels(base, info, { squashRows: 3, headDy: 1, leftLegDx: -1, rightLegDx: 1 }));
+        frames.push(transformPixels(base, info, { squashRows: 2, headDy: 1, leftArmDx: -1, rightArmDx: 1 }));
+      } else if (targetState === 'DASH') {
+        // 4-frame forward dodge/dash with ghost speed-lines
+        const addSpeedLines = (g) => {
+          const lx = Math.max(1, info.minX - 2);
+          const my = Math.floor((info.minY + info.maxY) / 2);
+          setPixelSafe(g, lx, my - 2, '#ffffff');
+          setPixelSafe(g, lx + 1, my - 2, info.accentColor);
+          setPixelSafe(g, Math.max(0, lx - 1), my + 1, '#2ce8f5');
+          setPixelSafe(g, lx, my + 1, '#ffffff');
+          return g;
+        };
+        frames.push(addSpeedLines(transformPixels(base, info, { headDx: 2, torsoDx: 2, leftLegDx: -2, rightLegDx: 2 })));
+        frames.push(addSpeedLines(transformPixels(base, info, { globalDy: -1, headDx: 3, torsoDx: 2, leftLegDx: -3, rightLegDx: 2, leftLegDy: -1 })));
+        frames.push(addSpeedLines(transformPixels(base, info, { headDx: 2, torsoDx: 2, leftLegDx: -2, rightLegDx: 1 })));
+        frames.push(transformPixels(base, info, { headDx: 1, torsoDx: 1 }));
+      } else if (targetState === 'CAST') {
+        // 4-frame magic / item / interact reach with glowing pixel orb
+        const addOrb = (g, radius) => {
+          const ox = Math.min(sz - 3, info.maxX + 2);
+          const oy = Math.max(2, info.headEndY);
+          setPixelSafe(g, ox, oy, '#ffffff');
+          if (radius >= 1) {
+            setPixelSafe(g, ox - 1, oy, '#2ce8f5');
+            setPixelSafe(g, ox + 1, oy, '#2ce8f5');
+            setPixelSafe(g, ox, oy - 1, '#ffec27');
+            setPixelSafe(g, ox, oy + 1, '#ffec27');
+          }
+          return g;
+        };
+        frames.push(transformPixels(base, info, { rightArmDy: -2, rightArmDx: 1 }));
+        frames.push(addOrb(transformPixels(base, info, { rightArmDy: -3, rightArmDx: 2, headDy: -1 }), 0));
+        frames.push(addOrb(transformPixels(base, info, { rightArmDy: -3, rightArmDx: 2, headDy: -1 }), 1));
+        frames.push(transformPixels(base, info, { rightArmDy: -1, rightArmDx: 1 }));
+      } else if (targetState === 'ATTACK') {
+        // 5-frame windup -> fast forward lunge + crisp pixel slash arc -> follow-through -> recover
+        frames.push(transformPixels(base, info, { headDx: -1, torsoDx: -1, rightArmDx: -2, rightArmDy: -1 }));
+
+        const slash1 = transformPixels(base, info, { headDx: 2, torsoDx: 2, rightArmDx: 3, rightLegDx: 2, leftLegDx: -1 });
+        const arcX = Math.min(sz - 2, info.maxX + 2);
+        const midY = Math.floor((info.minY + info.maxY) / 2);
+        for (let dy = -3; dy <= 3; dy++) {
+          const curve = Math.abs(dy) <= 1 ? 1 : 0;
+          setPixelSafe(slash1, arcX + curve, midY + dy, '#ffffff');
+          setPixelSafe(slash1, arcX + curve - 1, midY + dy, info.accentColor);
+        }
+        frames.push(slash1);
+
+        const slash2 = transformPixels(base, info, { headDx: 2, torsoDx: 2, rightArmDx: 3, rightLegDx: 2 });
+        for (let dy = -2; dy <= 4; dy++) {
+          setPixelSafe(slash2, arcX + 1, midY + dy, info.accentColor);
+        }
+        frames.push(slash2);
+
+        frames.push(transformPixels(base, info, { headDx: 1, torsoDx: 1, rightArmDx: 1 }));
+        frames.push(transformPixels(base, info, {}));
+      } else if (targetState === 'HIT') {
+        // 3-frame knockback recoil + white/red damage flash
+        frames.push(transformPixels(base, info, { globalDx: -2, headDx: -1, tintColor: '#ffffff' }));
+        frames.push(transformPixels(base, info, { globalDx: -2, headDy: 1, tintColor: '#ff004d' }));
+        frames.push(transformPixels(base, info, { globalDx: -1, headDy: 1 }));
+      } else if (targetState === 'DEAD') {
+        // 5-frame hit stun -> 45-deg collapse -> 90-deg flat KO on ground line
+        frames.push(transformPixels(base, info, { globalDx: -1, tintColor: '#ffffff' }));
+        frames.push(transformPixels(base, info, { rotateDeg: -45, globalDx: -1, globalDy: 0 }));
+        const flat1 = transformPixels(base, info, { rotateDeg: -90, globalDx: -2, globalDy: 0 });
+        setPixelSafe(flat1, Math.max(1, info.centerX - 4), info.groundY - 2, '#c2c3c7');
+        setPixelSafe(flat1, Math.min(sz - 2, info.centerX + 3), info.groundY - 3, '#c2c3c7');
+        frames.push(flat1);
+
+        const flat2 = transformPixels(base, info, { rotateDeg: -90, globalDx: -2, globalDy: 0 });
+        setPixelSafe(flat2, Math.max(1, info.centerX - 5), info.groundY - 4, '#5f574f');
+        frames.push(flat2);
+        frames.push(transformPixels(base, info, { rotateDeg: -90, globalDx: -2, globalDy: 0 }));
+      }
+
+      if (updateUI) pushUndoSnapshot();
+      state.frames[targetState] = frames;
+
+      if (updateUI) {
+        state.currentState = targetState;
+        state.currentFrameIdx = 0;
+        refreshAllUI();
+        showToast(`GENERATED ${targetState} (${frames.length} FRAMES)`);
+      }
+    }
+
+    function autoGenerateAllAnimations(silent = false) {
+      const base = state.frames.BASE[0];
+      const info = analyzeBaseSprite(base);
+      if (info.empty) {
+        showToast('DRAW A CHARACTER ON BASE FIRST');
+        return;
+      }
+
+      if (!silent) pushUndoSnapshot();
+      EXPORT_STATES.forEach(st => generateSingleState(st, false));
+
+      if (!silent) {
+        state.currentState = 'WALK';
+        state.currentFrameIdx = 0;
+        refreshAllUI();
+        showToast('ALL 12 ANIMATIONS MADE. TRY TEST PLAY!');
+      }
+    }
+
+// ---------- the drawing screen ----------
+const editorCanvas = $('editorCanvas');
+const editorCtx = editorCanvas.getContext('2d');
+let lastCell = null;
+
+function getActiveGrid() {
+  const list = state.frames[state.currentState];
+  if (!list || !list.length) state.frames[state.currentState] = [createEmptyGrid(state.size)];
+  state.currentFrameIdx = clamp(state.currentFrameIdx, 0, state.frames[state.currentState].length - 1);
+  return state.frames[state.currentState][state.currentFrameIdx];
+}
+function cellFromPointer(e) {
+  const rect = editorCanvas.getBoundingClientRect();
+  const x = Math.floor(((e.clientX - rect.left) / rect.width) * state.size);
+  const y = Math.floor(((e.clientY - rect.top) / rect.height) * state.size);
+  return { x: clamp(x, 0, state.size - 1), y: clamp(y, 0, state.size - 1) };
+}
+function applyPixelPaint(grid, x, y, colorVal) {
+  if (x < 0 || x >= state.size || y < 0 || y >= state.size) return;
+  grid[y][x] = colorVal;
+  if (state.mirrorX) grid[y][state.size - 1 - x] = colorVal;
+}
+function floodFill(grid, startX, startY, replacementColor) {
+  const targetColor = grid[startY][startX];
+  if (targetColor === replacementColor) return;
+  const stack = [[startX, startY]];
+  while (stack.length) {
+    const [cx, cy] = stack.pop();
+    if (cx < 0 || cx >= state.size || cy < 0 || cy >= state.size) continue;
+    if (grid[cy][cx] !== targetColor) continue;
+    grid[cy][cx] = replacementColor;
+    if (state.mirrorX) { const mx = state.size - 1 - cx; if (grid[cy][mx] === targetColor) grid[cy][mx] = replacementColor; }
+    stack.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]);
+  }
+}
+function drawBresenhamLine(grid, x0, y0, x1, y1, colorVal) {
+  const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+  let err = dx - dy;
+  for (;;) {
+    applyPixelPaint(grid, x0, y0, colorVal);
+    if (x0 === x1 && y0 === y1) break;
+    const e2 = 2 * err;
+    if (e2 > -dy) { err -= dy; x0 += sx; }
+    if (e2 < dx) { err += dx; y0 += sy; }
+  }
+}
+function setCursorBadge(c) { $('cursorBadge').textContent = c ? 'X:' + c.x + ' Y:' + c.y : 'X:- Y:-'; }
+
+editorCanvas.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
+  e.preventDefault();
+  try { editorCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+  const cell = cellFromPointer(e), grid = getActiveGrid();
+  state.hoverCell = cell; setCursorBadge(cell);
+  if (e.button === 2 || state.tool === 'eyedropper') {   // right click is an instant picker
+    const picked = grid[cell.y][cell.x];
+    if (picked) { setActiveColor(picked); if (state.tool === 'eyedropper') selectTool('pencil'); showToast('PICKED ' + picked.toUpperCase()); }
+    else showToast('THAT PIXEL IS CLEAR');
+    renderEditorCanvas(); return;
+  }
+  pushUndoSnapshot();
+  state.isDrawing = true; lastCell = cell;
+  if (state.tool === 'pencil') { applyPixelPaint(grid, cell.x, cell.y, state.activeColor); recordRecentColor(state.activeColor); }
+  else if (state.tool === 'eraser') applyPixelPaint(grid, cell.x, cell.y, null);
+  else if (state.tool === 'bucket') { floodFill(grid, cell.x, cell.y, state.activeColor); recordRecentColor(state.activeColor); state.isDrawing = false; }
+  else if (state.tool === 'line') state.lineStart = cell;
+  renderEditorCanvas(); lazyRefresh(LZ_TL | LZ_SHEET);
+  if (!state.isDrawing) dirty();
+});
+editorCanvas.addEventListener('pointermove', e => {
+  const cell = cellFromPointer(e);
+  if (e.pointerType === 'mouse' || state.isDrawing) { state.hoverCell = cell; setCursorBadge(cell); }
+  if (!state.isDrawing) { if (e.pointerType === 'mouse') renderEditorCanvas(); return; }
+  const grid = getActiveGrid();
+  if (state.tool === 'pencil' || state.tool === 'eraser') {
+    // join the dots so a fast finger swipe leaves a solid line, not gaps
+    drawBresenhamLine(grid, lastCell.x, lastCell.y, cell.x, cell.y, state.tool === 'pencil' ? state.activeColor : null);
+    lastCell = cell; renderEditorCanvas(); lazyRefresh(LZ_TL | LZ_SHEET);
+  } else if (state.tool === 'line') renderEditorCanvas();
+});
+function endStroke(e) {
+  if (!state.isDrawing) return;
+  if (state.tool === 'line' && state.lineStart && state.hoverCell) {
+    drawBresenhamLine(getActiveGrid(), state.lineStart.x, state.lineStart.y, state.hoverCell.x, state.hoverCell.y, state.activeColor);
+    recordRecentColor(state.activeColor);
+  }
+  state.isDrawing = false; state.lineStart = null; lastCell = null;
+  if (e && e.pointerType && e.pointerType !== 'mouse') state.hoverCell = null;
+  renderEditorCanvas(); lazyRefresh(LZ_TL | LZ_SHEET); dirty();
+}
+window.addEventListener('pointerup', endStroke);
+window.addEventListener('pointercancel', endStroke);
+editorCanvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !state.isDrawing) { state.hoverCell = null; setCursorBadge(null); renderEditorCanvas(); } });
+editorCanvas.addEventListener('contextmenu', e => e.preventDefault());
+
+// Whole-pixel cell size so the grid is crisp on every screen.
+function sizeEditorCanvas() {
+  const wrap = $('edWrap'), avail = Math.floor(wrap.clientWidth) || 300, dpr = window.devicePixelRatio || 1, sz = state.size;
+  const k = Math.max(1, Math.floor(avail * dpr / sz));
+  const px = sz * k;
+  if (editorCanvas.width !== px) { editorCanvas.width = px; editorCanvas.height = px; }
+  editorCanvas.style.width = (px / dpr) + 'px'; editorCanvas.style.height = (px / dpr) + 'px';
+  return k;
+}
+function fillGrid(ctx, g, cell, alpha) {
+  if (alpha != null) { ctx.save(); ctx.globalAlpha = alpha; }
+  for (let y = 0; y < g.length; y++) for (let x = 0; x < g.length; x++) { const c = g[y][x]; if (c) { ctx.fillStyle = c; ctx.fillRect(x * cell, y * cell, cell, cell); } }
+  if (alpha != null) ctx.restore();
+}
+function renderEditorCanvas() {
+  const T = LCD_THEMES[UI.lcd], sz = state.size, cell = sizeEditorCanvas(), W = sz * cell, ctx = editorCtx;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) { ctx.fillStyle = (x + y) % 2 ? T.off : T.bg; ctx.fillRect(x * cell, y * cell, cell, cell); }
+  const list = state.frames[state.currentState], grid = getActiveGrid();
+  if (state.onionSkin && list.length > 1) fillGrid(ctx, list[(state.currentFrameIdx - 1 + list.length) % list.length], cell, 0.3);
+  fillGrid(ctx, grid, cell);
+  if (state.isDrawing && state.tool === 'line' && state.lineStart && state.hoverCell) {
+    const temp = createEmptyGrid(sz);
+    drawBresenhamLine(temp, state.lineStart.x, state.lineStart.y, state.hoverCell.x, state.hoverCell.y, state.activeColor);
+    fillGrid(ctx, temp, cell, 0.7);
+  }
+  if (state.showGrid) {
+    ctx.strokeStyle = T.mid; ctx.globalAlpha = 0.32; ctx.lineWidth = 1; ctx.beginPath();
+    for (let i = 1; i < sz; i++) { ctx.moveTo(i * cell + .5, 0); ctx.lineTo(i * cell + .5, W); ctx.moveTo(0, i * cell + .5); ctx.lineTo(W, i * cell + .5); }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  if (state.mirrorX) {
+    ctx.strokeStyle = '#ff004d'; ctx.lineWidth = Math.max(2, cell / 6); ctx.setLineDash([cell / 2, cell / 2]);
+    ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, W); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (state.hoverCell) { ctx.strokeStyle = T.ink; ctx.lineWidth = Math.max(2, cell / 8); ctx.strokeRect(state.hoverCell.x * cell + 1, state.hoverCell.y * cell + 1, cell - 2, cell - 2); }
+}
+
+
+// ---------- refreshing the screen: heavy bits are batched to one per animation frame ----------
+const LZ_TL = 1, LZ_SHEET = 2;
+function lazyRefresh(flags) {
+  UI.lazyFlags |= flags;
+  if (UI.lazyT) return;
+  UI.lazyT = requestAnimationFrame(() => {
+    UI.lazyT = 0; const f = UI.lazyFlags; UI.lazyFlags = 0;
+    if (f & LZ_TL) renderFrameTimeline();
+    if (f & LZ_SHEET) renderMasterSheetPreview();
+  });
+}
+function refreshAllUI() {
+  renderStateTabs(); renderEditorCanvas(); renderFrameTimeline(); renderMasterSheetPreview();
+  renderPaletteSwatches(); renderRecentSwatches(); updateSizeButtons(); dirty();
+}
+function updateSizeButtons() {
+  document.querySelectorAll('[data-size]').forEach(b => { const on = +b.dataset.size === state.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+
+// ---------- animation tabs and frame strip ----------
+function renderStateTabs() {
+  const row = $('tabs'); row.textContent = '';
+  ANIM_STATES.forEach(st => {
+    const on = state.currentState === st, n = state.frames[st].length, b = h('button', 'btn ' + (st === 'BASE' ? 'c-yellow' : 'c-dark') + (on ? ' on' : ''));
+    b.append(h('span', null, st), h('small', null, n + (n === 1 ? ' FRAME' : ' FRAMES')));
+    b.setAttribute('aria-pressed', on);
+    b.addEventListener('click', () => { state.currentState = st; state.currentFrameIdx = 0; state.animTick = 0; refreshAllUI(); });
+    row.append(b);
+  });
+  const total = state.frames[state.currentState].length;
+  $('editBanner').textContent = state.currentState + ' ' + (state.currentFrameIdx + 1) + '/' + total;
+  $('edStatus').textContent = 'EDIT ' + state.currentState + ' ' + (state.currentFrameIdx + 1) + '/' + total;
+  $('frameCount').textContent = total + (total === 1 ? ' FRAME' : ' FRAMES');
+  const base = state.currentState === 'BASE';
+  $('syncBtn').disabled = base; $('regenBtn').disabled = base; $('toBaseBtn').disabled = base;
+}
+function renderFrameTimeline() {
+  const strip = $('strip'); strip.textContent = '';
+  state.frames[state.currentState].forEach((grid, idx) => {
+    const on = idx === state.currentFrameIdx, card = h('button', 'fr' + (on ? ' on' : '')), c = document.createElement('canvas');
+    c.width = c.height = state.size; paintGridToCanvas(c.getContext('2d'), grid, 0, 0, 1);
+    card.append(c, h('span', null, '#' + (idx + 1))); card.setAttribute('role', 'listitem'); card.setAttribute('aria-label', 'Frame ' + (idx + 1));
+    card.addEventListener('click', () => { state.currentFrameIdx = idx; renderStateTabs(); renderEditorCanvas(); renderFrameTimeline(); });
+    strip.append(card);
+    if (on) requestAnimationFrame(() => { const l = card.offsetLeft - strip.offsetLeft, r = l + card.offsetWidth; if (l < strip.scrollLeft) strip.scrollLeft = l - 8; else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = r - strip.clientWidth + 8; });   // sideways only: never scroll the page
+  });
+}
+function paintGridToCanvas(ctx, grid, offsetX, offsetY, scale) {
+  const sz = grid.length;
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) { const c = grid[y][x]; if (c) { ctx.fillStyle = c; ctx.fillRect(offsetX + x * scale, offsetY + y * scale, scale, scale); } }
+}
+
+// ---------- frame tools ----------
+function addBlankFrame() { pushUndoSnapshot(); state.frames[state.currentState].push(createEmptyGrid(state.size)); state.currentFrameIdx = state.frames[state.currentState].length - 1; refreshAllUI(); }
+function duplicateCurrentFrame() { pushUndoSnapshot(); state.frames[state.currentState].splice(state.currentFrameIdx + 1, 0, cloneGrid(getActiveGrid())); state.currentFrameIdx++; refreshAllUI(); }
+function deleteCurrentFrame() {
+  const list = state.frames[state.currentState]; pushUndoSnapshot();
+  if (list.length <= 1) { list[0] = createEmptyGrid(state.size); refreshAllUI(); showToast('LAST FRAME CLEARED'); return; }
+  list.splice(state.currentFrameIdx, 1); state.currentFrameIdx = Math.max(0, state.currentFrameIdx - 1); refreshAllUI();
+}
+function moveFrameOrder(dir) {
+  const list = state.frames[state.currentState], n = state.currentFrameIdx + dir;
+  if (n < 0 || n >= list.length) return;
+  pushUndoSnapshot(); [list[state.currentFrameIdx], list[n]] = [list[n], list[state.currentFrameIdx]]; state.currentFrameIdx = n; refreshAllUI();
+}
+function copyBaseToCurrentState() {
+  if (state.currentState === 'BASE') return;
+  pushUndoSnapshot(); state.frames[state.currentState][state.currentFrameIdx] = cloneGrid(state.frames.BASE[0]); refreshAllUI(); showToast('COPIED BASE INTO THIS FRAME');
+}
+function nudgeActiveFrame(dx, dy) {
+  pushUndoSnapshot(); const grid = getActiveGrid(), sz = state.size, next = createEmptyGrid(sz);
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) next[(y + dy + sz) % sz][(x + dx + sz) % sz] = grid[y][x];   // wraps round the edge
+  state.frames[state.currentState][state.currentFrameIdx] = next; refreshAllUI();
+}
+function flipHorizontalFrame() { pushUndoSnapshot(); state.frames[state.currentState][state.currentFrameIdx] = getActiveGrid().map(r => [...r].reverse()); refreshAllUI(); showToast('FLIPPED'); }
+function autoOutlineFrame() {
+  pushUndoSnapshot(); const grid = getActiveGrid(), sz = state.size, next = cloneGrid(grid), dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) {
+    if (grid[y][x] !== null) continue;
+    if (dirs.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && nx < sz && ny >= 0 && ny < sz && grid[ny][nx] !== null; })) next[y][x] = '#181425';
+  }
+  state.frames[state.currentState][state.currentFrameIdx] = next; refreshAllUI(); showToast('ADDED A 1 PIXEL OUTLINE');
+}
+function clearCurrentFrame() { pushUndoSnapshot(); state.frames[state.currentState][state.currentFrameIdx] = createEmptyGrid(state.size); refreshAllUI(); showToast('FRAME CLEARED'); }
+
+// ---------- tools and colours ----------
+const TOOL_NAMES = { pencil:'PEN', eraser:'ERASER', bucket:'FILL', eyedropper:'PICKER', line:'LINE' };
+function selectTool(t) {
+  state.tool = t; $('toolHint').textContent = TOOL_NAMES[t];
+  document.querySelectorAll('[data-tool]').forEach(b => { const on = b.dataset.tool === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+function toggleMirrorX() { state.mirrorX = !state.mirrorX; $('mirrorBtn').classList.toggle('on', state.mirrorX); $('mirrorTxt').textContent = state.mirrorX ? 'ON' : 'OFF'; renderEditorCanvas(); }
+function togglePixelGrid() { state.showGrid = !state.showGrid; $('gridBtn').classList.toggle('on', state.showGrid); $('gridBtn').setAttribute('aria-pressed', state.showGrid); renderEditorCanvas(); }
+function toggleOnionSkin() { state.onionSkin = !state.onionSkin; $('onionBtn').classList.toggle('on', state.onionSkin); $('onionBtn').setAttribute('aria-pressed', state.onionSkin); renderEditorCanvas(); }
+function setActiveColor(hex) {
+  state.activeColor = hex.toLowerCase(); $('chip').style.background = state.activeColor; $('hexTxt').textContent = state.activeColor.toUpperCase(); $('colorIn').value = state.activeColor;
+  if (state.tool === 'eraser') selectTool('pencil'); renderPaletteSwatches();
+}
+function recordRecentColor(hex) {
+  const c = hex.toLowerCase(); if (state.recentColors[0] === c) return;
+  state.recentColors = [c, ...state.recentColors.filter(x => x !== c)].slice(0, 8); renderRecentSwatches();
+}
+const PAL_LABEL = { seasonal:'FESTIVE & SPOOKY', pico8:'PICO-8', endesga:'ENDESGA', nes:'NES RETRO', gameboy:'GAMEBOY', mono:'1-BIT MONO' };
+function switchPalette(name) { state.paletteName = PALETTES[name] ? name : 'seasonal'; $('palSel').value = state.paletteName; $('palName').textContent = PAL_LABEL[state.paletteName]; renderPaletteSwatches(); savePrefs(); }
+function swatch(hex) {
+  const b = h('button', 'sw' + (hex.toLowerCase() === state.activeColor ? ' cur' : '')); b.type = 'button'; b.style.background = hex; b.title = hex.toUpperCase(); b.setAttribute('aria-label', 'Colour ' + hex.toUpperCase());
+  b.addEventListener('click', () => setActiveColor(hex)); return b;
+}
+function renderPaletteSwatches() { const box = $('swatches'); box.textContent = ''; (PALETTES[state.paletteName] || PALETTES.pico8).forEach(c => box.append(swatch(c))); }
+function renderRecentSwatches() { const box = $('recent'); box.textContent = ''; box.append(h('span', 'rl', 'RECENT')); state.recentColors.forEach(c => box.append(swatch(c))); }
+
+// ---------- case and screen colours, saved preferences ----------
+function applyCase() { const d = $('device'); CASES.forEach(c => d.classList.remove('case-' + c)); if (UI.cas) d.classList.add('case-' + CASES[UI.cas]); }
+function applyLcd() { const T = LCD_THEMES[UI.lcd], r = document.documentElement.style; r.setProperty('--lcd-bg', T.bg); r.setProperty('--lcd-off', T.off); r.setProperty('--lcd-mid', T.mid); r.setProperty('--lcd-ink', T.ink); renderEditorCanvas(); }
+function savePrefs() { lsSet('spriteforge.prefs', { cas:UI.cas, lcd:UI.lcd, bg:state.backdrop, fps:state.fps, pal:state.paletteName }); }
+function armed(btn, label, fn) {   // two-tap confirm: confirm() is unavailable in some embeds
+  if (btn.classList.contains('armed')) { btn.classList.remove('armed'); btn.textContent = btn.dataset.l; fn(); return; }
+  btn.dataset.l = btn.textContent; btn.textContent = label; btn.classList.add('armed');
+  setTimeout(() => { if (btn.classList.contains('armed')) { btn.classList.remove('armed'); btn.textContent = btn.dataset.l; } }, 2500);
+}
+
+    function drawPixelLadder(ctx, x, topY, bottomY, width = 26) {
+      // Side rails
+      ctx.fillStyle = '#ab5236';
+      ctx.fillRect(x, topY, 4, bottomY - topY);
+      ctx.fillRect(x + width - 4, topY, 4, bottomY - topY);
+      ctx.fillStyle = '#feae34';
+      ctx.fillRect(x + 1, topY, 1, bottomY - topY);
+      ctx.fillRect(x + width - 3, topY, 1, bottomY - topY);
+
+      // Horizontal rungs every 12px
+      for (let ry = topY + 8; ry < bottomY - 4; ry += 12) {
+        ctx.fillStyle = '#ab5236';
+        ctx.fillRect(x + 4, ry, width - 8, 3);
+        ctx.fillStyle = '#feae34';
+        ctx.fillRect(x + 4, ry, width - 8, 1);
+      }
+    }
+
+    function updateTestPlayPhysics(w, h) {
+      const hero = state.hero;
+      const floorY = h - 38;
+      const ladderX = Math.floor(w * 0.68);
+      const ladderTopY = 24;
+      const spriteW = state.size * 3;
+      const heroCenterX = hero.x + spriteW / 2;
+      const nearLadder = Math.abs(heroCenterX - (ladderX + 14)) < 22;
+
+      const left = state.keysDown['ArrowLeft'] || state.keysDown['a'];
+      const right = state.keysDown['ArrowRight'] || state.keysDown['d'];
+      const up = state.keysDown['ArrowUp'] || state.keysDown['w'];
+      const down = state.keysDown['ArrowDown'] || state.keysDown['s'];
+      const jump = state.keysDown[' '];
+
+      // Trigger one-shot actions (Attack Z/J, Dash X/K, Cast C/L)
+      if (hero.actionTimer > 0) {
+        hero.actionTimer--;
+        if (hero.actionState === 'DASH') {
+          hero.x += hero.facing * 5.2;
+        }
+      } else {
+        hero.actionState = null;
+        if (state.keysDown['z'] || state.keysDown['j']) {
+          hero.actionState = 'ATTACK';
+          hero.actionTimer = 18;
+        } else if (state.keysDown['x'] || state.keysDown['k']) {
+          hero.actionState = 'DASH';
+          hero.actionTimer = 16;
+          hero.onLadder = false;
+        } else if (state.keysDown['c'] || state.keysDown['l']) {
+          hero.actionState = 'CAST';
+          hero.actionTimer = 18;
+        }
+      }
+
+      // Ladder engagement
+      if (nearLadder && (up || (down && !hero.onGround))) {
+        hero.onLadder = true;
+        hero.onGround = false;
+        hero.vy = 0;
+      }
+      if (!nearLadder) {
+        hero.onLadder = false;
+      }
+
+      if (hero.onLadder) {
+        hero.vx = 0;
+        if (left) { hero.x -= 1.8; hero.facing = -1; }
+        if (right) { hero.x += 1.8; hero.facing = 1; }
+        if (up) hero.y = Math.max(ladderTopY - spriteW * 0.4, hero.y - 2.2);
+        if (down) {
+          hero.y += 2.2;
+          if (hero.y + spriteW >= floorY) {
+            hero.y = floorY - spriteW;
+            hero.onLadder = false;
+            hero.onGround = true;
+          }
+        }
+        if (jump) {
+          hero.onLadder = false;
+          hero.vy = -6.8;
+        }
+      } else {
+        // Horizontal platformer movement
+        const speed = state.keysDown['Shift'] ? 4.2 : 2.6;
+        if (hero.actionState !== 'DASH') {
+          if (left) {
+            hero.vx = -speed;
+            hero.facing = -1;
+          } else if (right) {
+            hero.vx = speed;
+            hero.facing = 1;
+          } else {
+            hero.vx *= 0.72;
+            if (Math.abs(hero.vx) < 0.2) hero.vx = 0;
+          }
+        }
+
+        if (jump && hero.onGround) {
+          hero.vy = -7.2;
+          hero.onGround = false;
+        }
+
+        hero.vy += 0.38; // Gravity
+        hero.x += hero.vx;
+        hero.y += hero.vy;
+
+        if (hero.y + spriteW >= floorY) {
+          hero.y = floorY - spriteW;
+          hero.vy = 0;
+          hero.onGround = true;
+        }
+      }
+
+      // Keep hero inside arena walls
+      hero.x = Math.max(8, Math.min(w - spriteW - 8, hero.x));
+
+      // Determine active animation state from physics
+      if (hero.actionState) return hero.actionState;
+      if (hero.onLadder) return 'CLIMB';
+      if (!hero.onGround) return hero.vy < 0 ? 'JUMP' : 'FALL';
+      if (down) return 'CROUCH';
+      if (Math.abs(hero.vx) > 3.2) return 'RUN';
+      if (Math.abs(hero.vx) > 0.35) return 'WALK';
+      return 'IDLE';
+    }
+    function drawBackdrop(ctx, w, h, compact = false) {
+      const t = state.visualTime || 0;
+      const floorH = compact ? 10 : 38;
+      const floorY = h - floorH;
+      const bg = state.backdrop;
+
+      if (bg === 'checker') {
+        const tile = compact ? 8 : 12;
+        for (let y = 0; y < h; y += tile) {
+          for (let x = 0; x < w; x += tile) {
+            ctx.fillStyle = ((Math.floor(x / tile) + Math.floor(y / tile)) % 2 === 0) ? '#131722' : '#191e2c';
+            ctx.fillRect(x, y, tile, tile);
+          }
+        }
+        return;
+      }
+
+      if (bg === 'dungeon') {
+        ctx.fillStyle = '#14111b';
+        ctx.fillRect(0, 0, w, h);
+        // Brick stone pattern
+        ctx.fillStyle = '#1d1827';
+        const bw = compact ? 12 : 24;
+        const bh = compact ? 6 : 12;
+        for (let y = 0; y < floorY; y += bh) {
+          const offset = (Math.floor(y / bh) % 2) * (bw / 2);
+          for (let x = -bw; x < w + bw; x += bw) {
+            ctx.fillRect(x + offset + 1, y + 1, bw - 2, bh - 2);
+          }
+        }
+        // Flickering wall torches
+        if (!compact) {
+          const torchXs = [Math.floor(w * 0.22), Math.floor(w * 0.78)];
+          torchXs.forEach((tx, idx) => {
+            const flicker = Math.sin(t * 14 + idx * 3) * 2;
+            ctx.fillStyle = 'rgba(255, 163, 0, 0.14)';
+            ctx.fillRect(tx - 16 - flicker, 44 - flicker, 36 + flicker * 2, 36 + flicker * 2);
+            ctx.fillStyle = '#5f574f';
+            ctx.fillRect(tx, 64, 4, 14);
+            ctx.fillStyle = '#ff004d';
+            ctx.fillRect(tx - 2, 54 - flicker * 0.5, 8, 10 + flicker * 0.5);
+            ctx.fillStyle = '#ffec27';
+            ctx.fillRect(tx, 56, 4, 6);
+          });
+        }
+        // Dungeon floor
+        ctx.fillStyle = '#241f30';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#483d5e';
+        ctx.fillRect(0, floorY, w, compact ? 2 : 4);
+        return;
+      }
+
+      if (bg === 'grass') {
+        ctx.fillStyle = '#29adff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#63c7ff';
+        ctx.fillRect(0, Math.floor(floorY * 0.55), w, Math.ceil(floorY * 0.45));
+        // Drifting clouds
+        ctx.fillStyle = '#ffffff';
+        const c1x = ((t * 12) % (w + 60)) - 40;
+        ctx.fillRect(c1x, compact ? 6 : 22, compact ? 18 : 42, compact ? 5 : 10);
+        ctx.fillRect(c1x + (compact ? 4 : 8), compact ? 3 : 16, compact ? 10 : 24, compact ? 4 : 8);
+        // Distant green hills
+        ctx.fillStyle = '#265c42';
+        ctx.fillRect(0, floorY - (compact ? 5 : 18), Math.floor(w * 0.55), compact ? 5 : 18);
+        ctx.fillStyle = '#38b764';
+        ctx.fillRect(Math.floor(w * 0.35), floorY - (compact ? 4 : 13), Math.ceil(w * 0.65), compact ? 4 : 13);
+        // Turf & dirt floor
+        ctx.fillStyle = '#743f39';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#00e436';
+        ctx.fillRect(0, floorY, w, compact ? 3 : 6);
+        return;
+      }
+
+      if (bg === 'sky') {
+        ctx.fillStyle = '#124e89';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#0099db';
+        ctx.fillRect(0, Math.floor(h * 0.35), w, Math.ceil(h * 0.65));
+        // Layered pixel clouds
+        ctx.fillStyle = '#c0cbdc';
+        const cx2 = ((w - t * 8) % (w + 70) + (w + 70)) % (w + 70) - 40;
+        ctx.fillRect(cx2, compact ? 10 : 38, compact ? 22 : 54, compact ? 4 : 10);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(cx2 + 4, compact ? 7 : 32, compact ? 14 : 36, compact ? 4 : 8);
+        // Cloud deck floor
+        ctx.fillStyle = '#c0cbdc';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, floorY, w, compact ? 3 : 8);
+        return;
+      }
+
+      if (bg === 'snow') {
+        ctx.fillStyle = '#0d172a';
+        ctx.fillRect(0, 0, w, h);
+        // Twinkling winter stars
+        ctx.fillStyle = '#fff1e8';
+        for (let i = 0; i < (compact ? 6 : 16); i++) {
+          if (Math.sin(t * 4 + i * 2.1) > -0.3) {
+            ctx.fillRect((i * 47) % w, (i * 23) % Math.max(10, floorY - 24), 2, 2);
+          }
+        }
+        // Snowy hills & pine silhouettes
+        ctx.fillStyle = '#1b3156';
+        ctx.fillRect(0, floorY - (compact ? 6 : 22), w, compact ? 6 : 22);
+        if (!compact) {
+          [28, w - 44].forEach(px => {
+            ctx.fillStyle = '#193c3e';
+            ctx.fillRect(px + 6, floorY - 34, 4, 34);
+            ctx.fillRect(px, floorY - 16, 16, 8);
+            ctx.fillRect(px + 2, floorY - 24, 12, 8);
+            ctx.fillRect(px + 4, floorY - 31, 8, 7);
+          });
+        }
+        // Falling pixel snow
+        ctx.fillStyle = '#ffffff';
+        for (let i = 0; i < (compact ? 8 : 24); i++) {
+          const sx = Math.floor((i * 37 + t * 14 + Math.sin(t * 2 + i) * 6) % w);
+          const sy = Math.floor((i * 29 + t * 26) % Math.max(8, floorY));
+          ctx.fillRect((sx + w) % w, sy, 2, 2);
+        }
+        // Frosted snow ground
+        ctx.fillStyle = '#8b9bb4';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, floorY, w, compact ? 3 : 7);
+        return;
+      }
+
+      if (bg === 'spooky') {
+        ctx.fillStyle = '#140c24';
+        ctx.fillRect(0, 0, w, h);
+        // Full harvest moon
+        const moonR = compact ? 10 : 28;
+        ctx.fillStyle = '#ffec27';
+        ctx.fillRect(w - moonR - (compact ? 8 : 24), compact ? 6 : 16, moonR, moonR);
+        ctx.fillStyle = '#ffa300';
+        ctx.fillRect(w - moonR - (compact ? 5 : 18), compact ? 9 : 22, Math.floor(moonR * 0.3), Math.floor(moonR * 0.3));
+        // Drifting pixel bat & gravestone
+        if (!compact) {
+          const bx = Math.floor(((t * 38) % (w + 40)) - 20);
+          const by = Math.floor(38 + Math.sin(t * 10) * 5);
+          const wingY = Math.sin(t * 18) > 0 ? -2 : 2;
+          ctx.fillStyle = '#0b0d13';
+          ctx.fillRect(bx, by, 4, 3);
+          ctx.fillRect(bx - 4, by + wingY, 4, 2);
+          ctx.fillRect(bx + 4, by + wingY, 4, 2);
+          // Gravestone + cross
+          ctx.fillStyle = '#262b44';
+          ctx.fillRect(22, floorY - 22, 16, 22);
+          ctx.fillRect(24, floorY - 25, 12, 3);
+          ctx.fillRect(w - 58, floorY - 24, 3, 24);
+          ctx.fillRect(w - 63, floorY - 18, 13, 3);
+        }
+        ctx.fillStyle = '#241438';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#7e2553';
+        ctx.fillRect(0, floorY, w, compact ? 2 : 5);
+        return;
+      }
+
+      if (bg === 'manor') {
+        // Haunted Victorian Manor Interior
+        ctx.fillStyle = '#23162b';
+        ctx.fillRect(0, 0, w, h);
+        // Vertical striped Victorian wallpaper
+        ctx.fillStyle = '#311d3c';
+        const stripeStep = compact ? 6 : 12;
+        for (let x = 0; x < w; x += stripeStep) {
+          ctx.fillRect(x, 0, Math.floor(stripeStep / 2), floorY);
+        }
+        // Gothic arched window with moonlight
+        const winW = compact ? 16 : 42;
+        const winH = compact ? 22 : 68;
+        const winX = Math.floor(w * 0.22);
+        const winY = compact ? 8 : 26;
+        ctx.fillStyle = '#181425';
+        ctx.fillRect(winX - 2, winY - 2, winW + 4, winH + 4);
+        ctx.fillStyle = '#29adff';
+        ctx.fillRect(winX, winY, winW, winH);
+        // Window mullions
+        ctx.fillStyle = '#181425';
+        ctx.fillRect(winX + Math.floor(winW / 2) - 1, winY, 2, winH);
+        ctx.fillRect(winX, winY + Math.floor(winH * 0.45), winW, 2);
+        // Wooden floorboards
+        ctx.fillStyle = '#4a2511';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#743f39';
+        ctx.fillRect(0, floorY, w, compact ? 2 : 5);
+        return;
+      }
+
+      if (bg === 'candycane') {
+        // North Pole Candy Cane Workshop
+        ctx.fillStyle = '#1d2b53';
+        ctx.fillRect(0, 0, w, h);
+        // Aurora ribbon
+        ctx.fillStyle = 'rgba(0, 228, 54, 0.25)';
+        ctx.fillRect(0, compact ? 6 : 18, w, compact ? 5 : 14);
+        ctx.fillStyle = 'rgba(44, 232, 245, 0.22)';
+        ctx.fillRect(0, compact ? 10 : 28, w, compact ? 4 : 10);
+        // Peppermint candy cane pillars
+        const pillars = compact ? [8, w - 14] : [24, w - 38];
+        const pw = compact ? 6 : 14;
+        pillars.forEach(px => {
+          for (let y = compact ? 8 : 20; y < floorY; y += (compact ? 4 : 8)) {
+            ctx.fillStyle = (Math.floor(y / (compact ? 4 : 8)) % 2 === 0) ? '#ffffff' : '#ff004d';
+            ctx.fillRect(px, y, pw, compact ? 4 : 8);
+          }
+        });
+        // Frosted snow & peppermint trim floor
+        ctx.fillStyle = '#ff77a8';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, floorY, w, compact ? 3 : 8);
+        return;
+      }
+
+      if (bg === 'shipyard') {
+        // Industrial Harbor Twilight & Iconic Twin Yellow Gantry Cranes
+        ctx.fillStyle = '#1b263b';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#3a4466';
+        ctx.fillRect(0, Math.floor(floorY * 0.55), w, Math.ceil(floorY * 0.45));
+        // Distant water band
+        ctx.fillStyle = '#124e89';
+        ctx.fillRect(0, floorY - (compact ? 4 : 14), w, compact ? 4 : 14);
+        // Iconic Twin Yellow Gantry Cranes (Samson & Goliath style)
+        const cranes = compact ? [14, w - 26] : [36, w - 76];
+        cranes.forEach(cx => {
+          const cw = compact ? 12 : 34;
+          const ch = compact ? 22 : 76;
+          const cy = floorY - ch;
+          ctx.fillStyle = '#feae34';
+          // Two legs + horizontal top boom
+          ctx.fillRect(cx + 2, cy + 4, compact ? 2 : 4, ch - 4);
+          ctx.fillRect(cx + cw - (compact ? 4 : 6), cy + 4, compact ? 2 : 4, ch - 4);
+          ctx.fillRect(cx - 2, cy, cw + 4, compact ? 3 : 7);
+          ctx.fillStyle = '#ffec27';
+          ctx.fillRect(cx, cy + 1, cw, compact ? 1 : 2);
+        });
+        // Dockside timber & steel floor
+        ctx.fillStyle = '#262b44';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#feae34';
+        ctx.fillRect(0, floorY, w, compact ? 2 : 3);
+        return;
+      }
+
+      if (bg === 'wall1798') {
+        // Rolling Irish Green Hills, Moody Misty Sky & Authentic Dry-Stone Wall
+        ctx.fillStyle = '#5a6988';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#8b9bb4';
+        ctx.fillRect(0, Math.floor(floorY * 0.35), w, Math.ceil(floorY * 0.4));
+        // Rolling emerald hills
+        ctx.fillStyle = '#193c3e';
+        ctx.fillRect(0, floorY - (compact ? 9 : 34), Math.floor(w * 0.6), compact ? 9 : 34);
+        ctx.fillStyle = '#008751';
+        ctx.fillRect(Math.floor(w * 0.3), floorY - (compact ? 6 : 24), Math.ceil(w * 0.7), compact ? 6 : 24);
+        // Dry-stone wall foreground
+        const wallH = compact ? 5 : 16;
+        ctx.fillStyle = '#3a4466';
+        ctx.fillRect(0, floorY - wallH, w, wallH);
+        ctx.fillStyle = '#8b9bb4';
+        const sw = compact ? 6 : 14;
+        const sh = compact ? 2 : 5;
+        for (let wy = floorY - wallH; wy < floorY; wy += sh) {
+          const shift = (Math.floor(wy / sh) % 2) * (sw / 2);
+          for (let wx = -sw; wx < w + sw; wx += sw) {
+            ctx.fillRect(wx + shift + 1, wy + 1, sw - 2, sh - 1);
+          }
+        }
+        // Grassy lane floor
+        ctx.fillStyle = '#265c42';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#38b764';
+        ctx.fillRect(0, floorY, w, compact ? 2 : 5);
+        return;
+      }
+
+      if (bg === 'neon') {
+        // Pure Black Void with Glowing Vectrex Neon Cyan/Magenta Perspective Grid
+        ctx.fillStyle = '#05060a';
+        ctx.fillRect(0, 0, w, h);
+        const horizonY = Math.floor(floorY * 0.68);
+        // Wireframe synthwave mountains
+        ctx.strokeStyle = '#ff2e93';
+        ctx.lineWidth = compact ? 1 : 2;
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY);
+        ctx.lineTo(w * 0.2, horizonY - (compact ? 10 : 32));
+        ctx.lineTo(w * 0.38, horizonY - (compact ? 4 : 12));
+        ctx.lineTo(w * 0.55, horizonY - (compact ? 14 : 42));
+        ctx.lineTo(w * 0.78, horizonY - (compact ? 6 : 18));
+        ctx.lineTo(w, horizonY - (compact ? 11 : 30));
+        ctx.stroke();
+
+        // Glowing perspective floor grid
+        ctx.strokeStyle = '#00e5ff';
+        ctx.lineWidth = 1;
+        const scroll = (t * 24) % (compact ? 6 : 14);
+        for (let y = horizonY; y <= h; y += (compact ? 6 : 14)) {
+          const yy = Math.min(h, y + scroll * 0.4);
+          ctx.beginPath();
+          ctx.moveTo(0, yy);
+          ctx.lineTo(w, yy);
+          ctx.stroke();
+        }
+        const cols = compact ? 6 : 10;
+        for (let i = 0; i <= cols; i++) {
+          const topX = (w / cols) * i;
+          const botX = w / 2 + (topX - w / 2) * 2.2;
+          ctx.beginPath();
+          ctx.moveTo(topX, horizonY);
+          ctx.lineTo(botX, h);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#ff2e93';
+        ctx.fillRect(0, floorY, w, compact ? 2 : 3);
+        return;
+      }
+
+      if (bg === 'volcano') {
+        // Dark Basalt Cavern, Rising Embers & Molten Lava Floor
+        ctx.fillStyle = '#180c0e';
+        ctx.fillRect(0, 0, w, h);
+        // Jagged basalt stalactites
+        ctx.fillStyle = '#2b1619';
+        for (let x = 0; x < w; x += (compact ? 12 : 26)) {
+          ctx.fillRect(x, 0, compact ? 8 : 18, compact ? 8 : 22 + ((x * 7) % 18));
+        }
+        // Rising glowing embers
+        for (let i = 0; i < (compact ? 7 : 20); i++) {
+          const ex = Math.floor((i * 41 + Math.sin(t * 3 + i) * 8) % w);
+          const ey = Math.floor(floorY - ((i * 19 + t * 32) % Math.max(10, floorY)));
+          ctx.fillStyle = i % 2 === 0 ? '#ffec27' : '#ff004d';
+          ctx.fillRect((ex + w) % w, ey, 2, 2);
+        }
+        // Molten lava floor
+        ctx.fillStyle = '#e43b44';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#ffec27';
+        const lavaShift = Math.floor((t * 16) % 16);
+        for (let lx = -16; lx < w + 16; lx += 16) {
+          ctx.fillRect(lx + lavaShift, floorY, 10, compact ? 2 : 5);
+        }
+        return;
+      }
+
+      if (bg === 'cyber') {
+        // Rainy Cyberpunk Midnight Skyline with Neon Signs & Wet Asphalt
+        ctx.fillStyle = '#090d1a';
+        ctx.fillRect(0, 0, w, h);
+        // Skyscraper silhouettes + neon signs
+        const blds = [
+          { x: 0.04, bw: 0.18, bh: 0.65, neon: '#ff2e93' },
+          { x: 0.25, bw: 0.22, bh: 0.80, neon: '#00e5ff' },
+          { x: 0.52, bw: 0.20, bh: 0.58, neon: '#ffec27' },
+          { x: 0.76, bw: 0.20, bh: 0.74, neon: '#10f59b' }
+        ];
+        blds.forEach(b => {
+          const bx = Math.floor(w * b.x);
+          const bw = Math.floor(w * b.bw);
+          const bh = Math.floor(floorY * b.bh);
+          ctx.fillStyle = '#131b30';
+          ctx.fillRect(bx, floorY - bh, bw, bh);
+          ctx.fillStyle = b.neon;
+          ctx.fillRect(bx + 3, floorY - bh + (compact ? 4 : 12), Math.max(4, bw - 6), compact ? 2 : 5);
+        });
+        // Falling diagonal pixel rain
+        ctx.fillStyle = 'rgba(44, 232, 245, 0.55)';
+        for (let i = 0; i < (compact ? 10 : 28); i++) {
+          const rx = Math.floor((i * 31 - t * 45) % w);
+          const ry = Math.floor((i * 23 + t * 95) % Math.max(8, floorY));
+          ctx.fillRect((rx + w) % w, ry, 1, compact ? 3 : 6);
+        }
+        // Wet asphalt floor
+        ctx.fillStyle = '#181e2c';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#00e5ff';
+        ctx.fillRect(0, floorY, w, compact ? 2 : 3);
+        return;
+      }
+
+      if (bg === 'pirate') {
+        // Sunset Ocean Horizon, Gentle Waves & Wooden Ship/Pier Deck
+        ctx.fillStyle = '#7e2553';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#f77622';
+        ctx.fillRect(0, Math.floor(floorY * 0.35), w, Math.ceil(floorY * 0.35));
+        // Setting sun
+        const sunS = compact ? 10 : 26;
+        ctx.fillStyle = '#ffec27';
+        ctx.fillRect(Math.floor(w * 0.5 - sunS / 2), Math.floor(floorY * 0.65 - sunS), sunS, sunS);
+        // Ocean water & animated wave crests
+        const seaY = Math.floor(floorY * 0.65);
+        ctx.fillStyle = '#124e89';
+        ctx.fillRect(0, seaY, w, floorY - seaY);
+        ctx.fillStyle = '#2ce8f5';
+        const waveShift = Math.floor(Math.sin(t * 4) * 5);
+        for (let wx = 6; wx < w - 10; wx += (compact ? 14 : 28)) {
+          ctx.fillRect(wx + waveShift, seaY + (compact ? 2 : 6), compact ? 6 : 14, 2);
+        }
+        // Wooden ship / pier planks
+        ctx.fillStyle = '#743f39';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#ab5236';
+        ctx.fillRect(0, floorY, w, compact ? 3 : 6);
+        return;
+      }
+
+      if (bg === 'space') {
+        // Deep Space Starfield, Ringed Gas Giant Planet & Metallic Sci-Fi Deck
+        ctx.fillStyle = '#070912';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff';
+        for (let i = 0; i < (compact ? 8 : 22); i++) {
+          ctx.fillRect((i * 53) % w, (i * 31) % Math.max(8, floorY - 8), (i % 4 === 0) ? 2 : 1, (i % 4 === 0) ? 2 : 1);
+        }
+        // Ringed gas giant planet
+        const px = Math.floor(w * 0.72);
+        const py = compact ? 14 : 44;
+        const pr = compact ? 8 : 22;
+        ctx.fillStyle = '#b55088';
+        ctx.fillRect(px - pr / 2, py - pr / 2, pr, pr);
+        ctx.fillStyle = '#feae34';
+        ctx.fillRect(px - pr / 2, py - 2, pr, compact ? 2 : 4);
+        ctx.fillStyle = '#2ce8f5';
+        ctx.fillRect(px - pr, py, pr * 2, compact ? 1 : 3);
+        // Metallic sci-fi deck plating
+        ctx.fillStyle = '#3a4466';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#8b9bb4';
+        ctx.fillRect(0, floorY, w, compact ? 2 : 5);
+        return;
+      }
+
+      if (bg === 'desert') {
+        // Golden Sunset, Ancient Pyramids & Sand Dunes
+        ctx.fillStyle = '#e43b44';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#feae34';
+        ctx.fillRect(0, Math.floor(floorY * 0.35), w, Math.ceil(floorY * 0.65));
+        // Pixel pyramids
+        const drawPyramid = (cx, baseW, pyrH, col) => {
+          ctx.fillStyle = col;
+          for (let row = 0; row < pyrH; row += 2) {
+            const span = Math.max(2, Math.floor((row / pyrH) * baseW));
+            ctx.fillRect(cx - Math.floor(span / 2), floorY - pyrH + row, span, 2);
+          }
+        };
+        drawPyramid(Math.floor(w * 0.28), compact ? 26 : 74, compact ? 14 : 42, '#ab5236');
+        drawPyramid(Math.floor(w * 0.64), compact ? 20 : 54, compact ? 10 : 30, '#c28569');
+        // Golden sand dunes floor
+        ctx.fillStyle = '#c28569';
+        ctx.fillRect(0, floorY, w, floorH);
+        ctx.fillStyle = '#fee761';
+        ctx.fillRect(0, floorY, w, compact ? 3 : 6);
+      }
+    }
+    /**
+     * Generates a ready-to-use Godot 4 SpriteFrames (.tres) resource referencing the exported PNG sheet
+     */
+    function buildGodot4Tres(spriteName, scale) {
+      const sz = state.size * scale;
+      const sheetFile = `${spriteName}-sheet-${scale}x.png`;
+      let subResources = '';
+      let animationsBlock = '';
+      let subId = 1;
+
+      EXPORT_STATES.forEach((st, rowIdx) => {
+        const list = state.frames[st];
+        const loop = !['JUMP', 'ATTACK', 'HIT', 'DEAD', 'CAST'].includes(st);
+        const frameRefs = [];
+
+        list.forEach((_, colIdx) => {
+          const idStr = `AtlasTexture_${subId++}`;
+          subResources += `[sub_resource type="AtlasTexture" id="${idStr}"]\natlas = ExtResource("1_sheet")\nregion = Rect2(${colIdx * sz}, ${rowIdx * sz}, ${sz}, ${sz})\n\n`;
+          frameRefs.push(`{\n"duration": 1.0,\n"texture": SubResource("${idStr}")\n}`);
+        });
+
+        animationsBlock += `{\n"frames": [${frameRefs.join(', ')}],\n"loop": ${loop},\n"name": &"${st.toLowerCase()}",\n"speed": ${state.fps.toFixed(1)}\n}${rowIdx < EXPORT_STATES.length - 1 ? ', ' : ''}`;
+      });
+
+      return `[gd_resource type="SpriteFrames" load_steps=${subId + 1} format=3]\n\n[ext_resource type="Texture2D" path="res://${sheetFile}" id="1_sheet"]\n\n${subResources}[resource]\nanimations = [${animationsBlock}]\n`;
+    }
+
+let downloadsCap = null;
+try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { downloadsCap = d; }, () => {}); } catch (e) {}
+async function offerFile(name, blob) {
+  if (downloadsCap) {   // the claude.ai preview refuses some file types, so wrap a single file in a zip there
+    try { if (!/\.zip$/i.test(name)) { blob = await zipMany([{ name, blob }]); name = name.replace(/\.[^.]+$/, '.zip'); } await downloadsCap.save({ filename:name, data:blob }); toast('Saved ' + name); }
+    catch (e) { toast(e && e.code === 'declined' ? 'Download cancelled' : 'Downloads are blocked here. Use the web page version.'); } return; }
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast('Downloaded ' + name);
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+async function zipMany(files) {
+  const enc = new TextEncoder(), parts = [], cds = []; let off = 0;
+  for (const f of files) {
+    const data = new Uint8Array(await f.blob.arrayBuffer()), nm = enc.encode(f.name); let crc = 0xFFFFFFFF; for (let i = 0; i < data.length; i++) crc = CRC[(crc ^ data[i]) & 255] ^ (crc >>> 8); crc = (crc ^ 0xFFFFFFFF) >>> 0;
+    const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(12, 33, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nm.length, true);
+    const cd = new DataView(new ArrayBuffer(46)); cd.setUint32(0, 0x02014b50, true); cd.setUint16(4, 20, true); cd.setUint16(6, 20, true); cd.setUint16(14, 33, true); cd.setUint32(16, crc, true); cd.setUint32(20, data.length, true); cd.setUint32(24, data.length, true); cd.setUint16(28, nm.length, true); cd.setUint32(42, off, true);
+    parts.push(lh, nm, data); cds.push(cd, nm); off += 30 + nm.length + data.length;
+  }
+  let cdLen = 0; for (const x of cds) { parts.push(x); cdLen += x.byteLength; }
+  const ed = new DataView(new ArrayBuffer(22)); ed.setUint32(0, 0x06054b50, true); ed.setUint16(8, files.length, true); ed.setUint16(10, files.length, true); ed.setUint32(12, cdLen, true); ed.setUint32(16, off, true); parts.push(ed);
+  return new Blob(parts, { type:'application/zip' });
+}
+
+
+
+// ---------- the live preview stage ----------
+const previewCanvas = $('stage');
+const previewCtx = previewCanvas.getContext('2d');
+function previewAnimationLoop(timestamp) {
+  state.visualTime = timestamp * 0.001;
+  const inPlay = state.previewMode === 'play';
+  if (state.isPlaying) {
+    if (timestamp - state.lastFrameTime >= 1000 / state.fps) {
+      if (inPlay && state.hero.onLadder) {   // climb frames only move while you are climbing
+        const k = state.keysDown;
+        if (k['ArrowUp'] || k['w'] || k['ArrowDown'] || k['s']) state.animTick++;
+      } else state.animTick++;
+      state.lastFrameTime = timestamp;
+    }
+  }
+  const rect = previewCanvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const w = Math.max(200, Math.floor(rect.width)), hh = Math.max(150, Math.floor(rect.height));
+  if (previewCanvas.width !== Math.round(w * dpr) || previewCanvas.height !== Math.round(hh * dpr)) { previewCanvas.width = Math.round(w * dpr); previewCanvas.height = Math.round(hh * dpr); }
+  const ctx = previewCtx, T = LCD_THEMES[UI.lcd];
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false;
+  const hud = (txt, wd) => { ctx.fillStyle = T.bg; ctx.fillRect(6, 6, wd, 18); ctx.fillStyle = T.ink; ctx.font = 'bold 11px monospace'; ctx.fillText(txt, 11, 19); };
+
+  if (state.previewMode === 'single') {
+    drawBackdrop(ctx, w, hh, false);
+    const list = state.frames[state.currentState], fIdx = state.animTick % list.length, grid = list[fIdx];
+    const scale = Math.max(3, Math.floor(Math.min(w * 0.65, hh * 0.72) / state.size)), drawW = state.size * scale;
+    const ox = Math.floor((w - drawW) / 2), oy = Math.floor((hh - drawW) / 2) - 4;
+    if (state.currentState === 'CLIMB' && state.showLadderProp) drawPixelLadder(ctx, Math.floor(w / 2 - 15), 14, hh - 18, 30);
+    else { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(ox + drawW * 0.25, oy + drawW - 2, drawW * 0.5, 4); }
+    paintGridToCanvas(ctx, grid, ox, oy, scale);
+    hud(state.currentState + ' ' + (fIdx + 1) + '/' + list.length, 100);
+    if (UI.stBar !== state.currentState + (fIdx + 1) + '/' + list.length) { UI.stBar = state.currentState + (fIdx + 1) + '/' + list.length; $('stBar').textContent = state.currentState + ' ' + (fIdx + 1) + '/' + list.length; }
+  } else if (state.previewMode === 'all') {
+    const cols = 4, rows = 3, cellW = Math.floor(w / cols), cellH = Math.floor(hh / rows);
+    const scale = Math.max(1, Math.floor(Math.min(cellW - 10, cellH - 18) / state.size)), spritePx = state.size * scale;
+    EXPORT_STATES.forEach((st, idx) => {
+      const bx = (idx % cols) * cellW, by = Math.floor(idx / cols) * cellH;
+      ctx.save(); ctx.beginPath(); ctx.rect(bx, by, cellW - 1, cellH - 1); ctx.clip(); ctx.translate(bx, by);
+      drawBackdrop(ctx, cellW - 1, cellH - 1, true); ctx.restore();
+      const list = state.frames[st], grid = list[state.animTick % list.length];
+      const ox = bx + Math.floor((cellW - spritePx) / 2), oy = by + Math.floor((cellH - spritePx) / 2) - 4;
+      if (st === 'CLIMB' && state.showLadderProp) drawPixelLadder(ctx, bx + Math.floor(cellW / 2 - 8), by + 4, by + cellH - 12, 16);
+      paintGridToCanvas(ctx, grid, ox, oy, scale);
+      ctx.fillStyle = 'rgba(11,13,19,0.72)'; ctx.fillRect(bx + 2, by + cellH - 13, cellW - 5, 11);
+      ctx.fillStyle = st === 'CLIMB' ? '#ffec27' : '#e2e8f0'; ctx.font = 'bold 9px monospace'; ctx.fillText(st, bx + 5, by + cellH - 4);
+    });
+    UI.stBar = ''; $('stBar').textContent = 'ALL 12 ANIMATIONS';
+  } else if (inPlay) {
+    drawBackdrop(ctx, w, hh, false);
+    if (state.backdrop === 'checker') { ctx.fillStyle = '#1f2937'; ctx.fillRect(0, hh - 38, w, 38); ctx.fillStyle = '#00e5ff'; ctx.fillRect(0, hh - 38, w, 2); }
+    const ladderX = Math.floor(w * 0.68);
+    drawPixelLadder(ctx, ladderX, 24, hh - 38, 28);
+    ctx.fillStyle = '#334155'; ctx.fillRect(ladderX - 24, 24, 76, 6);
+    const activeAnim = updateTestPlayPhysics(w, hh);
+    const list = state.frames[activeAnim] || state.frames.IDLE, grid = list[state.animTick % list.length];
+    const drawGrid = state.hero.facing === -1 ? grid.map(r => [...r].reverse()) : grid;
+    paintGridToCanvas(ctx, drawGrid, Math.round(state.hero.x), Math.round(state.hero.y), 3);
+    hud('STATE: ' + activeAnim, 130);
+    if (UI.stBar !== 'P' + activeAnim) { UI.stBar = 'P' + activeAnim; $('stBar').textContent = 'PLAYING ' + activeAnim; }
+  }
+  requestAnimationFrame(previewAnimationLoop);
+}
+const MODE_LABEL = { single:'SINGLE', all:'ALL 12', play:'TEST PLAY' };
+function setPreviewMode(mode) {
+  state.previewMode = mode; UI.stBar = ''; $('stageHint').textContent = MODE_LABEL[mode];
+  document.querySelectorAll('[data-mode]').forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('playPad').classList.toggle('hidden', mode !== 'play');
+  releaseHeld();
+  if (mode === 'play') {
+    const rect = previewCanvas.getBoundingClientRect(), hero = state.hero;
+    Object.assign(hero, { x: 42, y: Math.max(20, rect.height - 38 - state.size * 3), vx: 0, vy: 0, onGround: true, onLadder: false, actionTimer: 0, actionState: null, facing: 1 });
+    try { previewCanvas.focus({ preventScroll: true }); } catch (e) {}
+    showToast('TEST PLAY: MOVE, JUMP, CLIMB THE LADDER');
+  }
+}
+function togglePreviewPlay() { state.isPlaying = !state.isPlaying; $('playBtn').textContent = state.isPlaying ? 'PAUSE' : 'PLAY'; }
+function updatePreviewFps(v) { state.fps = clamp(parseInt(v, 10) || 10, 2, 24); $('fpsTxt').textContent = state.fps; $('fpsIn').value = state.fps; }
+function toggleLadderProp() { state.showLadderProp = !state.showLadderProp; }
+function setStageBackdrop(bg) {
+  if (!BGS.some(b => b[0] === bg)) bg = 'checker';
+  state.backdrop = bg; const label = BGS.find(b => b[0] === bg)[1];
+  $('bgName').textContent = label; $('bgBadge').textContent = label;
+  document.querySelectorAll('#bggrid .pbtn').forEach(b => b.classList.toggle('on', b.dataset.bg === bg));
+  savePrefs();
+}
+function stepBackdrop(d) { const i = BGS.findIndex(b => b[0] === state.backdrop); setStageBackdrop(BGS[(i + d + BGS.length) % BGS.length][0]); }
+
+// ---------- on-screen test-play buttons: hold to press a key ----------
+function releaseHeld() { Object.keys(state.keysDown).forEach(k => { state.keysDown[k] = false; }); document.querySelectorAll('[data-hold]').forEach(b => b.classList.remove('on')); }
+document.querySelectorAll('[data-hold]').forEach(b => {
+  const k = b.dataset.hold, set = v => { state.keysDown[k] = v; b.classList.toggle('on', v); };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (_) {} set(true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, () => set(false)));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
+
+// ---------- the sprite sheet and exports ----------
+function buildMasterSpriteSheetData(scale) {
+  scale = scale || 1;
+  const sz = state.size, maxCols = Math.max(...EXPORT_STATES.map(st => state.frames[st].length)), rows = EXPORT_STATES.length;
+  const sheetW = maxCols * sz * scale, sheetH = rows * sz * scale, canvas = document.createElement('canvas');
+  canvas.width = sheetW; canvas.height = sheetH;
+  const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
+  const name = getSanitizedSpriteName();
+  const atlasJson = { meta:{ app:'SPRITEFORGE', sprite:name, tileWidth:sz * scale, tileHeight:sz * scale, scale, columns:maxCols, rows, image:name + '-sheet-' + scale + 'x.png' }, animations:{} };
+  EXPORT_STATES.forEach((st, rowIdx) => {
+    const list = state.frames[st];
+    atlasJson.animations[st.toLowerCase()] = { row:rowIdx, frameCount:list.length, fps:state.fps,
+      frames:list.map((_, c) => ({ frame:c, x:c * sz * scale, y:rowIdx * sz * scale, w:sz * scale, h:sz * scale })) };
+    list.forEach((grid, c) => paintGridToCanvas(ctx, grid, c * sz * scale, rowIdx * sz * scale, scale));
+  });
+  return { canvas, atlasJson, sheetW, sheetH };
+}
+const exportScale = () => clamp(parseInt($('scaleSel').value, 10) || 1, 1, 8);
+function renderMasterSheetPreview() {
+  const { canvas, sheetW, sheetH } = buildMasterSpriteSheetData(1), pv = $('sheetCanvas');
+  pv.width = sheetW; pv.height = sheetH;
+  // show it big enough to see: whole-number zoom that fits the panel
+  const zoom = Math.max(1, Math.min(4, Math.floor(300 / sheetW)));
+  pv.style.width = (sheetW * zoom) + 'px';
+  const pc = pv.getContext('2d'); pc.clearRect(0, 0, sheetW, sheetH); pc.drawImage(canvas, 0, 0);
+  const s = exportScale(); $('sheetDim').textContent = 'SHEET ' + (sheetW * s) + ' x ' + (sheetH * s) + ' PX';
+}
+const canvasBlob = c => new Promise(res => c.toBlob(res, 'image/png'));
+async function exportFiles(which) {
+  const st = $('expStatus'), scale = exportScale(), name = getSanitizedSpriteName();
+  const { canvas, atlasJson } = buildMasterSpriteSheetData(scale), files = [];
+  const png = await canvasBlob(canvas); if (!png) throw new Error('png');
+  const want = k => which === 'zip' || which === k;
+  if (want('png')) files.push({ name:name + '-sheet-' + scale + 'x.png', blob:png });
+  if (want('json')) files.push({ name:name + '-atlas.json', blob:new Blob([JSON.stringify(atlasJson, null, 2)], { type:'application/json' }) });
+  if (want('tres')) files.push({ name:name + '-godot4.tres', blob:new Blob([buildGodot4Tres(name, scale)], { type:'text/plain' }) });
+  if (which === 'zip') files.push({ name:name + '.sforge', blob:new Blob([JSON.stringify(encodeProject())], { type:'application/json' }) });
+  if (which === 'zip') { const zip = await zipMany(files); st.textContent = files.length + ' FILES, ' + (zip.size / 1024).toFixed(0) + ' KB'; await offerFile(name + '-spriteforge.zip', zip); }
+  else { st.textContent = files[0].name; await offerFile(files[0].name, files[0].blob); }
+}
+function exportCurrentStripPng() {
+  const scale = exportScale(), name = getSanitizedSpriteName(), list = state.frames[state.currentState], sz = state.size, c = document.createElement('canvas');
+  c.width = list.length * sz * scale; c.height = sz * scale; const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
+  list.forEach((g, i) => paintGridToCanvas(ctx, g, i * sz * scale, 0, scale));
+  c.toBlob(b => { if (b) offerFile(name + '-' + state.currentState.toLowerCase() + '-' + scale + 'x.png', b); }, 'image/png');
+}
+
+
+// ---------- saving: autosave, a named library, backup files, PNG import ----------
+// A sprite is stored as a colour table plus one short string per frame (one character per pixel),
+// so even a 32x32 sprite with all 12 animations stays small enough for browser storage.
+const LS_AUTO = 'spriteforge.auto', LS_LIB = 'spriteforge.library';
+function encodeProject() {
+  const pal = [], idx = new Map(), frames = {};
+  const enc = g => g.map(r => r.map(c => {
+    if (!c) return '.';
+    let i = idx.get(c); if (i === undefined) { i = pal.length; idx.set(c, i); pal.push(c); }
+    return String.fromCharCode(0x100 + i);
+  }).join('')).join('');
+  ANIM_STATES.forEach(st => { frames[st] = state.frames[st].map(enc); });
+  return { app:'SPRITEFORGE', version:1, name:cleanName($('nameIn').value, 24) || 'MY SPRITE', savedAt:new Date().toISOString(), size:state.size, fps:state.fps, pal, frames };
+}
+function decodeProject(d) {   // never trust what is in a file: every value is checked
+  if (!d || typeof d !== 'object' || ![16, 24, 32].includes(d.size) || !Array.isArray(d.pal) || !d.frames || typeof d.frames !== 'object') return null;
+  if (d.pal.length > 4000 || !d.pal.every(c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c))) return null;
+  const sz = d.size, out = {};
+  for (const st of ANIM_STATES) {
+    const list = Array.isArray(d.frames[st]) ? d.frames[st] : [];
+    if (list.length > 64) return null;
+    out[st] = list.map(s => {
+      if (typeof s !== 'string' || s.length !== sz * sz) return null;
+      const g = createEmptyGrid(sz);
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i]; if (ch === '.') continue;
+        const k = s.charCodeAt(i) - 0x100; if (k < 0 || k >= d.pal.length) return null;
+        g[Math.floor(i / sz)][i % sz] = d.pal[k].toLowerCase();
+      }
+      return g;
+    });
+    if (out[st].some(g => g === null)) return null;
+    if (!out[st].length) out[st] = [createEmptyGrid(sz)];
+  }
+  return { size:sz, frames:out, fps:typeof d.fps === 'number' ? clamp(Math.round(d.fps), 2, 24) : 10, name:cleanName(d.name, 24) || 'MY SPRITE' };
+}
+function applyProject(d) {
+  const p = decodeProject(d); if (!p) return false;
+  pushUndoSnapshot();
+  state.size = p.size; state.frames = p.frames; state.currentState = 'BASE'; state.currentFrameIdx = 0; state.animTick = 0; state.hoverCell = null;
+  $('nameIn').value = p.name; updatePreviewFps(p.fps); refreshAllUI(); return true;
+}
+function dirty() { clearTimeout(UI.saveT); UI.saveT = setTimeout(flushSave, 700); }
+function flushSave() { clearTimeout(UI.saveT); UI.saveT = 0; lsSet(LS_AUTO, encodeProject()); }
+window.addEventListener('pagehide', () => { if (UI.saveT) flushSave(); });
+$('nameIn').addEventListener('input', dirty);
+
+const getLib = () => { const l = lsGet(LS_LIB); return l && typeof l === 'object' ? l : {}; };
+function renderLib() {
+  const lib = getLib(), names = Object.keys(lib).sort((a, b) => (lib[b].saved || 0) - (lib[a].saved || 0)), host = $('lib'); host.textContent = '';
+  $('libTag').textContent = String(names.length);
+  if (!names.length) { host.append(h('p', 'note', 'No saved sprites yet. Name your sprite and press SAVE IN BROWSER.')); return; }
+  names.forEach(n => {
+    const row = h('div', 'libi'), lo = h('button', 'pbtn', 'LOAD'), del = h('button', 'pbtn', 'DEL');
+    row.append(h('span', 'nm', n), h('span', 'dt', new Date(lib[n].saved || 0).toLocaleDateString(undefined, { day:'numeric', month:'short' })), lo, del);
+    lo.addEventListener('click', () => { if (applyProject(lib[n].data)) toast('LOADED "' + n + '"'); else toast('THAT SPRITE COULD NOT BE READ'); });
+    del.addEventListener('click', () => armed(del, 'SURE?', () => { const l = getLib(); delete l[n]; lsSet(LS_LIB, l); renderLib(); }));
+    host.append(row);
+  });
+}
+$('saveBtn').addEventListener('click', () => {
+  const name = cleanName($('nameIn').value, 24) || 'MY SPRITE'; $('nameIn').value = name;
+  const lib = getLib(); lib[name] = { saved:Date.now(), data:encodeProject() };
+  if (lsSet(LS_LIB, lib)) { toast('SAVED "' + name + '"'); renderLib(); } else toast('THIS BROWSER BLOCKED SAVING. USE BACKUP FILE');
+});
+$('expProj').addEventListener('click', () => offerFile(getSanitizedSpriteName() + '.sforge', new Blob([JSON.stringify(encodeProject())], { type:'application/json' })));
+$('impFile').addEventListener('click', () => $('fileIn').click());
+
+// Any picture can become a base sprite: transparent pixels stay clear, big pictures are shrunk to fit.
+function importImageFile(file) {
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const sz = state.size, s = Math.min(1, sz / Math.max(img.width, img.height)), w = Math.max(1, Math.round(img.width * s)), hh = Math.max(1, Math.round(img.height * s));
+    const c = document.createElement('canvas'); c.width = sz; c.height = sz; const cx = c.getContext('2d', { willReadFrequently:true }); cx.imageSmoothingEnabled = false;
+    cx.drawImage(img, Math.floor((sz - w) / 2), sz - hh, w, hh);   // stand it on the bottom edge, centred
+    const data = cx.getImageData(0, 0, sz, sz).data, g = createEmptyGrid(sz);
+    for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) {
+      const i = (y * sz + x) * 4; if (data[i + 3] < 128) continue;
+      g[y][x] = '#' + [data[i], data[i + 1], data[i + 2]].map(v => v.toString(16).padStart(2, '0')).join('');
+    }
+    pushUndoSnapshot(); state.frames.BASE = [g]; state.currentState = 'BASE'; state.currentFrameIdx = 0;
+    $('nameIn').value = cleanName(file.name.replace(/\.[^.]+$/, ''), 24) || 'MY SPRITE';
+    autoGenerateAllAnimations(true); refreshAllUI(); toast('IMPORTED "' + file.name + '" AND ANIMATED IT');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('THAT PICTURE COULD NOT BE READ'); };
+  img.src = url;
+}
+$('fileIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (/^image\//.test(f.type) || /\.(png|gif|webp|jpe?g)$/i.test(f.name)) { importImageFile(f); return; }
+  try { if (!applyProject(JSON.parse(await f.text()))) throw new Error('bad'); toast('OPENED "' + f.name + '"'); } catch (err) { toast('THAT FILE IS NOT A SPRITEFORGE SPRITE'); }
+});
+
+
+// ---------- keyboard ----------
+const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'SELECT' || a.tagName === 'TEXTAREA'); };
+window.addEventListener('keydown', e => {
+  if (typing()) return;
+  state.keysDown[e.key] = true; state.keysDown[e.key.toLowerCase()] = true;
+  const k = e.key.toLowerCase();
+  if (state.previewMode === 'play') {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+    if (!(e.ctrlKey || e.metaKey)) return;
+  }
+  if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? redoAction() : undoAction(); return; }
+  if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redoAction(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (k === 'p') selectTool('pencil'); else if (k === 'e') selectTool('eraser'); else if (k === 'g') selectTool('bucket');
+  else if (k === 'i') selectTool('eyedropper'); else if (k === 'l') selectTool('line'); else if (k === 'm') toggleMirrorX();
+  else if (e.shiftKey && e.key === 'ArrowLeft') { e.preventDefault(); nudgeActiveFrame(-1, 0); }
+  else if (e.shiftKey && e.key === 'ArrowRight') { e.preventDefault(); nudgeActiveFrame(1, 0); }
+  else if (e.shiftKey && e.key === 'ArrowUp') { e.preventDefault(); nudgeActiveFrame(0, -1); }
+  else if (e.shiftKey && e.key === 'ArrowDown') { e.preventDefault(); nudgeActiveFrame(0, 1); }
+});
+window.addEventListener('keyup', e => { state.keysDown[e.key] = false; state.keysDown[e.key.toLowerCase()] = false; });
+window.addEventListener('blur', releaseHeld);
+
+// ---------- wiring ----------
+document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => selectTool(b.dataset.tool)));
+document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => changeCanvasSize(+b.dataset.size)));
+document.querySelectorAll('[data-nudge]').forEach(b => b.addEventListener('click', () => { const [x, y] = b.dataset.nudge.split(',').map(Number); nudgeActiveFrame(x, y); }));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setPreviewMode(b.dataset.mode)));
+$('mirrorBtn').addEventListener('click', toggleMirrorX);
+$('undoBtn').addEventListener('click', undoAction); $('redoBtn').addEventListener('click', redoAction);
+$('gridBtn').addEventListener('click', togglePixelGrid); $('onionBtn').addEventListener('click', toggleOnionSkin);
+$('clearBtn').addEventListener('click', () => armed($('clearBtn'), 'SURE?', clearCurrentFrame));
+$('flipBtn').addEventListener('click', flipHorizontalFrame); $('outlineBtn').addEventListener('click', autoOutlineFrame);
+$('colorIn').addEventListener('input', e => setActiveColor(e.target.value));
+$('palSel').addEventListener('change', e => switchPalette(e.target.value));
+$('frNew').addEventListener('click', addBlankFrame); $('frDup').addEventListener('click', duplicateCurrentFrame);
+$('frLeft').addEventListener('click', () => moveFrameOrder(-1)); $('frRight').addEventListener('click', () => moveFrameOrder(1));
+$('frDel').addEventListener('click', () => armed($('frDel'), 'SURE?', deleteCurrentFrame));
+$('autoBtn').addEventListener('click', () => autoGenerateAllAnimations(false));
+$('regenBtn').addEventListener('click', () => { if (state.currentState !== 'BASE') generateSingleState(state.currentState, true); });
+$('toBaseBtn').addEventListener('click', () => { state.currentState = 'BASE'; state.currentFrameIdx = 0; refreshAllUI(); });
+$('syncBtn').addEventListener('click', copyBaseToCurrentState);
+$('presetSel').addEventListener('change', e => { const v = e.target.value; e.target.value = ''; if (v) loadPresetCharacter(v, false); });
+$('playBtn').addEventListener('click', togglePreviewPlay);
+$('fpsIn').addEventListener('input', e => { updatePreviewFps(e.target.value); savePrefs(); });
+$('bgPrev').addEventListener('click', () => stepBackdrop(-1)); $('bgNext').addEventListener('click', () => stepBackdrop(1));
+$('scaleSel').addEventListener('change', renderMasterSheetPreview);
+const guard = (btn, fn) => btn.addEventListener('click', async () => { try { await fn(); } catch (e) { console.error(e); $('expStatus').textContent = 'EXPORT FAILED'; } });
+guard($('expZip'), () => exportFiles('zip')); guard($('expSheet'), () => exportFiles('png')); guard($('expJson'), () => exportFiles('json')); guard($('expTres'), () => exportFiles('tres'));
+$('expStrip').addEventListener('click', exportCurrentStripPng);
+$('caseBtn').addEventListener('click', () => { UI.cas = (UI.cas + 1) % CASES.length; applyCase(); savePrefs(); toast('CASE: ' + CASES[UI.cas].toUpperCase()); });
+$('lcdBtn').addEventListener('click', () => { UI.lcd = (UI.lcd + 1) % LCD_THEMES.length; applyLcd(); savePrefs(); toast('SCREEN COLOUR ' + (UI.lcd + 1) + '/4'); });
+$('helpBtn').addEventListener('click', () => { const p = $('pHelp'); p.open = true; p.scrollIntoView({ behavior:'smooth', block:'start' }); });
+BGS.forEach(([id, label]) => { const b = h('button', 'pbtn', label); b.dataset.bg = id; b.addEventListener('click', () => setStageBackdrop(id)); $('bggrid').append(b); });
+if ('ResizeObserver' in window) new ResizeObserver(() => renderEditorCanvas()).observe($('edWrap')); else window.addEventListener('resize', renderEditorCanvas);
+
+// ---------- start ----------
+{
+  const pr = lsGet('spriteforge.prefs') || {};
+  UI.cas = clamp(+pr.cas || 0, 0, CASES.length - 1); UI.lcd = clamp(+pr.lcd || 0, 0, LCD_THEMES.length - 1);
+  applyCase(); updatePreviewFps(pr.fps || 10); setStageBackdrop(typeof pr.bg === 'string' ? pr.bg : 'checker');
+  switchPalette(typeof pr.pal === 'string' ? pr.pal : 'seasonal'); selectTool('pencil'); setActiveColor(state.activeColor);
+  $('gridBtn').classList.add('on');
+  if (!(lsGet(LS_AUTO) && applyProjectQuiet(lsGet(LS_AUTO)))) loadPresetCharacter('knight', true);
+  applyLcd(); setPreviewMode('single'); renderLib(); refreshAllUI();
+  requestAnimationFrame(previewAnimationLoop);
+}
+function applyProjectQuiet(d) {   // restore the autosave without making an undo step
+  const p = decodeProject(d); if (!p) return false;
+  state.size = p.size; state.frames = p.frames; state.currentState = 'BASE'; state.currentFrameIdx = 0; updatePreviewFps(p.fps); $('nameIn').value = p.name; return true;
+}
+
+</script>
+<!--ARTIFACT-END-->
+</body>
+</html>
