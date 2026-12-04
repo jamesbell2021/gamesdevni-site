@@ -1029,360 +1029,416 @@ function changeCanvasSize(newSize) {
       }
       return g;
     }
-    function analyzeBaseSprite(grid) {
-      const size = grid.length;
-      let minX = size, maxX = -1, minY = size, maxY = -1;
-      let sumX = 0, count = 0;
-      const colorCounts = {};
+// ============================================================================
+// SPRITEFORGE ANIMATOR 2
+// The base sprite is split into real parts (head and body, arms, legs, held items) by looking at
+// its shape. Each part is then moved on its own, in ways that can never tear the sprite apart:
+//   - the body and legs are "rubber": rows are stretched or squashed, never cut and slid
+//   - arms and held items are rotated about the shoulder with a smooth resampler
+//   - blobs (slimes, ghosts, snowmen) get squash and stretch instead of legs
+// Every frame is tidied afterwards: stray specks removed, one-pixel cracks filled.
+// ============================================================================
+const SPR_DARK = '#181425';
 
-      for (let y = 0; y < size; y++) {
-        for (let x = 0; x < size; x++) {
-          const c = grid[y][x];
-          if (c) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-            sumX += x;
-            count++;
-            colorCounts[c] = (colorCounts[c] || 0) + 1;
-          }
-        }
-      }
+// ---------- colour helpers ----------
+function sprRgb(h) { const n = parseInt(String(h).slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function sprHex(r, g, b) { return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
+function sprMix(a, b, t) { if (!/^#[0-9a-f]{6}$/i.test(a)) return a; const A = sprRgb(a), B = sprRgb(b); return sprHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
+const sprAt = (g, x, y) => (y >= 0 && y < g.length && x >= 0 && x < g.length) ? g[y][x] : null;
+function sprPut(g, x, y, c) { if (y >= 0 && y < g.length && x >= 0 && x < g.length) g[y][x] = c; }
+function sprBlit(dst, src) { for (let y = 0; y < dst.length; y++) for (let x = 0; x < dst.length; x++) if (src[y][x]) dst[y][x] = src[y][x]; }
+function sprShift(g, dx, dy) {
+  const N = g.length, out = createEmptyGrid(N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const c = g[y][x]; if (c) sprPut(out, x + dx, y + dy, c); }
+  return out;
+}
 
-      if (count === 0) {
-        return { empty: true, size };
-      }
-
-      const height = maxY - minY + 1;
-      const width = maxX - minX + 1;
-      const centerX = Math.round(sumX / count);
-
-      // Pick a bright accent color from the sprite (or fallback to cyan/white) for slash FX
-      let accentColor = '#fff1e8';
-      const sortedColors = Object.entries(colorCounts).sort((a, b) => a[1] - b[1]);
-      for (const [hex] of sortedColors) {
-        if (hex.toLowerCase() !== '#000000' && hex.toLowerCase() !== '#181425') {
-          accentColor = hex;
-          break;
-        }
-      }
-
-      return {
-        empty: false,
-        size,
-        minX,
-        maxX,
-        minY,
-        maxY,
-        width,
-        height,
-        centerX,
-        groundY: maxY,
-        // Anatomical cutoffs relative to character height
-        headEndY: minY + Math.floor(height * 0.36),
-        torsoEndY: minY + Math.floor(height * 0.72),
-        accentColor
-      };
-    }
-
-    /**
-     * Pure integer nearest-neighbor pixel sprite transformer
-     */
-    function transformPixels(baseGrid, info, opts = {}) {
-      const size = info.size;
-      const out = createEmptyGrid(size);
-      if (info.empty) return out;
-
-      const {
-        globalDx = 0,
-        globalDy = 0,
-        headDy = 0,
-        headDx = 0,
-        torsoDy = 0,
-        torsoDx = 0,
-        leftLegDx = 0,
-        leftLegDy = 0,
-        rightLegDx = 0,
-        rightLegDy = 0,
-        leftArmDx = 0,
-        leftArmDy = 0,
-        rightArmDx = 0,
-        rightArmDy = 0,
-        squashRows = 0, // Removes rows in torso to squash while keeping feet planted
-        tintColor = null,
-        rotateDeg = 0
-      } = opts;
-
-      // Handle rotation (used for DEAD collapse onto ground line)
-      if (rotateDeg !== 0) {
-        const rad = (rotateDeg * Math.PI) / 180;
-        const cos = Math.cos(rad);
-        const sin = Math.sin(rad);
-        const pivotX = info.centerX;
-        const pivotY = info.groundY;
-
-        for (let y = 0; y < size; y++) {
-          for (let x = 0; x < size; x++) {
-            const c = baseGrid[y][x];
-            if (!c) continue;
-            const rx = x - pivotX;
-            const ry = y - pivotY;
-            const nx = Math.round(pivotX + rx * cos - ry * sin + globalDx);
-            const ny = Math.round(pivotY + rx * sin + ry * cos + globalDy);
-            if (nx >= 0 && nx < size && ny >= 0 && ny < size) {
-              out[ny][nx] = tintColor || c;
-            }
-          }
-        }
-        return out;
-      }
-
-      // Standard anatomical zone transform
-      for (let y = info.minY; y <= info.maxY; y++) {
-        for (let x = info.minX; x <= info.maxX; x++) {
-          const c = baseGrid[y][x];
-          if (!c) continue;
-
-          let dx = globalDx;
-          let dy = globalDy;
-
-          // Squash compensation pushes upper body down toward planted feet
-          if (squashRows > 0 && y < info.torsoEndY) {
-            dy += squashRows;
-          }
-
-          if (y <= info.headEndY) {
-            // Head zone
-            dx += headDx;
-            dy += headDy;
-          } else if (y <= info.torsoEndY) {
-            // Torso & Arms zone
-            dx += torsoDx;
-            dy += torsoDy;
-            if (x < info.centerX - 2) {
-              dx += leftArmDx;
-              dy += leftArmDy;
-            } else if (x > info.centerX + 2) {
-              dx += rightArmDx;
-              dy += rightArmDy;
-            }
-          } else {
-            // Legs & Feet zone
-            if (x <= info.centerX) {
-              dx += leftLegDx;
-              dy += leftLegDy;
-            } else {
-              dx += rightLegDx;
-              dy += rightLegDy;
-            }
-          }
-
-          const nx = Math.round(x + dx);
-          const ny = Math.round(y + dy);
-          if (nx >= 0 && nx < size && ny >= 0 && ny < size) {
-            out[ny][nx] = tintColor || c;
-          }
-        }
-      }
-
-      return out;
-    }
-
-    function setPixelSafe(grid, x, y, color) {
-      const s = grid.length;
-      if (x >= 0 && x < s && y >= 0 && y < s) {
-        grid[y][x] = color;
+// ---------- analysis: find the parts of the sprite ----------
+function analyzeBaseSprite(grid) {
+  const N = grid.length, lab = Array.from({ length: N }, () => Array(N).fill(-1)), comps = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (!grid[y][x] || lab[y][x] >= 0) continue;
+    const id = comps.length, pix = [], st = [[x, y]]; lab[y][x] = id;
+    while (st.length) {
+      const [cx, cy] = st.pop(); pix.push([cx, cy]);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = cx + dx, ny = cy + dy;
+        if (nx >= 0 && nx < N && ny >= 0 && ny < N && grid[ny][nx] && lab[ny][nx] < 0) { lab[ny][nx] = id; st.push([nx, ny]); }
       }
     }
+    comps.push(pix);
+  }
+  if (!comps.length) return { empty: true, size: N };
+  let mi = 0; comps.forEach((c, i) => { if (c.length > comps[mi].length) mi = i; });
+  const main = createEmptyGrid(N); comps[mi].forEach(([x, y]) => { main[y][x] = grid[y][x]; });
+  let minX = N, maxX = -1, minY = N, maxY = -1;
+  comps[mi].forEach(([x, y]) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); });
+  const H = maxY - minY + 1, W = maxX - minX + 1;
+  // runs of pixels on every row
+  const rows = []; for (let y = 0; y < N; y++) { const r = []; let s = -1; for (let x = 0; x <= N; x++) { const on = x < N && main[y][x]; if (on && s < 0) s = x; if (!on && s >= 0) { r.push([s, x - 1]); s = -1; } } rows.push(r); }
+  const ext = y => rows[y].length ? rows[y][rows[y].length - 1][1] - rows[y][0][0] + 1 : 0;
+  // centre line: median of row mid-points across the middle of the sprite
+  const mids = []; for (let y = minY + Math.round(H * 0.3); y <= maxY - Math.round(H * 0.1); y++) if (rows[y].length) mids.push((rows[y][0][0] + rows[y][rows[y].length - 1][1]) / 2);
+  mids.sort((a, b) => a - b); const cx = Math.round(mids.length ? mids[mids.length >> 1] : (minX + maxX) / 2);
 
-    /**
-     * Generates frames for a specific animation state from the BASE drawing
-     */
-    function generateSingleState(targetState, updateUI = false) {
-      const base = state.frames.BASE[0];
-      const info = analyzeBaseSprite(base);
-      const sz = state.size;
-      const frames = [];
+  // legs: rows at the bottom where the sprite splits in two
+  let legRows = 0; const wide = y => rows[y].filter(r => r[1] - r[0] + 1 >= 2);
+  for (let y = maxY; y >= minY; y--) { if (wide(y).length >= 2) legRows++; else break; }
+  if (legRows < 2 || legRows > H * 0.55) legRows = 0;
+  const hasLegs = legRows > 0, hipY = hasLegs ? maxY - legRows : maxY;
+  let splitX = cx;
+  if (hasLegs) {
+    const gaps = []; for (let y = hipY + 1; y <= maxY; y++) { const w = wide(y); let best = null; for (let i = 0; i + 1 < w.length; i++) { const g = (w[i][1] + w[i + 1][0]) / 2; if (best === null || Math.abs(g - cx) < Math.abs(best - cx)) best = g; } if (best !== null) gaps.push(best); }
+    gaps.sort((a, b) => a - b); splitX = Math.floor(gaps[gaps.length >> 1]);
+  }
+  // neck: the first clear narrowing below the head
+  let neckY = -1, headMax = 0;
+  for (let y = minY; y <= minY + Math.round(H * 0.5) && y < hipY - 1; y++) {
+    headMax = Math.max(headMax, ext(y));
+    if (y >= minY + Math.round(H * 0.28) && ext(y) <= headMax * 0.75) { neckY = y; break; }
+  }
+  if (neckY < 0) neckY = minY + Math.round(H * 0.34);
+  neckY = Math.max(minY + 1, Math.min(neckY, hipY - 2));
+  // torso width from the lower torso, using only the run that holds the centre line
+  const hw = [], hwl = [];
+  const t0 = neckY + 1 + Math.floor((hipY - neckY) * 0.4);
+  for (let y = t0; y <= hipY; y++) { const r = rows[y].find(q => q[0] <= cx && q[1] >= cx) || rows[y][0]; if (r) { hwl.push(cx - r[0]); hw.push(r[1] - cx); } }
+  const med = a => { a = a.slice().sort((p, q) => p - q); return a.length ? a[a.length >> 1] : 3; };
+  const bandL = cx - med(hwl), bandR = cx + med(hw);
+  // sort every pixel of the main body into a part
+  const L = { body: createEmptyGrid(N), armL: createEmptyGrid(N), armR: createEmptyGrid(N), legL: createEmptyGrid(N), legR: createEmptyGrid(N) };
+  const owner = createEmptyGrid(N); // which part each main pixel belongs to
+  const armLast = hasLegs ? hipY + 1 : maxY;
+  for (const [x, y] of comps[mi]) {
+    const c = grid[y][x]; let part = 'body';
+    if (hasLegs && y > hipY) part = x <= splitX ? 'legL' : 'legR';
+    else if (y > neckY && y <= armLast && x < bandL) part = 'armL';
+    else if (y > neckY && y <= armLast && x > bandR) part = 'armR';
+    L[part][y][x] = c; owner[y][x] = part;
+  }
+  // other pieces (a sword, a staff, a detached hand) go with the nearest part
+  comps.forEach((pix, i) => {
+    if (i === mi) return;
+    let best = null, bd = 99;
+    for (const [x, y] of pix) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const o = sprAt(owner, x + dx, y + dy); if (o) { const d = Math.max(Math.abs(dx), Math.abs(dy)); if (d < bd) { bd = d; best = o; } } }
+    const part = best && bd <= 4 ? best : 'body';
+    for (const [x, y] of pix) { L[part][y][x] = grid[y][x]; if (part === 'armL' || part === 'armR') owner[y][x] = part; }
+  });
+  const ext2 = g => { let a = N, b = -1, c = N, d = -1, n = 0; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (g[y][x]) { n++; a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); } return n ? { x0: a, x1: b, y0: c, y1: d, n } : null; };
+  const arms = {}, legs = {};
+  [['armL', -1, bandL], ['armR', 1, bandR]].forEach(([k, side, edge]) => {
+    const e = ext2(L[k]); if (!e) return;
+    const px = edge, py = e.y0; let tip = [px, py], td = -1;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (L[k][y][x]) { const d = (x - px) * (x - px) + (y - py) * (y - py); if (d > td) { td = d; tip = [x, y]; } }
+    // a long held item (a spear) is pushed, not swung
+    arms[k] = { layer: L[k], side, y0: e.y0, y1: e.y1, px, py, tip, len: Math.sqrt(td), long: Math.sqrt(td) > H * 0.55, prop: comps.some((p, i) => i !== mi && p.some(([x, y]) => L[k][y][x])) };
+  });
+  [['legL', -1], ['legR', 1]].forEach(([k, side]) => { const e = ext2(L[k]); if (e) legs[k] = { layer: L[k], side, y0: e.y0, y1: e.y1 }; });
+  // colours: a bright accent for effects
+  const counts = {}; comps[mi].forEach(([x, y]) => { const c = grid[y][x]; counts[c] = (counts[c] || 0) + 1; });
+  let accent = '#fff1e8'; Object.entries(counts).sort((a, b) => a[1] - b[1]).some(([c]) => { if (c.toLowerCase() !== '#000000' && c.toLowerCase() !== SPR_DARK) { accent = c; return true; } return false; });
+  const bottomRuns = wide(maxY).length;
+  const mid = Math.round((minY + maxY) / 2);
+  return { empty: false, size: N, minX, maxX, minY, maxY, width: W, height: H, centerX: cx, cx, groundY: maxY, hipY, neckY, mid, hasLegs, legRows, splitX, bandL, bandR,
+    body: L.body, arms, legs, accent, floating: !hasLegs && ext(maxY) >= 4 && rows[maxY].length >= 3 && bottomRuns === 0 };
+}
 
-      if (info.empty) {
-        state.frames[targetState] = [createEmptyGrid(sz)];
-        if (updateUI) {
-          state.currentState = targetState;
-          state.currentFrameIdx = 0;
-          refreshAllUI();
-        }
-        return;
-      }
-
-      if (targetState === 'IDLE') {
-        // 4-frame rhythmic breathing loop with planted feet
-        frames.push(transformPixels(base, info, {}));
-        frames.push(transformPixels(base, info, { headDy: 1, torsoDy: 1, rightArmDy: 1 }));
-        frames.push(transformPixels(base, info, { squashRows: 1, leftArmDy: 1, rightArmDy: 1 }));
-        frames.push(transformPixels(base, info, { headDy: 1, leftArmDy: 1 }));
-      } else if (targetState === 'WALK') {
-        // 6-frame classic side-scrolling stride cycle
-        frames.push(transformPixels(base, info, { leftLegDx: -1, rightLegDx: 1, leftArmDx: 1, rightArmDx: -1 }));
-        frames.push(transformPixels(base, info, { leftLegDx: -2, rightLegDx: 2, rightLegDy: -1, headDy: -1, torsoDy: -1, leftArmDx: 1, rightArmDx: -1 }));
-        frames.push(transformPixels(base, info, { leftLegDx: -1, rightLegDx: 1, rightLegDy: -1 }));
-        frames.push(transformPixels(base, info, { leftLegDx: 1, rightLegDx: -1, leftArmDx: -1, rightArmDx: 1 }));
-        frames.push(transformPixels(base, info, { leftLegDx: 2, rightLegDx: -2, leftLegDy: -1, headDy: -1, torsoDy: -1, leftArmDx: -1, rightArmDx: 1 }));
-        frames.push(transformPixels(base, info, { leftLegDx: 1, rightLegDx: -1, leftLegDy: -1 }));
-      } else if (targetState === 'RUN') {
-        // 6-frame fast forward-leaning sprint with airborne suspension
-        frames.push(transformPixels(base, info, { headDx: 2, torsoDx: 1, leftLegDx: -2, rightLegDx: 2, rightLegDy: -1, rightArmDx: -2, leftArmDx: 2 }));
-        frames.push(transformPixels(base, info, { headDx: 2, torsoDx: 1, globalDy: -1, leftLegDx: -2, rightLegDx: 3, rightLegDy: -1 }));
-        frames.push(transformPixels(base, info, { headDx: 1, torsoDx: 1, leftLegDx: -1, rightLegDx: 1 }));
-        frames.push(transformPixels(base, info, { headDx: 2, torsoDx: 1, leftLegDx: 2, rightLegDx: -2, leftLegDy: -1, leftArmDx: -2, rightArmDx: 2 }));
-        frames.push(transformPixels(base, info, { headDx: 2, torsoDx: 1, globalDy: -1, leftLegDx: 3, rightLegDx: -2, leftLegDy: -1 }));
-        frames.push(transformPixels(base, info, { headDx: 1, torsoDx: 1, leftLegDx: 1, rightLegDx: -1 }));
-      } else if (targetState === 'JUMP') {
-        // 4-frame anticipation crouch -> launch -> airborne tuck -> apex
-        frames.push(transformPixels(base, info, { squashRows: 2, leftArmDy: 1, rightArmDy: 1 }));
-        frames.push(transformPixels(base, info, { globalDy: -3, headDy: -1, leftArmDy: -2, rightArmDy: -2, leftLegDy: -1 }));
-        frames.push(transformPixels(base, info, { globalDy: -5, leftArmDy: -2, rightArmDy: -2, leftLegDy: -2, rightLegDy: -1, leftLegDx: -1, rightLegDx: 1 }));
-        frames.push(transformPixels(base, info, { globalDy: -4, leftArmDy: -1, rightArmDy: -1, leftLegDy: -1 }));
-      } else if (targetState === 'FALL') {
-        // 3-frame mid-air descent with raised fluttering arms & dangling legs
-        frames.push(transformPixels(base, info, { globalDy: -2, leftArmDy: -2, rightArmDy: -2, leftArmDx: -1, rightArmDx: 1, leftLegDy: 1 }));
-        frames.push(transformPixels(base, info, { globalDy: -1, headDy: -1, leftArmDy: -3, rightArmDy: -2, leftLegDx: -1, rightLegDx: 1 }));
-        frames.push(transformPixels(base, info, { globalDy: 0, leftArmDy: -2, rightArmDy: -3, rightLegDy: 1 }));
-      } else if (targetState === 'CLIMB') {
-        // 4-frame ladder climb: alternating left/right reaching arms & opposing knee step
-        frames.push(transformPixels(base, info, {
-          leftArmDy: -3, leftArmDx: 1,
-          rightArmDy: 1, rightArmDx: -1,
-          rightLegDy: -2, rightLegDx: -1,
-          headDx: -1
-        }));
-        frames.push(transformPixels(base, info, {
-          globalDy: -1,
-          leftArmDy: -1,
-          rightArmDy: -1,
-          leftLegDy: -1, rightLegDy: -1
-        }));
-        frames.push(transformPixels(base, info, {
-          rightArmDy: -3, rightArmDx: -1,
-          leftArmDy: 1, leftArmDx: 1,
-          leftLegDy: -2, leftLegDx: 1,
-          headDx: 1
-        }));
-        frames.push(transformPixels(base, info, {
-          globalDy: -1,
-          leftArmDy: -1,
-          rightArmDy: -1,
-          leftLegDy: -1, rightLegDy: -1
-        }));
-      } else if (targetState === 'CROUCH') {
-        // 3-frame ducking stance with lowered head/torso and subtle breathing
-        frames.push(transformPixels(base, info, { squashRows: 2, headDy: 1, leftArmDx: -1, rightArmDx: 1 }));
-        frames.push(transformPixels(base, info, { squashRows: 3, headDy: 1, leftLegDx: -1, rightLegDx: 1 }));
-        frames.push(transformPixels(base, info, { squashRows: 2, headDy: 1, leftArmDx: -1, rightArmDx: 1 }));
-      } else if (targetState === 'DASH') {
-        // 4-frame forward dodge/dash with ghost speed-lines
-        const addSpeedLines = (g) => {
-          const lx = Math.max(1, info.minX - 2);
-          const my = Math.floor((info.minY + info.maxY) / 2);
-          setPixelSafe(g, lx, my - 2, '#ffffff');
-          setPixelSafe(g, lx + 1, my - 2, info.accentColor);
-          setPixelSafe(g, Math.max(0, lx - 1), my + 1, '#2ce8f5');
-          setPixelSafe(g, lx, my + 1, '#ffffff');
-          return g;
-        };
-        frames.push(addSpeedLines(transformPixels(base, info, { headDx: 2, torsoDx: 2, leftLegDx: -2, rightLegDx: 2 })));
-        frames.push(addSpeedLines(transformPixels(base, info, { globalDy: -1, headDx: 3, torsoDx: 2, leftLegDx: -3, rightLegDx: 2, leftLegDy: -1 })));
-        frames.push(addSpeedLines(transformPixels(base, info, { headDx: 2, torsoDx: 2, leftLegDx: -2, rightLegDx: 1 })));
-        frames.push(transformPixels(base, info, { headDx: 1, torsoDx: 1 }));
-      } else if (targetState === 'CAST') {
-        // 4-frame magic / item / interact reach with glowing pixel orb
-        const addOrb = (g, radius) => {
-          const ox = Math.min(sz - 3, info.maxX + 2);
-          const oy = Math.max(2, info.headEndY);
-          setPixelSafe(g, ox, oy, '#ffffff');
-          if (radius >= 1) {
-            setPixelSafe(g, ox - 1, oy, '#2ce8f5');
-            setPixelSafe(g, ox + 1, oy, '#2ce8f5');
-            setPixelSafe(g, ox, oy - 1, '#ffec27');
-            setPixelSafe(g, ox, oy + 1, '#ffec27');
-          }
-          return g;
-        };
-        frames.push(transformPixels(base, info, { rightArmDy: -2, rightArmDx: 1 }));
-        frames.push(addOrb(transformPixels(base, info, { rightArmDy: -3, rightArmDx: 2, headDy: -1 }), 0));
-        frames.push(addOrb(transformPixels(base, info, { rightArmDy: -3, rightArmDx: 2, headDy: -1 }), 1));
-        frames.push(transformPixels(base, info, { rightArmDy: -1, rightArmDx: 1 }));
-      } else if (targetState === 'ATTACK') {
-        // 5-frame windup -> fast forward lunge + crisp pixel slash arc -> follow-through -> recover
-        frames.push(transformPixels(base, info, { headDx: -1, torsoDx: -1, rightArmDx: -2, rightArmDy: -1 }));
-
-        const slash1 = transformPixels(base, info, { headDx: 2, torsoDx: 2, rightArmDx: 3, rightLegDx: 2, leftLegDx: -1 });
-        const arcX = Math.min(sz - 2, info.maxX + 2);
-        const midY = Math.floor((info.minY + info.maxY) / 2);
-        for (let dy = -3; dy <= 3; dy++) {
-          const curve = Math.abs(dy) <= 1 ? 1 : 0;
-          setPixelSafe(slash1, arcX + curve, midY + dy, '#ffffff');
-          setPixelSafe(slash1, arcX + curve - 1, midY + dy, info.accentColor);
-        }
-        frames.push(slash1);
-
-        const slash2 = transformPixels(base, info, { headDx: 2, torsoDx: 2, rightArmDx: 3, rightLegDx: 2 });
-        for (let dy = -2; dy <= 4; dy++) {
-          setPixelSafe(slash2, arcX + 1, midY + dy, info.accentColor);
-        }
-        frames.push(slash2);
-
-        frames.push(transformPixels(base, info, { headDx: 1, torsoDx: 1, rightArmDx: 1 }));
-        frames.push(transformPixels(base, info, {}));
-      } else if (targetState === 'HIT') {
-        // 3-frame knockback recoil + white/red damage flash
-        frames.push(transformPixels(base, info, { globalDx: -2, headDx: -1, tintColor: '#ffffff' }));
-        frames.push(transformPixels(base, info, { globalDx: -2, headDy: 1, tintColor: '#ff004d' }));
-        frames.push(transformPixels(base, info, { globalDx: -1, headDy: 1 }));
-      } else if (targetState === 'DEAD') {
-        // 5-frame hit stun -> 45-deg collapse -> 90-deg flat KO on ground line
-        frames.push(transformPixels(base, info, { globalDx: -1, tintColor: '#ffffff' }));
-        frames.push(transformPixels(base, info, { rotateDeg: -45, globalDx: -1, globalDy: 0 }));
-        const flat1 = transformPixels(base, info, { rotateDeg: -90, globalDx: -2, globalDy: 0 });
-        setPixelSafe(flat1, Math.max(1, info.centerX - 4), info.groundY - 2, '#c2c3c7');
-        setPixelSafe(flat1, Math.min(sz - 2, info.centerX + 3), info.groundY - 3, '#c2c3c7');
-        frames.push(flat1);
-
-        const flat2 = transformPixels(base, info, { rotateDeg: -90, globalDx: -2, globalDy: 0 });
-        setPixelSafe(flat2, Math.max(1, info.centerX - 5), info.groundY - 4, '#5f574f');
-        frames.push(flat2);
-        frames.push(transformPixels(base, info, { rotateDeg: -90, globalDx: -2, globalDy: 0 }));
-      }
-
-      if (updateUI) pushUndoSnapshot();
-      state.frames[targetState] = frames;
-
-      if (updateUI) {
-        state.currentState = targetState;
-        state.currentFrameIdx = 0;
-        refreshAllUI();
-        showToast(`GENERATED ${targetState} (${frames.length} FRAMES)`);
-      }
+// ---------- the movers ----------
+// Re-draws a layer row by row between key rows, so nothing can tear: rows are repeated or dropped as the keys move.
+function sprRemapRows(src, sK, dK, xK, sx, cx) {
+  const N = src.length, out = createEmptyGrid(N); sx = sx || 1;
+  for (let i = 0; i < dK.length - 1; i++) {
+    const d0 = dK[i], d1 = dK[i + 1]; if (d1 < d0) continue;
+    const last = i === dK.length - 2;
+    for (let y = d0; y <= (last ? d1 : d1 - 1); y++) {
+      if (y < 0 || y >= N) continue;
+      const t = d1 === d0 ? 0 : (y - d0) / (d1 - d0);
+      const ys = Math.round(sK[i] + (sK[i + 1] - sK[i]) * t), dx = Math.round(xK[i] + (xK[i + 1] - xK[i]) * t), row = src[ys];
+      if (!row) continue;
+      for (let x = 0; x < N; x++) { const xs = sx === 1 ? x - dx : Math.round(cx + (x - dx - cx) / sx); if (xs >= 0 && xs < N && row[xs]) out[y][x] = row[xs]; }
     }
-
-    function autoGenerateAllAnimations(silent = false) {
-      const base = state.frames.BASE[0];
-      const info = analyzeBaseSprite(base);
-      if (info.empty) {
-        showToast('DRAW A CHARACTER ON BASE FIRST');
-        return;
-      }
-
-      if (!silent) pushUndoSnapshot();
-      EXPORT_STATES.forEach(st => generateSingleState(st, false));
-
-      if (!silent) {
-        state.currentState = 'WALK';
-        state.currentFrameIdx = 0;
-        refreshAllUI();
-        showToast('ALL 12 ANIMATIONS MADE. TRY TEST PLAY!');
-      }
+  }
+  return out;
+}
+// Rotates and scales a layer about a pivot, sampling each pixel nine times so thin lines stay joined.
+function sprXform(src, o) {
+  const N = src.length, out = createEmptyGrid(N), rot = (o.rot || 0) * Math.PI / 180, cs = Math.cos(rot), sn = Math.sin(rot), sx = o.sx || 1, sy = o.sy || 1, dx = o.dx || 0, dy = o.dy || 0;
+  const px = o.px + 0.5, py = o.py + 0.5, S = 3, thr = o.thr || 3;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    let hit = 0; const cnt = {};
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+      const rx = x + (i + 0.5) / S - px - dx, ry = y + (j + 0.5) / S - py - dy;
+      const ux = (cs * rx + sn * ry) / sx, uy = (-sn * rx + cs * ry) / sy;
+      const c = sprAt(src, Math.floor(ux + px), Math.floor(uy + py));
+      if (c) { hit++; cnt[c] = (cnt[c] || 0) + 1; }
     }
+    if (hit >= thr) { let b = null, bn = 0; for (const k in cnt) if (cnt[k] > bn) { bn = cnt[k]; b = k; } out[y][x] = b; }
+  }
+  return out;
+}
+const sprFarthest = (g, px, py) => { let tip = null, td = -1; for (let y = 0; y < g.length; y++) for (let x = 0; x < g.length; x++) if (g[y][x]) { const d = (x - px) * (x - px) + (y - py) * (y - py); if (d > td) { td = d; tip = [x, y]; } } return tip; };
+
+// Draws one pose of the character. The pose is a plain object (see the state tables below):
+//   kTop/kMid/kBot  how far the head line, neck line and hip line move down (negative = up)
+//   dxTop/dxMid     how far the head and neck lean sideways     sx  body width (blobs)
+//   legL/legR       {lift, dx}  raise the foot, swing the foot sideways
+//   armL/armR       {rot, hand, out}  raise the arm (degrees), lift the hand, flare the hand
+//   offX/offY       move the whole character      tint [colour, amount]      fx  function drawing effects
+function sprRender(R, P) {
+  const N = R.size; let out = createEmptyGrid(N); const info = {};
+  const blob = !R.hasLegs, sk = blob ? [R.minY, R.mid, R.maxY] : [R.minY, R.neckY, R.hipY];
+  const kT = P.kTop || 0, kB = P.kBot || 0, kM = P.kMid !== undefined ? P.kMid : (blob ? Math.round((kT + kB) / 2) : kT);
+  let dk = [sk[0] + kT, sk[1] + kM, sk[2] + kB];
+  if (dk[2] < dk[1] + 1) dk[2] = dk[1] + 1; if (dk[1] < dk[0] + (blob ? 1 : 2)) dk[1] = dk[0] + (blob ? 1 : 2); if (dk[2] < dk[1] + 1) dk[2] = dk[1] + 1;
+  const dTop = P.dxTop || 0, dMid = P.dxMid !== undefined ? P.dxMid : Math.round(dTop / 2), dBot = P.dxBot || 0;
+  const body = sprRemapRows(R.body, sk, dk, [dTop, dMid, dBot], P.sx || 1, R.cx);
+  // map from a source row to where the body put it
+  const fy = y => { const s = sk, d = dk; if (y <= s[1]) return d[0] + (y - s[0]) * (d[1] - d[0]) / Math.max(1, s[1] - s[0]); return d[1] + (y - s[1]) * (d[2] - d[1]) / Math.max(1, s[2] - s[1]); };
+  const fx = y => { const s = sk; return y <= s[1] ? dTop + (dMid - dTop) * (y - s[0]) / Math.max(1, s[1] - s[0]) : dMid + (dBot - dMid) * (y - s[1]) / Math.max(1, s[2] - s[1]); };
+  // legs (stretchy: they follow the hip down or up, and shorten when the foot lifts)
+  if (!blob) for (const k of ['legL', 'legR']) {
+    const lg = R.legs[k]; if (!lg) continue; const q = P[k] || {}, lift = Math.max(0, Math.min(q.lift || 0, lg.y1 - lg.y0));
+    const top = dk[2] + 1, bot = Math.max(top, R.maxY - lift);
+    out = sprMerge(out, sprRemapRows(lg.layer, [lg.y0, lg.y1], [top, bot], [dBot, dBot + (q.dx || 0)], 1, R.cx));
+  }
+  sprBlit(out, body);
+  // arms and held items
+  for (const k of ['armL', 'armR']) {
+    const a = R.arms[k]; if (!a) continue; const q = P[k] || {}, sdy = Math.round(fy(a.py) - a.py), sdx = Math.round(fx(a.py));
+    let layer;
+    if (a.prop || a.long) { layer = sprXform(a.layer, { px: a.px, py: a.py, rot: -a.side * (q.rot || 0), dx: sdx + a.side * (q.out || 0), dy: sdy - (q.hand || 0) }); }
+    else {
+      const hand = q.hand || 0, y1 = Math.max(a.y0 + sdy + 1, a.y1 + sdy - hand);
+      layer = sprRemapRows(a.layer, [a.y0, a.y1], [a.y0 + sdy, y1], [sdx, sdx + a.side * (q.out || 0)], 1, R.cx);
+      if (q.rot) layer = sprXform(layer, { px: a.px + sdx, py: a.py + sdy, rot: -a.side * q.rot });
+    }
+    sprBlit(out, layer);
+    info[k] = { tip: sprFarthest(layer, a.px + sdx, a.py + sdy) || [a.px, a.py], sh: [a.px + sdx, a.py + sdy], len: a.len };
+  }
+  if (P.offX || P.offY) out = sprShift(out, P.offX || 0, P.offY || 0);
+  if (P.rotate) out = sprRotateWhole(out, R, P.rotate);
+  return { grid: out, info };
+}
+function sprMerge(a, b) { sprBlit(a, b); return a; }
+// tips the whole character over about its feet (used when it falls)
+function sprRotateWhole(g, R, deg) {
+  const N = g.length, pad = Math.round(N / 2), M = N + pad * 2, big = createEmptyGrid(M);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (g[y][x]) big[y + pad][x + pad] = g[y][x];
+  const r = sprXform(big, { px: R.cx + pad, py: R.maxY + pad, rot: deg, thr: 3 });
+  let lo = -1, minX = M, maxX = -1; for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) if (r[y][x]) { lo = Math.max(lo, y); minX = Math.min(minX, x - pad); maxX = Math.max(maxX, x - pad); }
+  const out = createEmptyGrid(N); if (lo < 0) return out;
+  let dx = 0; if (minX < 0) dx = -minX; if (maxX + dx > N - 1) dx = N - 1 - maxX;
+  const dy = R.maxY - (lo - pad);
+  for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) if (r[y][x]) sprPut(out, x - pad + dx, y - pad + dy, r[y][x]);
+  return out;
+}
+
+// ---------- tidy-up ----------
+function sprTidy(g, baseHoles) {
+  const N = g.length, out = cloneGrid(g);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (out[y][x]) { // remove specks
+      let n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && sprAt(g, x + dx, y + dy)) n++;
+      if (n === 0) out[y][x] = null;
+    } else if (!baseHoles[y][x]) { // close one-pixel cracks made by the movers
+      const l = sprAt(g, x - 1, y), r = sprAt(g, x + 1, y), u = sprAt(g, x, y - 1), d = sprAt(g, x, y + 1);
+      if (l && r) out[y][x] = l; else if (u && d) out[y][x] = u;
+    }
+  }
+  return out;
+}
+function sprHoles(g) { const N = g.length, h = createEmptyGrid(N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!g[y][x]) { if ((sprAt(g, x - 1, y) && sprAt(g, x + 1, y)) || (sprAt(g, x, y - 1) && sprAt(g, x, y + 1))) h[y][x] = true; } return h; }
+function sprTint(g, col, amt) { for (let y = 0; y < g.length; y++) for (let x = 0; x < g.length; x++) if (g[y][x]) g[y][x] = sprMix(g[y][x], col, amt); }
+// dissolves the sprite away with an ordered dither (0 = whole, 1 = gone)
+const SPR_BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+function sprDissolve(g, t) { for (let y = 0; y < g.length; y++) for (let x = 0; x < g.length; x++) if (g[y][x] && SPR_BAYER[y & 3][x & 3] < t * 16) g[y][x] = null; }
+
+// ---------- effects ----------
+function sprArc(g, cx, cy, r, a0, a1, side, c1, c2) {   // a sweep of light round the shoulder; angles are arm-raise degrees (0 = down, 90 = out, 180 = up)
+  const n = Math.max(6, Math.round(Math.abs(a1 - a0) / 4)), put = (x, y, c) => { if (sprAt(g, x, y) === null && y >= 0 && y < g.length && x >= 0 && x < g.length) g[y][x] = c; };
+  for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; put(Math.round(cx + side * Math.sin(a) * r), Math.round(cy + Math.cos(a) * r), c1); if (c2) put(Math.round(cx + side * Math.sin(a) * (r + 1)), Math.round(cy + Math.cos(a) * (r + 1)), c2); }
+}
+function sprOrb(g, x, y, size, accent) {
+  sprPut(g, x, y, '#ffffff');
+  if (size >= 1) { [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(([a, b]) => sprPut(g, x + a, y + b, '#2ce8f5')); }
+  if (size >= 2) { [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => sprPut(g, x + a, y + b, '#ffec27')); [[-2, 0], [2, 0], [0, -2], [0, 2]].forEach(([a, b]) => sprPut(g, x + a, y + b, '#2ce8f5')); }
+}
+function sprSpeed(g, R, n) {   // speed lines and a flickering after-image behind a dash
+  const trail = createEmptyGrid(g.length);
+  for (let y = 0; y < g.length; y++) for (let x = 0; x < g.length; x++) if (g[y][x] && ((x + y) & 1) === 0) { const c = SPR_DARK === g[y][x] ? '#5a6988' : sprMix(g[y][x], '#ffffff', 0.35); sprPut(trail, x - 3, y, c); }
+  for (let y = 0; y < g.length; y++) for (let x = 0; x < g.length; x++) if (trail[y][x] && !g[y][x]) g[y][x] = trail[y][x];
+  const my = Math.round((R.minY + R.maxY) / 2), lx = Math.max(0, R.minX - 5);
+  for (let i = 0; i < n; i++) { const yy = my - 4 + i * 4; for (let k = 0; k < 3; k++) sprPut(g, lx + k + (i & 1), yy, k === 2 ? '#ffffff' : '#a9b6cc'); }
+}
+function sprSparks(g, x, y) { [[0, 0, '#ffffff'], [-2, -1, '#ffec27'], [2, -2, '#ffec27'], [1, 2, '#ffffff'], [-3, 2, '#ffa300']].forEach(([a, b, c]) => sprPut(g, x + a, y + b, c)); }
+const sprEase = t => t * t * (3 - 2 * t);
+
+// ---------- the pose tables ----------
+// Everything below is just numbers: what each frame of each animation asks the rig to do.
+function sprPoses(R, st) {
+  const blob = !R.hasLegs, soft = R.floating ? 0.4 : 1, hasArm = !!(R.arms.armL || R.arms.armR), wArm = R.arms.armR && R.arms.armR.prop ? 'armR' : (R.arms.armR ? 'armR' : 'armL');
+  const lens = Math.max(2, R.legRows), P = [];
+  const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+  if (!blob) {
+    switch (st) {
+      case 'IDLE': {
+        const hip = [0, 1, 1, 0], head = [0, 0, 1, 0], hand = [0, 0, 1, 1];
+        for (let i = 0; i < 4; i++) P.push({ kTop: hip[i] + head[i], kMid: hip[i], kBot: hip[i], armL: { hand: hand[i] }, armR: { hand: hand[i] } });
+        break; }
+      case 'WALK': {
+        const lL = [0, 2, 1, 0, 0, 0], lR = [0, 0, 0, 0, 2, 1], hip = [0, -1, 0, 0, -1, 0], lean = [0, 1, 1, 0, -1, -1], hL = [0, -1, -1, 0, 1, 1];
+        for (let i = 0; i < 6; i++) P.push({ kTop: hip[i], kMid: hip[i], kBot: hip[i], dxTop: lean[i], dxMid: lean[i] > 0 ? 1 : lean[i] < 0 ? -1 : 0, legL: { lift: lL[i] }, legR: { lift: lR[i] }, armL: { hand: hL[i] }, armR: { hand: -hL[i] } });
+        break; }
+      case 'RUN': {
+        const lL = [0, 3, 3, 0, 0, 0], lR = [0, 0, 0, 0, 3, 3], fL = [-2, 0, 2, 2, 0, -2], fR = [2, 0, -2, -2, 0, 2], hip = [1, 0, -1, 1, 0, -1], aR = [-1, 0, 2, 2, 0, -1];
+        for (let i = 0; i < 6; i++) P.push({ kTop: hip[i] + 1, kMid: hip[i], kBot: hip[i], dxTop: 2, dxMid: 1, legL: { lift: lL[i], dx: fL[i] }, legR: { lift: lR[i], dx: fR[i] }, armR: { hand: aR[i], out: 1 }, armL: { hand: aR[(i + 3) % 6], out: 1 } });
+        break; }
+      case 'JUMP': {
+        P.push({ kTop: 3, kMid: 2, kBot: 2, armL: { rot: -15 }, armR: { rot: -15 }, legL: {}, legR: {} });
+        P.push({ kTop: -1, kBot: -1, offY: -1, armL: { rot: 35 }, armR: { rot: 35 } });
+        P.push({ kTop: -1, kBot: -1, offY: -2, legL: { lift: 2, dx: -1 }, legR: { lift: 2, dx: 1 }, armL: { rot: 75 }, armR: { rot: 75 } });
+        P.push({ kTop: 0, kBot: 0, offY: -1, legL: { lift: 1 }, legR: { lift: 1 }, armL: { rot: 55 }, armR: { rot: 55 } });
+        break; }
+      case 'FALL': {
+        const r = [[100, 125], [125, 100], [105, 120]];
+        for (let i = 0; i < 3; i++) P.push({ kTop: -1, kBot: -1, kMid: -1, offY: -1, dxTop: 0, legL: { dx: -1, lift: i === 1 ? 1 : 0 }, legR: { dx: 1, lift: i === 2 ? 1 : 0 }, armL: { rot: r[i][0] }, armR: { rot: r[i][1] } });
+        break; }
+      case 'CLIMB': {
+        const a = [[145, 105], [125, 125], [105, 145], [125, 125]], lL = [0, 1, 2, 1], lR = [2, 1, 0, 1], hip = [0, -1, 0, -1], ln = [-1, 0, 1, 0];
+        for (let i = 0; i < 4; i++) P.push({ kTop: hip[i], kMid: hip[i], kBot: hip[i], dxTop: ln[i], dxMid: ln[i], legL: { lift: lL[i] }, legR: { lift: lR[i] }, armL: { rot: a[i][0] }, armR: { rot: a[i][1] }, });
+        break; }
+      case 'CROUCH': {
+        const d = [3, 4, 3];
+        for (let i = 0; i < 3; i++) P.push({ kTop: d[i] + 1, kMid: d[i], kBot: d[i], dxTop: 1, legL: { dx: -1 }, legR: { dx: 1 }, armL: { out: 1, hand: -1 }, armR: { out: 1, hand: -1 } });
+        break; }
+      case 'DASH': {
+        const f = [{ l: -1, k: 0 }, { l: 3, k: 1 }, { l: 3, k: 1 }, { l: 1, k: 0 }];
+        f.forEach((q, i) => P.push({ kTop: q.k + 1, kMid: q.k, kBot: q.k, dxTop: q.l, dxMid: Math.round(q.l * 0.7), legL: { dx: -3, lift: i === 1 ? 1 : 0 }, legR: { dx: 2, lift: i === 2 ? 1 : 0 }, armL: { rot: 45 }, armR: { rot: -20 }, fx: i === 1 || i === 2 ? 'speed' : (i === 0 ? '' : 'speedlite') }));
+        break; }
+      case 'CAST': {
+        P.push({ kTop: 1, kMid: 1, kBot: 1, dxTop: -1, armR: { rot: 25 }, armL: { rot: 25 } });
+        P.push({ kTop: 0, armR: { rot: 85 }, armL: { rot: 35 }, fx: 'orb1' });
+        P.push({ kTop: -1, kMid: -1, kBot: -1, armR: { rot: 115 }, armL: { rot: 100 }, legL: { dx: -1 }, legR: { dx: 1 }, fx: 'orb2' });
+        P.push({ kTop: 0, dxTop: 1, armR: { rot: 75 }, armL: { rot: 40 }, fx: 'orbfly' });
+        break; }
+      case 'ATTACK': {
+        const w = R.arms[wArm] && R.arms[wArm].long;   // a long spear is thrust, not swung
+        if (w) {
+          [{ o: -2, l: -1 }, { o: 3, l: 2 }, { o: 2, l: 1 }, { o: 1, l: 0 }, { o: 0, l: 0 }].forEach((q, i) => P.push({ kTop: i === 0 ? 1 : 0, kMid: i === 0 ? 1 : 0, kBot: i === 0 ? 1 : 0, dxTop: q.l, [wArm]: { out: q.o }, legL: { dx: -1 }, legR: { dx: 1 } }));
+        } else {
+          const a = [115, 70, 25, 8, 0];
+          for (let i = 0; i < 5; i++) { const o = { kTop: i === 0 ? 1 : 0, kMid: i === 0 ? 1 : 0, kBot: i === 0 ? 1 : 0, dxTop: [-1, 2, 2, 1, 0][i], dxMid: [-1, 1, 1, 0, 0][i], legL: { dx: i === 1 || i === 2 ? -1 : 0 }, legR: { dx: i === 1 || i === 2 ? 1 : 0 }, fx: i === 1 ? 'slash1' : i === 2 ? 'slash2' : '' }; o[wArm] = { rot: a[i] }; o[wArm === 'armR' ? 'armL' : 'armR'] = { rot: i === 1 ? -15 : 0, hand: 0 }; P.push(o); }
+        }
+        break; }
+      case 'HIT': {
+        P.push({ offX: -1, kTop: 1, kMid: 1, dxTop: -2, armL: { rot: 30 }, armR: { rot: 30 }, tint: ['#ffffff', 0.6], fx: 'sparks' });
+        P.push({ offX: -2, kTop: 1, kMid: 0, dxTop: -2, armL: { rot: 20 }, armR: { rot: 20 }, tint: ['#ff004d', 0.4] });
+        P.push({ offX: -1, kTop: 0, dxTop: -1, armL: { rot: 8 }, armR: { rot: 8 } });
+        break; }
+      case 'DEAD': {
+        P.push({ offX: -1, kTop: 1, dxTop: -2, armL: { rot: 35 }, armR: { rot: 35 }, tint: ['#ffffff', 0.6] });
+        P.push({ rotate: -38, armL: { rot: 40 }, armR: { rot: 40 } });
+        P.push({ rotate: -74, armL: { rot: 25 }, armR: { rot: 25 }, legL: { dx: -1 }, legR: { dx: 1 } });
+        P.push({ rotate: -90, armL: { rot: 12 }, armR: { rot: 12 }, legL: { dx: -1 }, legR: { dx: 1 } });
+        P.push({ rotate: -90, armL: { rot: 6 }, armR: { rot: 6 }, legL: { dx: -1 }, legR: { dx: 1 }, settle: true });
+        break; }
+    }
+    return P;
+  }
+  // ---- blobs: squash and stretch ----
+  const S = v => Math.round(v * soft);
+  const flap = i => hasArm ? { armL: { rot: [10, 35, 10, -5][i % 4] * (R.floating ? 1 : 0.6) }, armR: { rot: [10, -5, 10, 35][i % 4] * (R.floating ? 1 : 0.6) } } : {};
+  switch (st) {
+    case 'IDLE': {
+      const k = [0, 1, 2, 1], h = [0, -1, -2, -1];
+      for (let i = 0; i < 4; i++) P.push(Object.assign({ kTop: R.floating ? 0 : k[i], sx: R.floating ? 1 : [1, 1.04, 1.08, 1.04][i], offY: R.floating ? h[i] : 0 }, flap(i)));
+      break; }
+    case 'WALK': {
+      const k = [2, -1, -2, -1, 2, 0], o = [0, -1, -3, -1, 0, 0], sx = [1.12, 0.94, 0.9, 0.94, 1.12, 1];
+      for (let i = 0; i < 6; i++) P.push(Object.assign({ kTop: S(k[i]), offY: S(o[i]), sx: 1 + (sx[i] - 1) * soft, dxTop: o[i] < 0 ? 1 : 0 }, flap(i)));
+      break; }
+    case 'RUN': {
+      const k = [3, -2, -3, -2, 3, 0], o = [0, -2, -4, -2, 0, 0], sx = [1.2, 0.9, 0.86, 0.9, 1.2, 1];
+      for (let i = 0; i < 6; i++) P.push(Object.assign({ kTop: S(k[i]), offY: S(o[i]), sx: 1 + (sx[i] - 1) * soft, dxTop: 2, dxMid: 1 }, flap(i)));
+      break; }
+    case 'JUMP': {
+      P.push(Object.assign({ kTop: S(3), sx: 1 + 0.2 * soft }, flap(0))); P.push(Object.assign({ kTop: S(-3), offY: -1, sx: 1 - 0.12 * soft }, flap(1)));
+      P.push(Object.assign({ kTop: S(-1), offY: -3, sx: 1 }, flap(2))); P.push(Object.assign({ kTop: S(-2), offY: -2, sx: 1 - 0.08 * soft }, flap(3)));
+      break; }
+    case 'FALL': { for (let i = 0; i < 3; i++) P.push(Object.assign({ kTop: S(-2) , offY: -2, sx: 1 - 0.08 * soft, dxTop: [0, 1, -1][i] }, flap(i + 1))); break; }
+    case 'CLIMB': { const k = [1, -2, 1, -2], l = [-1, 0, 1, 0]; for (let i = 0; i < 4; i++) P.push(Object.assign({ kTop: S(k[i]), offY: i % 2 ? -1 : 0, dxTop: l[i] * 2, dxMid: l[i], sx: i % 2 ? 0.92 : 1.08 }, flap(i))); break; }
+    case 'CROUCH': { const k = [4, 5, 4]; for (let i = 0; i < 3; i++) P.push(Object.assign({ kTop: Math.round(R.height * 0.3 * soft + k[i] * soft * 0.5), sx: 1 + 0.25 * soft }, flap(0))); break; }
+    case 'DASH': { const l = [-1, 3, 3, 1]; for (let i = 0; i < 4; i++) P.push({ kTop: S(2), dxTop: l[i], dxMid: Math.round(l[i] / 2), sx: 1 + 0.22 * soft * (i === 0 ? 0 : 1), offX: i === 0 ? -1 : 0, fx: i === 1 || i === 2 ? 'speed' : '' }); break; }
+    case 'CAST': { const k = [2, -1, -2, 0]; for (let i = 0; i < 4; i++) P.push(Object.assign({ kTop: S(k[i]), sx: i === 0 ? 1.1 : 0.96, fx: ['', 'orb1', 'orb2', 'orbfly'][i] }, flap(i === 0 ? 0 : 2))); break; }
+    case 'ATTACK': {
+      const o = [{ x: -2, k: 2, s: 1.1 }, { x: 3, k: 1, s: 1.28 }, { x: 2, k: 0, s: 1.14 }, { x: 1, k: 0, s: 1.04 }, { x: 0, k: 0, s: 1 }];
+      o.forEach((q, i) => P.push(Object.assign({ offX: q.x, kTop: S(q.k), sx: 1 + (q.s - 1) * soft, fx: i === 1 ? 'bump1' : i === 2 ? 'bump2' : '' }, flap(i === 1 ? 3 : 0))));
+      break; }
+    case 'HIT': {
+      P.push({ offX: -2, kTop: S(-1), sx: 0.82, tint: ['#ffffff', 0.6], fx: 'sparks' }); P.push({ offX: -2, kTop: S(2), sx: 1.15, tint: ['#ff004d', 0.4] }); P.push({ offX: -1, kTop: 0, sx: 1.04 });
+      break; }
+    case 'DEAD': {
+      if (R.floating) { [0, 0.25, 0.5, 0.75, 0.92].forEach((t, i) => P.push({ offY: -i, kTop: 0, tint: i === 0 ? ['#ffffff', 0.5] : null, dissolve: t })); }
+      else { const k = [0, 0.18, 0.4, 0.56, 0.6], sx = [1, 1.1, 1.3, 1.45, 1.5]; for (let i = 0; i < 5; i++) P.push({ kTop: Math.round(R.height * k[i]), sx: sx[i], tint: i === 0 ? ['#ffffff', 0.55] : null, offX: i === 0 ? -1 : 0 }); }
+      break; }
+  }
+  return P;
+}
+
+// ---------- building the frames ----------
+function sprBuildFrame(R, P, holes, base) {
+  const r = sprRender(R, P), g = r.grid, I = r.info;
+  let out = sprTidy(g, holes);
+  if (P.tint) sprTint(out, P.tint[0], P.tint[1]);
+  if (P.dissolve) sprDissolve(out, P.dissolve);
+  const wa = I.armR && R.arms.armR && R.arms.armR.prop ? I.armR : (I.armR || I.armL), N = R.size;
+  const side = (R.arms.armR && wa === I.armR) ? 1 : -1, sh = wa ? wa.sh : [R.cx + 3, R.neckY + 2], tip = wa ? wa.tip : [R.cx + 4, R.neckY + 4], rad = wa ? Math.max(5, wa.len) : 6;
+  switch (P.fx) {
+    case 'speed': sprSpeed(out, R, 3); break;
+    case 'speedlite': sprSpeed(out, R, 1); break;
+    case 'slash1': sprArc(out, sh[0], sh[1], rad + 1, 125, 75, side, '#ffffff', R.accent); break;
+    case 'slash2': sprArc(out, sh[0], sh[1], rad + 1, 80, 25, side, R.accent, '#ffffff'); break;
+    case 'bump1': sprArc(out, R.cx, R.maxY - Math.round(R.height * 0.45), Math.round(R.width * 0.5) + 2, 150, 60, 1, '#ffffff', R.accent); break;
+    case 'bump2': sprArc(out, R.cx, R.maxY - Math.round(R.height * 0.45), Math.round(R.width * 0.5) + 3, 160, 90, 1, R.accent, null); break;
+    case 'orb1': sprOrb(out, tip[0] + 1, tip[1] - 1, 0, R.accent); break;
+    case 'orb2': sprOrb(out, Math.min(N - 3, tip[0] + 1), Math.max(2, tip[1] - 2), 2, R.accent); break;
+    case 'orbfly': sprOrb(out, Math.min(N - 3, tip[0] + 4), Math.max(2, tip[1] - 2), 1, R.accent); sprPut(out, Math.min(N - 1, tip[0] + 7), Math.max(1, tip[1] - 2), '#ffffff'); break;
+    case 'sparks': sprSparks(out, Math.max(2, R.cx - Math.round(R.width * 0.5) - 1), R.minY + Math.round(R.height * 0.3)); break;
+  }
+  return out;
+}
+function sprFrames(base, st) {
+  const R = analyzeBaseSprite(base); if (R.empty) return [createEmptyGrid(base.length)];
+  const poses = sprPoses(R, st), holes = sprHoles(base), frames = [];
+  poses.forEach((P, i) => {
+    frames.push(sprBuildFrame(R, P, holes, base));
+  });
+  return frames;
+}
+
+/**
+ * Generates frames for one animation state from the BASE drawing
+ */
+function generateSingleState(targetState, updateUI = false) {
+  const base = state.frames.BASE[0];
+  let frames;
+  try { frames = sprFrames(base, targetState); }
+  catch (e) { console.error(e); frames = [cloneGrid(base)]; }
+  if (updateUI) pushUndoSnapshot();
+  state.frames[targetState] = frames;
+  if (updateUI) {
+    state.currentState = targetState; state.currentFrameIdx = 0; state.animTick = 0;
+    refreshAllUI(); showToast('MADE ' + targetState + ' (' + frames.length + ' FRAMES)');
+  }
+}
+function autoGenerateAllAnimations(silent = false) {
+  const base = state.frames.BASE[0], info = analyzeBaseSprite(base);
+  if (info.empty) { showToast('DRAW A CHARACTER ON BASE FIRST'); return; }
+  if (!silent) pushUndoSnapshot();
+  EXPORT_STATES.forEach(st => generateSingleState(st, false));
+  if (!silent) { state.currentState = 'WALK'; state.currentFrameIdx = 0; state.animTick = 0; refreshAllUI(); showToast('ALL 12 ANIMATIONS MADE. TRY TEST PLAY!'); }
+}
+
 
 // ---------- the drawing screen ----------
 const editorCanvas = $('editorCanvas');

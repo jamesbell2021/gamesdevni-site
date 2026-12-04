@@ -30,6 +30,10 @@ menu button that used to say "Free Music" now says "Free Tools" and still jumps 
 the card and social images. Based on a user-supplied "SPRITEFORGE 8-BIT" file that did
 not run (duplicate const declarations); the animator, presets and backdrops are its
 code, the interface and save/export code were rewritten.
+Animator 2 (same day): the auto-animator no longer slices the sprite into rigid zones. It finds
+the head/torso/arms/legs/props by shape analysis, then stretches and rotates those parts so
+limbs stay joined; blobs (slimes, snowmen, ghosts) get squash-and-stretch poses instead of
+humanoid ones. Source of the engine: see the SpriteForge file, section 'Animator 2'.
 
 MAKE GAME MUSIC (added 29 November 2026): two free chiptune tools for games
 students, Bit Pocket, Jingle Bits, Grave Bits (horror), Astro Theremin
