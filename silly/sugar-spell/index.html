@@ -93,13 +93,36 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;ba
 .ibtn:active,.ibtn.down{transform:translateY(3px) scale(.94);box-shadow:0 0 0 var(--btn-edge)}
 .ibtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .title{text-align:center;line-height:1}
-.title h1{margin:0;white-space:nowrap;font-size:clamp(19px,5.8vw,34px);font-weight:900;letter-spacing:.02em;text-transform:uppercase;
-  background:var(--title-fill);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 0 var(--title-shadow)) drop-shadow(0 4px 5px rgba(0,0,0,.2));animation:bob 3.2s ease-in-out infinite}
+.title h1{margin:0;white-space:nowrap;font-size:clamp(19px,5.8vw,34px);font-weight:900;text-transform:uppercase;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 .16em .18em rgba(70,10,60,.25))}
+/* candy lettering: chunky colour, white sugar outline, a glossy shine and a 3D edge */
+.title .ltr{position:relative;display:inline-block;color:var(--c);-webkit-text-stroke:.2em var(--t-out);paint-order:stroke fill;
+  text-shadow:0 0.015em 0 var(--e),0 0.030em 0 var(--e),0 0.045em 0 var(--e),0 0.060em 0 var(--e),0 0.075em 0 var(--e),0 0.090em 0 var(--e),0 0.105em 0 var(--e),0 0.120em 0 var(--e),0 0.135em 0 var(--e),0 0.150em 0 var(--e);
+  margin:0 .012em;transform-origin:50% 80%;animation:hop 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * .11s)}
+.title .ltr::after{content:attr(data-l);position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:0;text-shadow:none;
+  background:linear-gradient(rgba(255,255,255,.75) 0 38%,rgba(255,255,255,0) 52%);-webkit-background-clip:text;background-clip:text;pointer-events:none}
+.title .sp{display:inline-block;width:.26em}
+.title .l1{--c:#ff4fa3;--e:#b01f6f}.title .l2{--c:#ff9440;--e:#b8561a}.title .l3{--c:#ffd530;--e:#b88a0d}
+.title .l4{--c:#27d49c;--e:#0f8a66}.title .l5{--c:#35b7ff;--e:#1a6fb8}.title .l6{--c:#a56bff;--e:#5f2fb8}
+.title{--t-out:#fff}
+html[data-theme="xmas"] .title .l1,html[data-theme="xmas"] .title .l4{--c:#ff3b4e;--e:#a0101f}
+html[data-theme="xmas"] .title .l2,html[data-theme="xmas"] .title .l5{--c:#2fc476;--e:#0c7040}
+html[data-theme="xmas"] .title .l3,html[data-theme="xmas"] .title .l6{--c:#ffc61f;--e:#b07c00}
+@keyframes hop{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-.1em) rotate(-2.5deg)}45%{transform:translateY(0) rotate(1.5deg)}}
+.title h1.jump .ltr{animation:jump .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * .05s)}
+@keyframes jump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-.5em) scale(1.25) rotate(-6deg)}70%{transform:translateY(.05em) scale(.95)}100%{transform:translateY(0) scale(1)}}
+/* the "Claire's" tag: a glossy sweet with sparkles either side */
+.title .by{position:relative;display:inline-block;font-size:.5em;font-weight:900;letter-spacing:.14em;line-height:1;padding:.32em .9em .36em;margin-bottom:.34em;border-radius:999px;
+  color:#fff;text-shadow:0 .08em 0 rgba(120,20,80,.45);background:linear-gradient(rgba(255,255,255,.4) 0 46%,rgba(255,255,255,0) 50%),repeating-linear-gradient(-45deg,#ff5fa8 0 .5em,#ff86bf .5em 1em);
+  box-shadow:0 0 0 .1em #fff,0 .16em 0 .1em #c4206f;transform:rotate(-2deg)}
+.title .by::before,.title .by::after{content:"";position:absolute;top:50%;width:.9em;height:.9em;margin-top:-.45em;background:#ffe45c;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 .08em #fff)}
+.title .by::before{left:-1.35em}.title .by::after{right:-1.35em;transform:scale(.7)}
+html[data-theme="xmas"] .title .by{background:linear-gradient(rgba(255,255,255,.35) 0 46%,rgba(255,255,255,0) 50%),repeating-linear-gradient(-45deg,#e3243b 0 .5em,#ff5468 .5em 1em);box-shadow:0 0 0 .1em #fff,0 .16em 0 .1em #8e0f1f}
+html[data-theme="xmas"] .title .by::before,html[data-theme="xmas"] .title .by::after{background:#fff}
 .title .sub{display:block;margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
-.title h1 .by{display:block;font-size:.5em;letter-spacing:.2em;line-height:1.15;margin-bottom:2px;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 @media (max-height:700px){.title .sub{display:none}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) rotate(-.6deg)}}
+@media (min-width:700px) and (min-height:700px){.title h1{font-size:46px}.title .sub{font-size:12px}}
 .i-xmas{display:none}.i-candy{display:block}
 html[data-theme="xmas"] .i-xmas{display:block}html[data-theme="xmas"] .i-candy{display:none}
 .i-snd-off{display:none}#btnMute[aria-pressed="true"] .i-snd-on{display:none}#btnMute[aria-pressed="true"] .i-snd-off{display:block}
@@ -206,7 +229,7 @@ html[data-theme="xmas"] #sheet{background:rgba(2,24,16,.62)}
   #hint{display:none}#kb{gap:4px;padding:3px 6px calc(5px + env(safe-area-inset-bottom,0px));--keyh:clamp(27px,8.4dvh,40px)}.key{border-radius:9px;font-size:clamp(13px,3.6vw,17px)}.title .sub{display:none}.title h1{font-size:22px}.streak{padding:3px 10px 3px 6px}
 }
 @media (prefers-reduced-motion:reduce){
-  .title h1,.life.last{animation:none}
+  .title .ltr,.life.last{animation:none}
   .tile.flip{animation-duration:.2s}#board.bigshake,.row.shake{animation-duration:.2s}
 }
 </style>
@@ -216,7 +239,7 @@ html[data-theme="xmas"] #sheet{background:rgba(2,24,16,.62)}
   <canvas id="bg" aria-hidden="true"></canvas>
   <header>
     <div class="hl"><button class="ibtn" id="btnHelp" aria-label="How to play">?</button></div>
-    <div class="title"><h1><span class="by">Claire&rsquo;s</span>Sugar Spell</h1><span class="sub" id="sub">Candy edition</span></div>
+    <div class="title"><h1 id="ttl" aria-label="Claire's Sugar Spell"><span class="by" aria-hidden="true">Claire&rsquo;s</span><br><span aria-hidden="true"><span class="ltr l1" style="--i:0" data-l="S">S</span><span class="ltr l2" style="--i:1" data-l="u">u</span><span class="ltr l3" style="--i:2" data-l="g">g</span><span class="ltr l4" style="--i:3" data-l="a">a</span><span class="ltr l5" style="--i:4" data-l="r">r</span><span class="sp"></span><span class="ltr l6" style="--i:5" data-l="S">S</span><span class="ltr l1" style="--i:6" data-l="p">p</span><span class="ltr l2" style="--i:7" data-l="e">e</span><span class="ltr l3" style="--i:8" data-l="l">l</span><span class="ltr l4" style="--i:9" data-l="l">l</span></span></h1><span class="sub" id="sub">Candy edition</span></div>
     <div class="hr">
       <button class="ibtn" id="btnTheme" aria-label="Switch between candy and Christmas look">
         <!-- shows what you will get: a snowflake while in candy mode, a lollipop while in Christmas mode -->
@@ -1149,6 +1172,12 @@ function newRound(keepStreak) {
    Boot
    ===================================================================== */
 $('btnHelp').addEventListener('click', () => { if (!S.modal) { Snd.ui(); showSheet('help'); } });
+// tap the title for a little hop and a rising chime
+(function () { const t = $('ttl'); let busy = false;
+  t.addEventListener('click', () => { if (busy) return; busy = true; t.classList.add('jump'); const r = t.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (let i = 0; i < 5; i++) setTimeout(() => { Snd.tile('correct', i); FX.popAt(r.left + r.width * (0.15 + i * 0.175), y); }, i * 90); FX.tileBurst(x, y, 'correct'); vibrate(10);
+    setTimeout(() => { t.classList.remove('jump'); busy = false; }, 900); });
+})();
 $('btnTheme').addEventListener('click', () => setTheme(theme === 'xmas' ? 'candy' : 'xmas'));
 function syncMute() { $('btnMute').setAttribute('aria-pressed', Snd.muted ? 'true' : 'false'); }
 $('btnMute').addEventListener('click', () => { Snd.setMuted(!Snd.muted); syncMute(); });
