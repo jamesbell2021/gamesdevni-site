@@ -220,7 +220,7 @@ kbd{font-family:var(--font-pixel);font-size:8px;background:#0f1015;border:1px so
       <select id="presetSel" aria-label="Load a starter character">
         <option value="">LOAD A STARTER CHARACTER...</option>
         <optgroup label="HEROES">
-          <option value="knight">HERO KNIGHT</option><option value="pikeman">1798 PIKEMAN</option><option value="marine">SPACE MARINE</option>
+          <option value="knight">HERO KNIGHT</option><option value="marine">SPACE MARINE</option>
           <option value="rogue">HOODED ROGUE</option><option value="ninja">CYBER NINJA</option><option value="slime">CUTE SLIME</option>
         </optgroup>
         <optgroup label="CHRISTMAS">
@@ -449,7 +449,7 @@ const LCD_THEMES = [   // the same four screens as the other 3BL_Indie makers
 const CASES = ['steel', 'pvc', 'safety', 'blue'];
 const BGS = [['checker','CHECKER'],['dungeon','DUNGEON'],['grass','MEADOW'],['sky','SKY'],['snow','SNOW NIGHT'],['spooky','GRAVEYARD'],['manor','HAUNTED MANOR'],['candycane','CANDY WORKSHOP'],
   ['shipyard','SHIPYARD'],['wall1798','1798 WALL'],['neon','VECTOR GRID'],['volcano','VOLCANO'],['cyber','CYBER RAIN'],['pirate','PIRATE PIER'],['space','DEEP SPACE'],['desert','DESERT']];
-const PRESET_NAMES = { knight:'HERO KNIGHT', pikeman:'1798 PIKEMAN', marine:'SPACE MARINE', rogue:'HOODED ROGUE', ninja:'CYBER NINJA', slime:'CUTE SLIME', santa:'SANTA CLAUS', snowman:'FROSTY SNOWMAN',
+const PRESET_NAMES = { knight:'HERO KNIGHT', marine:'SPACE MARINE', rogue:'HOODED ROGUE', ninja:'CYBER NINJA', slime:'CUTE SLIME', santa:'SANTA CLAUS', snowman:'FROSTY SNOWMAN',
   reindeer:'RUDOLPH REINDEER', elf:'FESTIVE ELF', pumpkin:'PUMPKIN JACK', ghost:'SPOOKY GHOST', vampire:'COUNT VAMPIRE', skeleton:'BONE SKELETON', blank:'MY SPRITE' };
 const UI = { lcd:0, cas:0, saveT:0, lazyT:0, lazyFlags:0 };
 
@@ -732,37 +732,6 @@ function changeCanvasSize(newSize) {
           '....KBBBBBBBBBBBBBBK....',
           '....KDDDDBBBBBDDDDDK....',
           '.....KKKKKKKKKKKKKK.....'
-        ], pal);
-      } else if (type === 'pikeman') {
-        // 1798 Irish / Historical Pikeman with flat cap, coat, sash & pike
-        const pal = {
-          K: '#181425',
-          C: '#5f574f', // Wool cap
-          G: '#008751', // Emerald coat / sash
-          L: '#00e436', // Coat highlight
-          F: '#ffccaa', // Face
-          W: '#fff1e8', // Shirt / pike tip
-          B: '#ab5236', // Pike shaft / boots
-          D: '#262b44'  // Breeches
-        };
-        paintRows(2, [
-          '..................W.....',
-          '.......KKKKKK....WWW....',
-          '......KCCCCCCK....W.....',
-          '.....KKCCCCCCKK...B.....',
-          '.......KFFFFK.....B.....',
-          '.......KFKKFK.....B.....',
-          '.......KFFFFK.....B.....',
-          '......KKGGGGKK....B.....',
-          '.....KGGLLLLGGK...B.....',
-          '.....KG.GWWG.GK...B.....',
-          '.....KF.GGGG.FK...B.....',
-          '........GGGG......B.....',
-          '.......KDDDDK.....B.....',
-          '.......KD..DK.....B.....',
-          '.......KD..DK.....B.....',
-          '.......KB..BK.....B.....',
-          '......KKB..BKK....B.....'
         ], pal);
       } else if (type === 'ninja') {
         // Cyber Ninja with glowing cyan visor, red scarf & katana
