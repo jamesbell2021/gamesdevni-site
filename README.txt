@@ -74,6 +74,26 @@ menu on both pages. Wee Man's news card moved into "More news". The game
 counts went from twenty-two to twenty-three. Bolts & Boulders' news card
 got its Store trailer too (video/bolts_and_boulders_trailer.mp4, with poster).
 
+SLEIGH THE SLOPES (added 7 December 2026): the fifth free Christmas present (card
+#xmas-ski, "Present no. 5 · for the ski trip", last in the Christmas section; the
+section's eyebrow and intro now say five presents). A browser ski game, one file:
+sleigh-the-slopes/index.html (rebuilt from the "Alpine Slalom & Krampus" prototype).
+Santa / Elf / Rudolph / Snowman, three seeded slopes (Nursery Slope, Reindeer Run,
+Krampus Couloir at night), presents, candy-cane gates with combos, Christmas pudding
+turbo, snowmen, Krampus who steals half your presents and drops them back if you bonk
+him into a tree, a ghost of your best run, stars and a top-5 Hall of Fame per slope
+(all saved in the browser). Music is Jingle Bells, We Wish You a Merry Christmas and
+Deck the Halls (public domain) played in code with sleigh bells.
+  - Works offline: sw.js caches the game and manifest.webmanifest lets it go on the
+    home screen. After changing any file in the folder, bump VERSION in sw.js.
+  - iPhone audio: sound unlocks on the first tap, plays with the silent switch on
+    (navigator.audioSession 'playback' plus a looping silent <audio>), and wakes up
+    again after the phone has been locked.
+  - The font is Press Start 2P (SIL OFL, licence in fonts/OFL.txt), served locally.
+  - Card picture: sleigh-the-slopes/thumb.jpg. Test helpers: ?slope=2 and ?char=1.
+  The card goes when the whole Christmas section comes down on 7 January; the game
+  itself stays at gamesdevni.site/sleigh-the-slopes/.
+
 CHRISTMAS 2026 (added 12 November 2026): the front page opens with
 "Happy Christmas from 3BL" (#christmas, just under the menu) and our
 browser game A Timeless Christmas Tree. The game's web build lives in
