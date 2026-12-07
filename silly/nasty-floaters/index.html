@@ -65,6 +65,8 @@ h1{font-family:Dot,monospace;font-weight:normal;font-size:clamp(54px,10.5vw,118p
 .btn b{font-family:Dot,monospace;font-size:20px;font-weight:normal;color:var(--gold)}
 .btn small{font-size:19px;color:var(--sail)}
 .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--gold)}
+.updated{font-size:20px;background:rgba(0,0,0,.08);padding:8px 12px;margin-top:14px!important}
+.updated kbd{font-size:12px}
 .x{position:absolute;right:22px;top:14px;font-family:Dot,monospace;font-size:46px;color:var(--red);line-height:1;transform:rotate(-8deg)}
 
 /* ---- Sections ---- */
@@ -143,10 +145,11 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
   <div class="loot" id="download">
     <span class="x" aria-hidden="true">X</span>
     <h2>Dig it up <b>· it's free</b></h2>
-    <p>One program, nothing to install: unzip it and double-click. Every PC in the room needs the same version.</p>
+    <p>One program, nothing to install: unzip it and double-click. Every PC in the room needs the same version (it's shown in the corner of the title screen).</p>
+    <p class="updated"><strong>Updated 7 December, version 1.1:</strong> proper streets and grass in the port towns, and a borderless fullscreen mode for the big screen (press <kbd>F11</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd>, or use the Screen button on the menu; it remembers your choice). Got 1.0? Download it again.</p>
     <div class="dl">
-      <a class="btn" href="downloads/NastyFloaters_Windows.zip?v=1" download><b>Windows</b><small>64-bit · zip · 36 MB</small></a>
-      <a class="btn" href="downloads/NastyFloaters_Linux.tar.gz?v=1" download><b>Linux</b><small>64-bit · tar.gz · 30 MB</small></a>
+      <a class="btn" href="downloads/NastyFloaters_Windows.zip?v=2" download><b>Windows</b><small>64-bit · zip · 36 MB</small></a>
+      <a class="btn" href="downloads/NastyFloaters_Linux.tar.gz?v=2" download><b>Linux</b><small>64-bit · tar.gz · 30 MB</small></a>
     </div>
   </div>
 
@@ -213,6 +216,7 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
           <tr><td>Buy upgrades (docked)</td><td><kbd>1</kbd>&ndash;<kbd>4</kbd> or click</td><td>&nbsp;</td></tr>
           <tr><td>Scores (hold)</td><td><kbd>Tab</kbd></td><td><kbd>Back</kbd></td></tr>
           <tr><td>Music on / off</td><td><kbd>N</kbd></td><td>&nbsp;</td></tr>
+          <tr><td>Fullscreen on / off</td><td><kbd>F11</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>&nbsp;</td></tr>
         </tbody>
       </table>
       <div>
@@ -227,7 +231,7 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
     <h2 class="sec" id="h-class">Running it in class</h2>
     <div class="cols">
       <ol class="steps">
-        <li><strong>Teacher's PC:</strong> choose the mode and round length, then press <em>Host on projector (watch only)</em>. The big screen follows the action (or the Kraken). <kbd>M</kbd> shows the whole map.</li>
+        <li><strong>Teacher's PC:</strong> choose the mode and round length, then press <em>Host on projector (watch only)</em>. The big screen follows the action (or the Kraken). <kbd>M</kbd> shows the whole map, and <kbd>F11</kbd> hides the window frame.</li>
         <li><strong>Students:</strong> type a pirate name, pick a sail colour, then double-click the game in the list. If the list stays empty, type the IP address shown on the host's screen.</li>
         <li>Everyone sails about in a <strong>warm-up</strong> with no damage. When the whole class is in, the host presses <kbd>Enter</kbd> and the countdown starts.</li>
         <li>In warm-up the host can press <kbd>G</kbd> to change the mode, <kbd>K</kbd> to choose who plays the Kraken, <kbd>R</kbd> for the round length (5 to 15 minutes) and <kbd>+</kbd> <kbd>-</kbd> for bots.</li>
