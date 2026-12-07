@@ -18,7 +18,7 @@
 :root{
   --sea:#0e5461; --sea2:#3a8f9a; --deep:#06262d; --panel:#0b3a43; --foam:#bfe6e6;
   --sand:#e8d8b0; --dim:#a9cfd0; --gold:#ffd23f; --hull:#6b4428; --hull2:#3d2618;
-  --sail:#d2b98f; --red:#e23b3b; --blue:#4a8cff; --kraken:#c4506a; --kraken2:#8e2a4a; --ghost:#8dffb4; --scorch:#ffa84a;
+  --sail:#d2b98f; --red:#e23b3b; --blue:#4a8cff; --kraken:#c4506a; --kraken2:#8e2a4a; --ghost:#8dffb4; --scorch:#ffa84a; --shark:#9fc4e8;
 }
 *{box-sizing:border-box}
 html{background:var(--deep)}
@@ -92,6 +92,10 @@ h2.sec{font-family:Dot,monospace;font-weight:normal;font-size:clamp(22px,2.8vw,2
 .mode.ghost img{border-color:#3f8a62}
 .mode.scorch{border-color:#c06a1e;background:linear-gradient(160deg,#3a1e08,var(--panel) 70%)}
 .mode.scorch img{border-color:#c06a1e}
+.mode.shark{border-color:#4f7a9a;background:linear-gradient(160deg,#0a2236,var(--panel) 70%)}
+.mode.shark img{border-color:#4f7a9a}
+.mode.shark h3{color:var(--shark)}
+.rule.m{border-left-color:var(--shark)}
 .earn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 26px;margin:0;padding:0;list-style:none}
 .earn li{padding-left:30px;position:relative}
 .earn li::before{content:"";position:absolute;left:0;top:.38em;width:16px;height:16px;background:var(--gold);border-radius:50%;box-shadow:inset -3px -3px 0 #c79a20,2px 2px 0 #000}
@@ -136,11 +140,11 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
   <header class="hero">
     <p class="kicker">Silly stuff · for the classroom LAN</p>
     <h1>Nasty Floaters</h1>
-    <p class="strap">A retro pirate battle for the whole class. Sail cargo from port to port to get rich, or forget all that and <strong>sink your mates</strong> for their gold. Then team up and take on the Kraken, a ghost galleon or a fire-breathing monster.</p>
+    <p class="strap">A retro pirate battle for the whole class. Sail cargo from port to port to get rich, or forget all that and <strong>sink your mates</strong> for their gold. Then team up and take on the Kraken, a ghost galleon, a fire-breathing monster or a giant prehistoric shark.</p>
     <ul class="facts" aria-label="At a glance">
       <li>Free</li>
       <li>Up to 20 pirates</li>
-      <li>3 boss battles</li>
+      <li>4 boss battles</li>
       <li>Team Battle</li>
       <li>Festive mode</li>
       <li>Controller rumble</li>
@@ -156,15 +160,15 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
     <span class="x" aria-hidden="true">X</span>
     <h2>Dig it up <b>· it's free</b></h2>
     <p>One program, nothing to install: unzip it and double-click. Every PC in the room needs the same version (it's shown in the corner of the title screen).</p>
-    <p class="updated"><strong>Updated 7 December, version 1.2:</strong> two new boss battles, <em>the Mary Celeste</em> and <em>the Scorchasaur</em>. Festive mode brings snow, Christmas trees, Santa hats and a festive tune until 6 January. Gamepads now rumble, and the cannons are much louder. Every PC needs 1.2 to play together, so download it again.</p>
+    <p class="updated"><strong>Updated 7 December, version 1.3:</strong> a fourth boss, <em>the Megalodon</em>, joins <em>the Mary Celeste</em> and <em>the Scorchasaur</em> (both new in 1.2). Festive mode brings snow, Christmas trees, Santa hats and a festive tune until 6 January. Gamepads now rumble, and the cannons are much louder. Every PC needs 1.3 to play together, so download it again.</p>
     <div class="dl">
-      <a class="btn" href="downloads/NastyFloaters_Windows.zip?v=3" download><b>Windows</b><small>64-bit · zip · 37 MB</small></a>
-      <a class="btn" href="downloads/NastyFloaters_Linux.tar.gz?v=3" download><b>Linux</b><small>64-bit · tar.gz · 32 MB</small></a>
+      <a class="btn" href="downloads/NastyFloaters_Windows.zip?v=4" download><b>Windows</b><small>64-bit · zip · 37 MB</small></a>
+      <a class="btn" href="downloads/NastyFloaters_Linux.tar.gz?v=4" download><b>Linux</b><small>64-bit · tar.gz · 32 MB</small></a>
     </div>
   </div>
 
   <section aria-labelledby="h-modes">
-    <h2 class="sec" id="h-modes">Five ways to play</h2>
+    <h2 class="sec" id="h-modes">Six ways to play</h2>
     <div class="modes">
       <div class="mode">
         <img src="img/projector.jpg" width="1600" height="900" loading="lazy" alt="A wide view of the sea with islands, both ports and a dozen ships, as shown on the projector">
@@ -199,6 +203,13 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
         <div>
           <h3>Battle the Scorchasaur</h3>
           <p>A fire-breathing sea monster. Stay out of the flames in front of it, watch out for its stomp and its charge, and don't hide behind an island, because it walks right over them.</p>
+        </div>
+      </div>
+      <div class="mode shark">
+        <img src="img/megalodon.jpg" width="1600" height="900" loading="lazy" alt="A huge grey prehistoric shark leaping out of the sea beside an island, a red target ring on the water where it will land, and a pale blue boss health bar at the top">
+        <div>
+          <h3>Battle the Megalodon</h3>
+          <p>A giant prehistoric shark, and the fastest boss. It smells blood, so wounded ships get bitten harder. It leaps out of the sea to crash down on you, and in a blood frenzy every bite heals it.</p>
         </div>
       </div>
     </div>
@@ -248,6 +259,7 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
         <div class="rule k"><b style="color:#ff9ab0">If you're the Kraken:</b> <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd> to swim, <kbd>Q</kbd> slams a tentacle down on the red target ahead of you, <kbd>E</kbd> sends out a tidal wave, and <kbd>Space</kbd> dives: three seconds fast and untouchable, then you burst up underneath them.</div>
         <div class="rule g"><b style="color:#8dffb4">If you're the Mary Celeste:</b> you turn slowly and must be moving to turn. <kbd>Q</kbd> fires a broadside from both sides, <kbd>E</kbd> sends out the skeleton boats, and <kbd>Space</kbd> turns you into a phantom for three seconds.</div>
         <div class="rule s"><b style="color:#ffa84a">If you're the Scorchasaur:</b> <kbd>Q</kbd> breathes fire, <kbd>E</kbd> stomps, and <kbd>Space</kbd> charges. You can walk over islands.</div>
+        <div class="rule m"><b style="color:#9fc4e8">If you're the Megalodon:</b> <kbd>Q</kbd> chomps whatever's in your jaws, <kbd>E</kbd> breaches (a leap that crashes down ahead of you, even over an island), and <kbd>Space</kbd> sends you into a blood frenzy.</div>
         <p class="note"><strong>Fleet tip:</strong> when a red ring appears on the water, a tentacle is about to land there. Get out of it! Gamepads rumble when you fire, get hit or something blows up nearby (switch it off on the menu).</p>
       </div>
     </div>
