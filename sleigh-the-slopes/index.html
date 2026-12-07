@@ -61,6 +61,8 @@ button{font-family:inherit}
 .steer.on{background:rgba(220,38,38,.7);border-color:#ffe066;transform:scale(.92)}
 #bj{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));width:98px;height:98px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4ade80,#15803d);border:3px solid #ffe066;box-shadow:0 6px 0 #14532d,0 10px 20px rgba(0,0,0,.35);color:#fff;font-size:10px;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer}
 #bj small{font-size:6px;color:#ffe066}
+#bb{position:absolute;right:30px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 112px);width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f87171,#b91c1c);border:3px solid #fff;box-shadow:0 5px 0 #7f1d1d;color:#fff;font-size:8px;pointer-events:auto;cursor:pointer}
+#bb.on{transform:translateY(4px) scale(.95);box-shadow:0 1px 0 #7f1d1d}
 #bj.on{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 #14532d}
 
 /* ---------- screens ---------- */
@@ -136,6 +138,7 @@ table.hof tr.me td{color:#86efac}
   <div id="touch">
     <div class="steer" id="bl">◀</div>
     <div class="steer" id="br">▶</div>
+    <button id="bb">BRAKE</button>
     <button id="bj">JUMP<small>HOLD = SPIN</small></button>
   </div>
 
@@ -164,6 +167,7 @@ table.hof tr.me td{color:#86efac}
       <div class="cane"></div>
       <div class="help">
         <div>◀ ▶ <span>STEER</span>: the arrow buttons, or tap the left or right side of the screen. Keys: ← → or A D.</div>
+        <div>🔴 <span>BRAKE</span>: hold it (or both arrows together) to snowplough, tips together and tails out, and slow right down. Key: ↓ or S. Turning across the slope slows you too.</div>
         <div>🟢 <span>JUMP</span>: hop anywhere. Hit a ramp for big air, then <span>HOLD JUMP</span> to spin. Let go in time to land straight!</div>
         <div>🍭 <span>GATES</span>: go between the candy canes for −0.5s. Miss one: +2s. Gates in a row build a combo.</div>
         <div>🎁 <span>PRESENTS</span>: grab them. Some float above the ramps, so jump for those.</div>
@@ -268,7 +272,8 @@ const CHARACTERS = [
 
 const TIPS = [
   'TIP: HOLD JUMP IN THE AIR TO SPIN. LET GO BEFORE YOU LAND!',
-  'TIP: SKIING STRAIGHT DOWN IS FASTEST. TURNING SLOWS YOU.',
+  'TIP: SKIING STRAIGHT DOWN IS FASTEST. TURN ACROSS THE SLOPE TO SLOW DOWN.',
+  'TIP: TOO FAST? HOLD BRAKE TO SNOWPLOUGH. PIZZA, NOT CHIPS!',
   'TIP: KRAMPUS CAN\'T TURN. LEAD HIM INTO A TREE!',
   'TIP: GATES IN A ROW BUILD A COMBO. DON\'T MISS ONE!',
   'TIP: A CLEAN SPIN LANDING GIVES YOU A SPEED BOOST.',
@@ -455,6 +460,7 @@ class Sound {
       case 'pudding': [523, 659, 784, 1046, 1318].forEach((fr, i) => this.tone('square', fr, t + i * 0.04, 0.15, 0.05)); this.hiss(t, 0.5, 0.06, 3000, 0.5); break;
       case 'stunt': [523, 659, 784, 1046].forEach((fr, i) => this.tone('square', fr, t + i * 0.06, 0.12, 0.07)); break;
       case 'gate': this.tone('triangle', 1318.5, t, 0.12, 0.12); this.tone('triangle', 1760, t + 0.07, 0.2, 0.12); break;
+      case 'scrape': this.hiss(t, 0.16, 0.07, 2600, 0.8); break;
       case 'miss': this.tone('sawtooth', 190, t, 0.28, 0.1, 100); break;
       case 'crash': this.hiss(t, 0.45, 0.3, 900, 0.6, 'lowpass'); this.tone('sawtooth', 150, t, 0.4, 0.15, 40); break;
       case 'poof': this.hiss(t, 0.4, 0.3, 1400, 0.5, 'lowpass'); this.tone('sine', 300, t, 0.25, 0.12, 80); break;
@@ -567,7 +573,13 @@ const SKIER_STACKS = {
     L({2: '...KKKK...', 3: '...KKKK...'})
   ])
 };
-const GHOST_STACKS = {};
+const SKI_COL = { santa: 'B', elf: 'C', rudolph: 'Y', snowman: 'B' };
+const PLOUGH = c => L({0: `${c}........${c}`, 1: `.${c}......${c}.`, 2: `.${c}......${c}.`, 3: `..${c}....${c}..`, 4: `..${c}....${c}..`,
+  5: `..${c}....${c}..`, 6: `...${c}..${c}...`, 7: `...${c}..${c}...`, 8: `....${c}${c}....`, 9: '....WW....'});
+const PLOUGH_STACKS = {};
+for (const k in SKIER_STACKS) PLOUGH_STACKS[k] = [sliceCanvas(PLOUGH(SKI_COL[k]))].concat(SKIER_STACKS[k].slice(1));
+const GHOST_STACKS = {}, GHOST_PLOUGH = {};
+for (const k in PLOUGH_STACKS) GHOST_PLOUGH[k] = tintStack(PLOUGH_STACKS[k], '#22d3ee');
 for (const k in SKIER_STACKS) GHOST_STACKS[k] = tintStack(SKIER_STACKS[k], '#22d3ee');
 const SNOWMAN_OBSTACLE = SKIER_STACKS.snowman.slice(1); // same snowman, no skis, standing in the way
 
@@ -692,10 +704,19 @@ resize();
 // The ZX Spectrum "Professional Ski Simulator" diagonal: x is across the run, y is down it.
 const SKEW = 0.42, FORESHORTEN = 0.78;
 let camX = 0, camY = 0, shakeX = 0, shakeY = 0;
+/** Screen rotation for a sprite whose skis/front point along slope heading `a`
+    (0 = straight down the fall line). Projects the heading through the same skew as toScreen,
+    so the skis always line up with the direction of travel. */
+function screenHeading(a) {
+  const sx = Math.sin(a) - Math.cos(a) * SKEW, sy = Math.cos(a) * FORESHORTEN + Math.sin(a) * 0.18;
+  return Math.atan2(-sx, sy);
+}
+let DOWNHILL = 0; // screenHeading(0), set just below
 function toScreen(wx, wy) {
   const dx = wx - camX, dy = wy - camY;
   return { x: W * 0.5 + dx - dy * SKEW + shakeX, y: H * 0.3 + dy * FORESHORTEN + dx * 0.18 + shakeY };
 }
+DOWNHILL = screenHeading(0);
 
 // ---------------------------------------------------------------------
 // 5. STATE
@@ -706,9 +727,10 @@ let charIdx = Math.min(3, Math.max(0, +(new URLSearchParams(location.search).get
 let slope = SLOPES[slopeIdx], hero = CHARACTERS[charIdx];
 let clock = 0; // always-running animation clock
 
-const skier = { x: 0, y: 0, vx: 0, vy: 0, z: 0, vz: 0, angle: 0, spin: 0, spins: 0, spinning: false, crashed: 0, boost: 0 };
+const skier = { x: 0, y: 0, vx: 0, vy: 0, speed: 0, z: 0, vz: 0, angle: 0, spin: 0, spins: 0, spinning: false, crashed: 0, boost: 0, plough: false };
 const krampus = { active: false, x: 0, y: 0, timer: 0, nextY: 0, carrying: 0 };
-const input = { left: false, right: false, jumpPressed: false, jumpHeld: false };
+const input = { left: false, right: false, brake: false, jumpPressed: false, jumpHeld: false };
+let scrapeT = 0;
 
 let run = null;           // per-run numbers (see newRun)
 let trees = [], gates = [], ramps = [], pickups = [], snowmen = [];
@@ -791,7 +813,7 @@ function generateCourse(sl) {
 function newRun() {
   slope = SLOPES[slopeIdx]; hero = CHARACTERS[charIdx];
   const total = generateCourse(slope);
-  Object.assign(skier, { x: 0, y: 0, vx: 0, vy: 0, z: 0, vz: 0, angle: 0, spin: 0, spins: 0, spinning: false, crashed: 0, boost: 0 });
+  Object.assign(skier, { x: 0, y: 0, vx: 0, vy: 0, speed: 0, z: 0, vz: 0, angle: 0, spin: 0, spins: 0, spinning: false, crashed: 0, boost: 0, plough: false });
   run = { time: 0, adj: 0, gifts: 0, totalGifts: total, points: 0, combo: 0, bestCombo: 0, gatesPassed: 0, escapes: 0 };
   krampus.active = false; krampus.carrying = 0; krampus.nextY = slope.kFirst + Math.random() * 900;
   floaters = []; particles = []; trail = []; confetti = []; recording = []; recAcc = 0; trailAcc = 0;
@@ -799,7 +821,7 @@ function newRun() {
   setAlert(null);
   showScreen(null);
   document.getElementById('combo').style.display = 'none';
-  input.left = input.right = input.jumpHeld = input.jumpPressed = false;
+  input.left = input.right = input.brake = input.jumpHeld = input.jumpPressed = false;
   state = 'COUNTDOWN'; countdown = 3.2; lastBeep = 4;
   sound.unlock(); sound.stopMusic();
   // iOS only lets an <audio> element start inside a tap, so your own track starts now, not at GO.
@@ -842,32 +864,51 @@ function update(dt) {
   recAcc += dt;
   if (recAcc >= 0.05) {
     recAcc -= 0.05;
-    recording.push([Math.round(skier.x), Math.round(skier.y), Math.round(skier.z), +(skier.angle - skier.spin).toFixed(2)]);
+    recording.push([Math.round(skier.x), Math.round(skier.y), Math.round(skier.z), +skier.angle.toFixed(2), +skier.spin.toFixed(2), skier.plough ? 1 : 0]);
   }
 
   // --- wipeout recovery ---
   if (skier.crashed > 0) {
     skier.crashed -= dt;
-    skier.vy *= 0.92; skier.vx *= 0.92;
+    skier.speed *= Math.pow(0.2, dt);
+    skier.vx *= 0.92; skier.vy *= 0.92;
     skier.y += skier.vy * dt; skier.x += skier.vx * dt;
     skier.spin += 10 * dt;
-    if (skier.crashed <= 0) { skier.spin = 0; skier.angle = 0; skier.vy = 220; }
+    skier.plough = false;
+    if (skier.crashed <= 0) { skier.spin = 0; skier.angle = 0; skier.speed = 150; }
   } else {
-    // --- steering & speed ---
+    // --- steering ---
+    // angle is the skis' heading on the slope: 0 = straight down the fall line,
+    // +/-1.45 = almost straight across it. The skier always travels the way the skis point.
+    // Both steer buttons together = snowplough, same as the BRAKE button.
+    skier.plough = skier.z <= 0 && (input.brake || (input.left && input.right));
     const turn = 2.6 * hero.turn;
-    if (input.left) skier.angle -= turn * dt;
-    if (input.right) skier.angle += turn * dt;
-    if (!input.left && !input.right && skier.z <= 0) skier.angle *= Math.pow(0.15, dt);
-    skier.angle = Math.max(-0.95, Math.min(0.95, skier.angle));
+    if (input.left && !input.right) skier.angle -= turn * dt;
+    if (input.right && !input.left) skier.angle += turn * dt;
+    // Let go and the skis drift gently back toward the fall line (slow enough to hold a traverse).
+    if (!input.left && !input.right && skier.z <= 0) skier.angle *= Math.pow(0.55, dt);
+    skier.angle = Math.max(-1.45, Math.min(1.45, skier.angle));
 
+    // --- speed ---
+    // Gravity only pulls along the fall line, so the top speed you can reach depends on how
+    // straight down the hill your skis point: straight = flat out, across the slope = crawl.
     if (skier.boost > 0) skier.boost -= dt;
     const top = (skier.boost > 0 ? 650 : 490) * hero.speed;
-    const target = Math.max(230, top - Math.abs(skier.angle) * 140);
-    skier.vy += (target - skier.vy) * 2.4 * dt;
-    skier.vx = Math.sin(skier.angle) * skier.vy * 0.92;
+    if (skier.z <= 0) {
+      let target = top * Math.pow(Math.cos(skier.angle), 1.3);
+      if (skier.plough) target = Math.min(target, 60);           // snowplough: down to walking pace
+      const rate = target > skier.speed ? 1.8 : skier.plough ? 3.2 : 1.2; // brakes bite harder than drag
+      skier.speed += (target - skier.speed) * rate * dt;
+    }
+    skier.vx = Math.sin(skier.angle) * skier.speed;
+    skier.vy = Math.cos(skier.angle) * skier.speed;
     skier.x += skier.vx * dt; skier.y += skier.vy * dt;
 
     if (skier.z <= 0 && Math.abs(skier.angle) > 0.35 && Math.random() < 0.5) spray(skier.x, skier.y, 1, '#f8fafc');
+    if (skier.plough && skier.speed > 70) {
+      spray(skier.x, skier.y + 6, 2, '#f8fafc', 0.6);
+      scrapeT -= dt; if (scrapeT <= 0) { scrapeT = 0.14; sound.sfx('scrape'); }
+    }
     if (skier.boost > 0 && Math.random() < 0.6) spray(skier.x, skier.y - 8, 1, Math.random() < 0.5 ? '#fde047' : '#f87171', 0.5);
 
     // --- air & spins ---
@@ -1044,7 +1085,7 @@ function updateKrampus(dt) {
 }
 
 function wipeout(label, soft) {
-  skier.crashed = 1.25 * hero.recover; skier.z = 0; skier.vz = 0; skier.boost = 0;
+  skier.crashed = 1.25 * hero.recover; skier.z = 0; skier.vz = 0; skier.boost = 0; skier.plough = false;
   if (!soft) sound.sfx('crash');
   shake = 0.35; run.combo = 0; document.getElementById('combo').style.display = 'none';
   spray(skier.x, skier.y, 18);
@@ -1235,7 +1276,7 @@ function render() {
 
   for (const r of ramps) if (vis(r.y)) {
     const p = toScreen(r.x, r.y);
-    list.push({ y: p.y, d: () => drawStack(ctx, RAMP, p.x, p.y, 0, -0.35, 5.5, 4) });
+    list.push({ y: p.y, d: () => drawStack(ctx, RAMP, p.x, p.y, 0, DOWNHILL, 5.5, 4) });
   }
   for (const g of gates) if (vis(g.y)) {
     const pL = toScreen(g.xL, g.y), pR = toScreen(g.xR, g.y);
@@ -1274,17 +1315,18 @@ function render() {
     const g = ghostFrame(run ? run.time : 0);
     if (g && vis(g[1])) {
       const p = toScreen(g[0], g[1]);
-      list.push({ y: p.y, d: () => drawStack(ctx, GHOST_STACKS[hero.id], p.x, p.y, g[2], -g[3] - 0.35, 3.4, 3.2, 0.45) });
+      const gh = g.length > 4 ? screenHeading(g[3]) + g[4] : screenHeading(g[3]); // older saved ghosts have no spin column
+      list.push({ y: p.y, d: () => drawStack(ctx, (g[5] ? GHOST_PLOUGH : GHOST_STACKS)[hero.id], p.x, p.y, g[2], gh, 3.4, 3.2, 0.45) });
     }
   }
   if (krampus.active) {
     const p = toScreen(krampus.x, krampus.y), b = Math.abs(Math.sin(clock * 18)) * 8;
-    list.push({ y: p.y, d: () => drawStack(ctx, KRAMPUS, p.x, p.y, b, -0.35, 4.6, 4.2) });
+    list.push({ y: p.y, d: () => drawStack(ctx, KRAMPUS, p.x, p.y, b, DOWNHILL, 4.6, 4.2) });
     if (slope.night) glowsToDraw.push([p.x - 4, p.y - b - 30, 0, 26]);
   }
   const pp = toScreen(skier.x, skier.y);
-  const look = state === 'TITLE' ? clock * 0.8 : -skier.angle + skier.spin - 0.35;
-  list.push({ y: pp.y, d: () => drawStack(ctx, SKIER_STACKS[hero.id], pp.x, pp.y, skier.z, look, 3.5, 3.3) });
+  const look = state === 'TITLE' ? clock * 0.8 : screenHeading(skier.angle) + skier.spin;
+  list.push({ y: pp.y, d: () => drawStack(ctx, (skier.plough ? PLOUGH_STACKS : SKIER_STACKS)[hero.id], pp.x, pp.y, skier.z, look, 3.5, 3.3) });
 
   list.sort((a, b) => a.y - b.y);
   for (const it of list) it.d();
@@ -1445,6 +1487,7 @@ function hold(el, down, up) {
 }
 hold(document.getElementById('bl'), () => input.left = true, () => input.left = false);
 hold(document.getElementById('br'), () => input.right = true, () => input.right = false);
+hold(document.getElementById('bb'), () => input.brake = true, () => input.brake = false);
 hold(document.getElementById('bj'), () => { if (!input.jumpHeld) input.jumpPressed = true; input.jumpHeld = true; }, () => input.jumpHeld = false);
 
 // Tap anywhere on the left or right half of the slope to steer with one thumb.
@@ -1466,6 +1509,7 @@ window.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') { if (e.code === 'Enter') saveEntry(); return; }
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
+  if (e.code === 'ArrowDown' || e.code === 'KeyS') input.brake = true;
   if (JUMP_KEYS.includes(e.code)) { e.preventDefault(); if (!input.jumpHeld) input.jumpPressed = true; input.jumpHeld = true; }
   if (e.code === 'KeyP' || e.code === 'Escape') { if (state === 'PAUSED') resume(); else pause(); }
   if (e.code === 'Enter' && (state === 'TITLE' || state === 'END')) newRun();
@@ -1473,6 +1517,7 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
+  if (e.code === 'ArrowDown' || e.code === 'KeyS') input.brake = false;
   if (JUMP_KEYS.includes(e.code)) input.jumpHeld = false;
 });
 // Unlock audio on the very first tap anywhere (touchend/click count as gestures on iOS; touchstart does not).

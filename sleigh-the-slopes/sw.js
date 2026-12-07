@@ -1,7 +1,7 @@
 // Sleigh the Slopes: keeps the game playable with no signal (school ski trips, mountains).
 // Pages: network first, so updates arrive when there is signal; cached copy when there isn't.
 // Everything else: cache first. Bump VERSION after changing any file below.
-const VERSION = 'sts-v1';
+const VERSION = 'sts-v2';
 const FILES = ['./', './index.html', './fonts/PressStart2P.woff2', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
