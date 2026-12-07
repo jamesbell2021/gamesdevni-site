@@ -18,7 +18,7 @@
 :root{
   --sea:#0e5461; --sea2:#3a8f9a; --deep:#06262d; --panel:#0b3a43; --foam:#bfe6e6;
   --sand:#e8d8b0; --dim:#a9cfd0; --gold:#ffd23f; --hull:#6b4428; --hull2:#3d2618;
-  --sail:#d2b98f; --red:#e23b3b; --blue:#4a8cff; --kraken:#c4506a; --kraken2:#8e2a4a;
+  --sail:#d2b98f; --red:#e23b3b; --blue:#4a8cff; --kraken:#c4506a; --kraken2:#8e2a4a; --ghost:#8dffb4; --scorch:#ffa84a;
 }
 *{box-sizing:border-box}
 html{background:var(--deep)}
@@ -77,6 +77,10 @@ h2.sec{font-family:Dot,monospace;font-weight:normal;font-size:clamp(22px,2.8vw,2
 .mode{background:var(--panel);border:3px solid #155563;box-shadow:6px 6px 0 #000;display:flex;flex-direction:column}
 .mode img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:3px solid #155563}
 .mode div{padding:16px 18px 18px}
+.mode.ghost h3{color:var(--ghost)}
+.mode.scorch h3{color:var(--scorch)}
+.rule.g{border-left-color:var(--ghost)}
+.rule.s{border-left-color:var(--scorch)}
 .mode h3{font-family:Dot,monospace;font-weight:normal;font-size:26px;margin:0 0 6px;color:var(--gold);line-height:1.1}
 .mode p{margin:0;color:var(--dim);font-size:21px}
 .mode.teams{border-color:#5a3a7a}
@@ -84,6 +88,10 @@ h2.sec{font-family:Dot,monospace;font-weight:normal;font-size:clamp(22px,2.8vw,2
 .mode.kraken{border-color:var(--kraken);background:linear-gradient(160deg,#3a1022,var(--panel) 70%)}
 .mode.kraken img{border-color:var(--kraken)}
 .mode.kraken h3{color:#ff9ab0}
+.mode.ghost{border-color:#3f8a62;background:linear-gradient(160deg,#0f3324,var(--panel) 70%)}
+.mode.ghost img{border-color:#3f8a62}
+.mode.scorch{border-color:#c06a1e;background:linear-gradient(160deg,#3a1e08,var(--panel) 70%)}
+.mode.scorch img{border-color:#c06a1e}
 .earn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 26px;margin:0;padding:0;list-style:none}
 .earn li{padding-left:30px;position:relative}
 .earn li::before{content:"";position:absolute;left:0;top:.38em;width:16px;height:16px;background:var(--gold);border-radius:50%;box-shadow:inset -3px -3px 0 #c79a20,2px 2px 0 #000}
@@ -128,12 +136,14 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
   <header class="hero">
     <p class="kicker">Silly stuff · for the classroom LAN</p>
     <h1>Nasty Floaters</h1>
-    <p class="strap">A retro pirate battle for the whole class. Sail cargo from port to port to get rich, or forget all that and <strong>sink your mates</strong> for their gold. Then team up and take on the Kraken.</p>
+    <p class="strap">A retro pirate battle for the whole class. Sail cargo from port to port to get rich, or forget all that and <strong>sink your mates</strong> for their gold. Then team up and take on the Kraken, a ghost galleon or a fire-breathing monster.</p>
     <ul class="facts" aria-label="At a glance">
       <li>Free</li>
       <li>Up to 20 pirates</li>
-      <li>Battle the Kraken</li>
+      <li>3 boss battles</li>
       <li>Team Battle</li>
+      <li>Festive mode</li>
+      <li>Controller rumble</li>
       <li>Bots fill empty ships</li>
       <li>Projector view</li>
       <li>Windows and Linux</li>
@@ -146,15 +156,15 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
     <span class="x" aria-hidden="true">X</span>
     <h2>Dig it up <b>· it's free</b></h2>
     <p>One program, nothing to install: unzip it and double-click. Every PC in the room needs the same version (it's shown in the corner of the title screen).</p>
-    <p class="updated"><strong>Updated 7 December, version 1.1:</strong> proper streets and grass in the port towns, and a borderless fullscreen mode for the big screen (press <kbd>F11</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd>, or use the Screen button on the menu; it remembers your choice). Got 1.0? Download it again.</p>
+    <p class="updated"><strong>Updated 7 December, version 1.2:</strong> two new boss battles, <em>the Mary Celeste</em> and <em>the Scorchasaur</em>. Festive mode brings snow, Christmas trees, Santa hats and a festive tune until 6 January. Gamepads now rumble, and the cannons are much louder. Every PC needs 1.2 to play together, so download it again.</p>
     <div class="dl">
-      <a class="btn" href="downloads/NastyFloaters_Windows.zip?v=2" download><b>Windows</b><small>64-bit · zip · 36 MB</small></a>
-      <a class="btn" href="downloads/NastyFloaters_Linux.tar.gz?v=2" download><b>Linux</b><small>64-bit · tar.gz · 30 MB</small></a>
+      <a class="btn" href="downloads/NastyFloaters_Windows.zip?v=3" download><b>Windows</b><small>64-bit · zip · 37 MB</small></a>
+      <a class="btn" href="downloads/NastyFloaters_Linux.tar.gz?v=3" download><b>Linux</b><small>64-bit · tar.gz · 32 MB</small></a>
     </div>
   </div>
 
   <section aria-labelledby="h-modes">
-    <h2 class="sec" id="h-modes">Three ways to play</h2>
+    <h2 class="sec" id="h-modes">Five ways to play</h2>
     <div class="modes">
       <div class="mode">
         <img src="img/projector.jpg" width="1600" height="900" loading="lazy" alt="A wide view of the sea with islands, both ports and a dozen ships, as shown on the projector">
@@ -175,6 +185,20 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
         <div>
           <h3>Battle the Kraken</h3>
           <p>One giant sea monster against everyone. The computer plays it, or the host can make one random student the Kraken. Sink it before the fleet runs out of ships!</p>
+        </div>
+      </div>
+      <div class="mode ghost">
+        <img src="img/celeste.jpg" width="1600" height="900" loading="lazy" alt="A huge grey-green ghost galleon with tattered sails and glowing green gun ports, a rowing boat of skeletons heading away from it, and a green boss health bar at the top">
+        <div>
+          <h3>Battle the Mary Celeste</h3>
+          <p>A huge death galleon with an undead crew. It fires seven guns from both sides at once, sends boats full of skeletons after you, and can turn into a phantom that sails straight through islands.</p>
+        </div>
+      </div>
+      <div class="mode scorch">
+        <img src="img/scorchasaur.jpg" width="1600" height="900" loading="lazy" alt="A big green horned sea monster with glowing orange plates down its back wading through the sea, with pirate ships nearby and an orange boss health bar at the top">
+        <div>
+          <h3>Battle the Scorchasaur</h3>
+          <p>A fire-breathing sea monster. Stay out of the flames in front of it, watch out for its stomp and its charge, and don't hide behind an island, because it walks right over them.</p>
         </div>
       </div>
     </div>
@@ -210,8 +234,8 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
         <tbody>
           <tr><td>Raise / lower sail</td><td><kbd>W</kbd> <kbd>S</kbd></td><td><kbd>A</kbd> <kbd>B</kbd></td></tr>
           <tr><td>Steer</td><td><kbd>A</kbd> <kbd>D</kbd></td><td>Left stick</td></tr>
-          <tr><td>Fire left guns</td><td><kbd>Q</kbd> or left click</td><td><kbd>LB</kbd></td></tr>
-          <tr><td>Fire right guns</td><td><kbd>E</kbd> or right click</td><td><kbd>RB</kbd></td></tr>
+          <tr><td>Fire left guns</td><td><kbd>Q</kbd> or left click</td><td><kbd>LB</kbd> or <kbd>LT</kbd></td></tr>
+          <tr><td>Fire right guns</td><td><kbd>E</kbd> or right click</td><td><kbd>RB</kbd> or <kbd>RT</kbd></td></tr>
           <tr><td>Drop a powder keg</td><td><kbd>Space</kbd></td><td><kbd>X</kbd></td></tr>
           <tr><td>Buy upgrades (docked)</td><td><kbd>1</kbd>&ndash;<kbd>4</kbd> or click</td><td>&nbsp;</td></tr>
           <tr><td>Scores (hold)</td><td><kbd>Tab</kbd></td><td><kbd>Back</kbd></td></tr>
@@ -222,7 +246,9 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
       <div>
         <div class="rule"><b>Ships fire sideways.</b> Like real galleons, your cannons are down the left and right sides, so turn side-on to your target before you fire.</div>
         <div class="rule k"><b style="color:#ff9ab0">If you're the Kraken:</b> <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd> to swim, <kbd>Q</kbd> slams a tentacle down on the red target ahead of you, <kbd>E</kbd> sends out a tidal wave, and <kbd>Space</kbd> dives: three seconds fast and untouchable, then you burst up underneath them.</div>
-        <p class="note"><strong>Fleet tip:</strong> when a red ring appears on the water, a tentacle is about to land there. Get out of it!</p>
+        <div class="rule g"><b style="color:#8dffb4">If you're the Mary Celeste:</b> you turn slowly and must be moving to turn. <kbd>Q</kbd> fires a broadside from both sides, <kbd>E</kbd> sends out the skeleton boats, and <kbd>Space</kbd> turns you into a phantom for three seconds.</div>
+        <div class="rule s"><b style="color:#ffa84a">If you're the Scorchasaur:</b> <kbd>Q</kbd> breathes fire, <kbd>E</kbd> stomps, and <kbd>Space</kbd> charges. You can walk over islands.</div>
+        <p class="note"><strong>Fleet tip:</strong> when a red ring appears on the water, a tentacle is about to land there. Get out of it! Gamepads rumble when you fire, get hit or something blows up nearby (switch it off on the menu).</p>
       </div>
     </div>
   </section>
@@ -231,10 +257,10 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
     <h2 class="sec" id="h-class">Running it in class</h2>
     <div class="cols">
       <ol class="steps">
-        <li><strong>Teacher's PC:</strong> choose the mode and round length, then press <em>Host on projector (watch only)</em>. The big screen follows the action (or the Kraken). <kbd>M</kbd> shows the whole map, and <kbd>F11</kbd> hides the window frame.</li>
+        <li><strong>Teacher's PC:</strong> choose the mode and round length, then press <em>Host on projector (watch only)</em>. The big screen follows the action (or the boss). <kbd>M</kbd> shows the whole map, and <kbd>F11</kbd> hides the window frame.</li>
         <li><strong>Students:</strong> type a pirate name, pick a sail colour, then double-click the game in the list. If the list stays empty, type the IP address shown on the host's screen.</li>
         <li>Everyone sails about in a <strong>warm-up</strong> with no damage. When the whole class is in, the host presses <kbd>Enter</kbd> and the countdown starts.</li>
-        <li>In warm-up the host can press <kbd>G</kbd> to change the mode, <kbd>K</kbd> to choose who plays the Kraken, <kbd>R</kbd> for the round length (5 to 15 minutes) and <kbd>+</kbd> <kbd>-</kbd> for bots.</li>
+        <li>In warm-up the host can press <kbd>G</kbd> to change the mode, <kbd>K</kbd> to choose who plays the boss, <kbd>R</kbd> for the round length (5 to 15 minutes) and <kbd>+</kbd> <kbd>-</kbd> for bots.</li>
         <li>At the end there's a podium and prizes. <kbd>Enter</kbd> goes back to warm-up for another round.</li>
       </ol>
       <div>
@@ -249,6 +275,10 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
   <section aria-labelledby="h-pics">
     <h2 class="sec" id="h-pics">From the deck</h2>
     <div class="gallery">
+      <figure>
+        <img src="img/festive.jpg" width="1600" height="900" loading="lazy" alt="Festive mode: snow falling over snow-covered islands, each with a decorated Christmas tree with a gold star, and the Kraken wearing a Santa hat">
+        <figcaption>Festive mode switches on by itself from 1 December to 6 January. Even the Kraken gets a hat. Use the Festive button on the menu to turn it on or off.</figcaption>
+      </figure>
       <figure>
         <img src="img/kraken2.jpg" width="1600" height="900" loading="lazy" alt="The whole fleet surrounding the Kraken, cannonballs flying and foam rings on the water as ships are dragged under">
         <figcaption>The whole fleet against the Kraken. It heals if you leave it alone, so keep firing.</figcaption>
@@ -266,7 +296,7 @@ footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;colo
 
   <section aria-labelledby="h-made">
     <h2 class="sec" id="h-made">Made in County Down</h2>
-    <p class="note" style="margin-top:0">Made by 3BL in Godot for our games design students to play together. Every ship, island and kraken is a stack of pixel slices built in code, which gives that chunky 3D look from above, and the sound effects and sea shanty are made in code too. The menu music is <em>Legends of Iron and Gold</em>.</p>
+    <p class="note" style="margin-top:0">Made by 3BL in Godot for our games design students to play together. Every ship, island and monster is a stack of pixel slices built in code, which gives that chunky 3D look from above. The sound effects, the sea shanty and the festive <em>Deck the Halls</em> are made in code too. The menu music is <em>Legends of Iron and Gold</em>.</p>
   </section>
 </main>
 
