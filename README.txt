@@ -207,6 +207,19 @@ the section and point it at the new folder.
               script, and the tunes are the SONGS tables). thumb.jpg is the card picture,
               share.jpg the link preview.
 
+  silly/nasty-floaters/  Nasty Floaters (added 7 December 2026): a 20-player LAN pirate
+              battle made for the games class (Godot 4.3, from the Animation- repo, folder
+              nasty-floaters/). Unlike the others it doesn't play in the browser: the page
+              is a download page in the voxel-joust style, so its card is first in the
+              section and its button says Download. downloads/ holds
+              NastyFloaters_Windows.zip and NastyFloaters_Linux.tar.gz (each a single
+              program plus HOW_TO_PLAY.txt; built by that repo's GitHub workflow, artifacts
+              nasty-floaters-windows / -linux). To update: copy the new builds over them and
+              bump the ?v= number on both download links so browsers fetch the new one.
+              img/ holds the screenshots, thumb.jpg the card picture. Fonts: DotGothic16
+              (the game's font, cut down to Latin letters as a woff) and VT323; licence in
+              fonts/OFL.txt.
+
   daddys-tales/  Daddy's Tales (added 12 November 2026): James's 24 bedtime
               stories for Aaron and Connor as a page-turning pop-up book. One
               self-contained page (index.html, about 0.5 MB); thumb.jpg is the

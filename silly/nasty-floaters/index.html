@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nasty Floaters · a 20-pirate LAN battle from 3BL</title>
+<meta name="description" content="A free retro pirate battle for up to 20 players on one network. Trade cargo between the ports, sink your mates, team up Red against Blue, or take on the Kraken together. Windows and Linux.">
+<meta property="og:title" content="Nasty Floaters · a 20-pirate LAN battle">
+<meta property="og:description" content="Trade, plunder, team battles and a giant Kraken. Up to 20 pirates on one network. Free for Windows and Linux.">
+<meta property="og:image" content="https://gamesdevni.site/silly/nasty-floaters/img/kraken.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='7' y='1' width='1' height='10' fill='%234a2e1c'/%3E%3Crect x='3' y='2' width='4' height='7' fill='%23d2b98f'/%3E%3Crect x='8' y='3' width='4' height='6' fill='%23d2b98f'/%3E%3Crect x='8' y='1' width='3' height='1' fill='%23e23b3b'/%3E%3Crect x='1' y='10' width='14' height='2' fill='%236b4428'/%3E%3Crect x='2' y='12' width='12' height='1' fill='%233d2618'/%3E%3Crect x='0' y='14' width='16' height='2' fill='%233a8f9a'/%3E%3C/svg%3E">
+<style>
+/* Nasty Floaters download page. Fonts (SIL Open Font Licence, see fonts/OFL.txt):
+   DotGothic16 (the game's own font, cut down to Latin letters) and VT323 (copied from
+   voxel-joust/). Colours match the game: teal sea, brown hulls, tan sails, gold coins. */
+@font-face{font-family:Dot;src:url(fonts/DotGothic16.woff) format('woff');font-display:swap}
+@font-face{font-family:Term;src:url(fonts/VT323.woff) format('woff');font-display:swap}
+:root{
+  --sea:#0e5461; --sea2:#3a8f9a; --deep:#06262d; --panel:#0b3a43; --foam:#bfe6e6;
+  --sand:#e8d8b0; --dim:#a9cfd0; --gold:#ffd23f; --hull:#6b4428; --hull2:#3d2618;
+  --sail:#d2b98f; --red:#e23b3b; --blue:#4a8cff; --kraken:#c4506a; --kraken2:#8e2a4a;
+}
+*{box-sizing:border-box}
+html{background:var(--deep)}
+body{margin:0;color:var(--sand);font-family:Term,ui-monospace,monospace;font-size:23px;line-height:1.35;
+  background:var(--deep) linear-gradient(180deg,#06262d 0,#0b3d47 50%,#0e5461 100%) fixed}
+/* Little wave dashes drifting across the sea, drawn in CSS; still for reduced motion */
+body::before{content:"";position:fixed;inset:0 -50% 0 0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    radial-gradient(ellipse 7px 1px at 50% 50%,var(--foam) 98%,transparent) 0 0/110px 64px,
+    radial-gradient(ellipse 5px 1px at 50% 50%,var(--sea2) 98%,transparent) 55px 32px/110px 64px;
+  animation:drift 30s linear infinite}
+@keyframes drift{to{transform:translateX(-110px)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+main,nav,footer{position:relative;z-index:1}
+a{color:var(--gold)}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-size:20px}
+nav a{text-decoration:none;color:var(--dim)}
+nav a:hover{color:var(--gold)}
+nav span{font-family:Dot,monospace;font-size:14px;color:var(--dim)}
+
+/* ---- Hero ---- */
+.hero{margin:10px 0 40px}
+.kicker{font-family:Dot,monospace;font-size:15px;color:var(--foam);margin:0 0 10px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:Dot,monospace;font-weight:normal;font-size:clamp(54px,10.5vw,118px);line-height:.95;margin:0;color:var(--gold);
+  text-shadow:4px 0 0 var(--hull2),-4px 0 0 var(--hull2),0 4px 0 var(--hull2),0 -4px 0 var(--hull2),8px 8px 0 #000}
+.strap{font-size:clamp(25px,3vw,31px);line-height:1.2;margin:18px 0 0;max-width:42ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px;padding:0;list-style:none}
+.facts li{font-family:Dot,monospace;font-size:14px;padding:6px 10px;background:var(--panel);color:var(--sand);border:2px solid #155563}
+.facts li:nth-child(4n+1){background:var(--hull);border-color:var(--hull)}
+.facts li:nth-child(4n+2){background:var(--red);border-color:var(--red)}
+.facts li:nth-child(4n+3){background:var(--kraken2);border-color:var(--kraken2)}
+.shot{border:5px solid var(--sand);box-shadow:14px 14px 0 #000;aspect-ratio:16/9;object-fit:cover;width:100%}
+
+/* ---- The download "treasure map" panel ---- */
+.loot{position:relative;background:var(--sail);color:var(--hull2);padding:28px 30px 26px;margin:0 0 54px;box-shadow:10px 10px 0 #000;
+  border:4px dashed var(--hull)}
+.loot h2{font-family:Dot,monospace;font-weight:normal;font-size:clamp(30px,4.6vw,44px);margin:0;color:var(--red);line-height:1}
+.loot h2 b{color:var(--hull2);font-weight:normal}
+.loot p{margin:10px 0 0;color:#3d2a14}
+.dl{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.btn{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;background:var(--hull2);color:var(--sand);padding:14px 20px 12px;box-shadow:5px 5px 0 var(--gold);min-width:230px}
+.btn b{font-family:Dot,monospace;font-size:20px;font-weight:normal;color:var(--gold)}
+.btn small{font-size:19px;color:var(--sail)}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--gold)}
+.x{position:absolute;right:22px;top:14px;font-family:Dot,monospace;font-size:46px;color:var(--red);line-height:1;transform:rotate(-8deg)}
+
+/* ---- Sections ---- */
+section{margin:0 0 56px}
+h2.sec{font-family:Dot,monospace;font-weight:normal;font-size:clamp(22px,2.8vw,28px);color:var(--gold);margin:0 0 18px;
+  padding-bottom:12px;border-bottom:4px dotted var(--sea2)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.mode{background:var(--panel);border:3px solid #155563;box-shadow:6px 6px 0 #000;display:flex;flex-direction:column}
+.mode img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:3px solid #155563}
+.mode div{padding:16px 18px 18px}
+.mode h3{font-family:Dot,monospace;font-weight:normal;font-size:26px;margin:0 0 6px;color:var(--gold);line-height:1.1}
+.mode p{margin:0;color:var(--dim);font-size:21px}
+.mode.teams{border-color:#5a3a7a}
+.mode.teams h3 .r{color:#ff6a6a}.mode.teams h3 .b{color:#7aa8ff}
+.mode.kraken{border-color:var(--kraken);background:linear-gradient(160deg,#3a1022,var(--panel) 70%)}
+.mode.kraken img{border-color:var(--kraken)}
+.mode.kraken h3{color:#ff9ab0}
+.earn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 26px;margin:0;padding:0;list-style:none}
+.earn li{padding-left:30px;position:relative}
+.earn li::before{content:"";position:absolute;left:0;top:.38em;width:16px;height:16px;background:var(--gold);border-radius:50%;box-shadow:inset -3px -3px 0 #c79a20,2px 2px 0 #000}
+.earn b{color:var(--sand)}
+.crates{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:20px;color:var(--dim)}
+.crates i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-1px;box-shadow:2px 2px 0 #000}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:21px}
+th,td{text-align:left;padding:7px 10px;border-bottom:2px solid #155563;vertical-align:top}
+th{font-family:Dot,monospace;font-weight:normal;font-size:16px;color:var(--gold)}
+caption{font-family:Dot,monospace;text-align:left;font-size:18px;color:var(--foam);padding:0 0 8px}
+kbd{font-family:Dot,monospace;font-size:14px;background:var(--sand);color:var(--deep);padding:2px 6px;box-shadow:2px 2px 0 #000;white-space:nowrap}
+.rule{background:var(--panel);border-left:6px solid var(--gold);padding:14px 18px;margin:0 0 14px}
+.rule.k{border-left-color:var(--kraken)}
+.rule b{color:var(--gold)}
+ol.steps,ul.plain{margin:0;padding-left:1.2em}
+ol.steps li,ul.plain li{margin:0 0 10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.gallery figure{margin:0}
+.gallery img{border:4px solid var(--sand);box-shadow:8px 8px 0 #000;aspect-ratio:16/9;object-fit:cover;width:100%}
+.gallery figcaption{font-size:20px;color:var(--dim);margin-top:10px}
+.note{font-size:20px;color:var(--dim)}
+.note strong{color:var(--sand)}
+code{font-family:Dot,monospace;font-size:14px;background:#000;color:var(--sand);padding:2px 6px;white-space:nowrap}
+footer{padding:30px 0 50px;border-top:4px dotted var(--sea2);font-size:20px;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){
+  body{font-size:21px}
+  .cols{grid-template-columns:1fr}
+  .loot{padding:24px 18px 22px}
+  .btn{min-width:0;flex:1 1 100%}
+  .x{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a href="../../#silly">&larr; Back to 3BL</a>
+  <span>Silly stuff</span>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="kicker">Silly stuff · for the classroom LAN</p>
+    <h1>Nasty Floaters</h1>
+    <p class="strap">A retro pirate battle for the whole class. Sail cargo from port to port to get rich, or forget all that and <strong>sink your mates</strong> for their gold. Then team up and take on the Kraken.</p>
+    <ul class="facts" aria-label="At a glance">
+      <li>Free</li>
+      <li>Up to 20 pirates</li>
+      <li>Battle the Kraken</li>
+      <li>Team Battle</li>
+      <li>Bots fill empty ships</li>
+      <li>Projector view</li>
+      <li>Windows and Linux</li>
+      <li>No install</li>
+    </ul>
+    <img class="shot" src="img/combat.jpg" width="1600" height="900" alt="Chunky pixel-art sailing ships with tan sails trading cannon fire on a teal sea, each with a name and health bar above it, with the gold, hull and reload panel in the top corner and a minimap in the bottom corner">
+  </header>
+
+  <div class="loot" id="download">
+    <span class="x" aria-hidden="true">X</span>
+    <h2>Dig it up <b>· it's free</b></h2>
+    <p>One program, nothing to install: unzip it and double-click. Every PC in the room needs the same version.</p>
+    <div class="dl">
+      <a class="btn" href="downloads/NastyFloaters_Windows.zip?v=1" download><b>Windows</b><small>64-bit · zip · 36 MB</small></a>
+      <a class="btn" href="downloads/NastyFloaters_Linux.tar.gz?v=1" download><b>Linux</b><small>64-bit · tar.gz · 30 MB</small></a>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-modes">
+    <h2 class="sec" id="h-modes">Three ways to play</h2>
+    <div class="modes">
+      <div class="mode">
+        <img src="img/projector.jpg" width="1600" height="900" loading="lazy" alt="A wide view of the sea with islands, both ports and a dozen ships, as shown on the projector">
+        <div>
+          <h3>Plunder</h3>
+          <p>Every pirate for themselves. Trade, fight and scavenge, and when the timer runs out the pirate worth the most wins. Then there's a podium and awards like <em>Scourge of the Seas</em> and <em>Fish Food</em>.</p>
+        </div>
+      </div>
+      <div class="mode teams">
+        <img src="img/teams.jpg" width="1600" height="900" loading="lazy" alt="Ships with red and blue sails and matching coloured rings on the water, with a red and a blue score box at the top of the screen">
+        <div>
+          <h3><span class="r">Red</span> vs <span class="b">Blue</span></h3>
+          <p>The Red Raiders against the Blue Barnacles. Teams are shuffled and evened out every round, sails turn red or blue, and there's no friendly fire: your mates' cannonballs sail straight past you. Most sinks wins.</p>
+        </div>
+      </div>
+      <div class="mode kraken">
+        <img src="img/kraken.jpg" width="1600" height="900" loading="lazy" alt="A giant pink-red octopus with eight writhing tentacles in the sea beside an island, a red target ring where a tentacle is about to land, and a long boss health bar at the top">
+        <div>
+          <h3>Battle the Kraken</h3>
+          <p>One giant sea monster against everyone. The computer plays it, or the host can make one random student the Kraken. Sink it before the fleet runs out of ships!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rich">
+    <h2 class="sec" id="h-rich">How to get rich</h2>
+    <ul class="earn">
+      <li><b>Trade.</b> Slow down inside a port's ring to dock and load cargo. Sail it to the <em>other</em> port for 120 gold, and more for every run in a row without sinking. But a full hold is slow, and everyone can see the crates on your deck.</li>
+      <li><b>Plunder.</b> Sink a ship for 60 gold plus its bounty. Sunk ships spill their gold, their cargo and sometimes a powerup.</li>
+      <li><b>Scavenge.</b> Crates bob around mid-sea. Scoop them up before somebody else does.</li>
+      <li><b>Spend it.</b> Every port has a shipwright: bigger hull, more cannons, faster reload, faster sails.</li>
+      <li><b>Hunt the leader.</b> The richest pirate, and anyone on a winning streak, gets a bounty and a skull on the map.</li>
+      <li><b>Mind the nasty floaters.</b> Powder kegs with a red fuse drift about. Touch one or shoot one and it goes up, and they chain-react.</li>
+    </ul>
+    <ul class="crates" aria-label="What the crates do">
+      <li><i style="background:#5fd35f"></i>Repair</li>
+      <li><i style="background:#ff9a2e"></i>Double shot</li>
+      <li><i style="background:#ff4b2b"></i>Fire shot</li>
+      <li><i style="background:#e8f6ff"></i>Fair wind</li>
+      <li><i style="background:#b07cff"></i>Ghost hull</li>
+      <li><i style="background:#2b2b2b"></i>Powder kegs</li>
+      <li><i style="background:#ffd23f"></i>Gold</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-keys">
+    <h2 class="sec" id="h-keys">Controls</h2>
+    <div class="cols">
+      <table>
+        <caption>Your ship</caption>
+        <thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
+        <tbody>
+          <tr><td>Raise / lower sail</td><td><kbd>W</kbd> <kbd>S</kbd></td><td><kbd>A</kbd> <kbd>B</kbd></td></tr>
+          <tr><td>Steer</td><td><kbd>A</kbd> <kbd>D</kbd></td><td>Left stick</td></tr>
+          <tr><td>Fire left guns</td><td><kbd>Q</kbd> or left click</td><td><kbd>LB</kbd></td></tr>
+          <tr><td>Fire right guns</td><td><kbd>E</kbd> or right click</td><td><kbd>RB</kbd></td></tr>
+          <tr><td>Drop a powder keg</td><td><kbd>Space</kbd></td><td><kbd>X</kbd></td></tr>
+          <tr><td>Buy upgrades (docked)</td><td><kbd>1</kbd>&ndash;<kbd>4</kbd> or click</td><td>&nbsp;</td></tr>
+          <tr><td>Scores (hold)</td><td><kbd>Tab</kbd></td><td><kbd>Back</kbd></td></tr>
+          <tr><td>Music on / off</td><td><kbd>N</kbd></td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <div class="rule"><b>Ships fire sideways.</b> Like real galleons, your cannons are down the left and right sides, so turn side-on to your target before you fire.</div>
+        <div class="rule k"><b style="color:#ff9ab0">If you're the Kraken:</b> <kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd> to swim, <kbd>Q</kbd> slams a tentacle down on the red target ahead of you, <kbd>E</kbd> sends out a tidal wave, and <kbd>Space</kbd> dives: three seconds fast and untouchable, then you burst up underneath them.</div>
+        <p class="note"><strong>Fleet tip:</strong> when a red ring appears on the water, a tentacle is about to land there. Get out of it!</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-class">
+    <h2 class="sec" id="h-class">Running it in class</h2>
+    <div class="cols">
+      <ol class="steps">
+        <li><strong>Teacher's PC:</strong> choose the mode and round length, then press <em>Host on projector (watch only)</em>. The big screen follows the action (or the Kraken). <kbd>M</kbd> shows the whole map.</li>
+        <li><strong>Students:</strong> type a pirate name, pick a sail colour, then double-click the game in the list. If the list stays empty, type the IP address shown on the host's screen.</li>
+        <li>Everyone sails about in a <strong>warm-up</strong> with no damage. When the whole class is in, the host presses <kbd>Enter</kbd> and the countdown starts.</li>
+        <li>In warm-up the host can press <kbd>G</kbd> to change the mode, <kbd>K</kbd> to choose who plays the Kraken, <kbd>R</kbd> for the round length (5 to 15 minutes) and <kbd>+</kbd> <kbd>-</kbd> for bots.</li>
+        <li>At the end there's a podium and prizes. <kbd>Enter</kbd> goes back to warm-up for another round.</li>
+      </ol>
+      <div>
+        <p class="note" style="margin-top:0"><strong>If Windows warns you:</strong> we're a small studio and the program isn't signed, so Windows may say it "protected your PC". Click <em>More info</em>, then <em>Run anyway</em>. When it asks about the firewall, allow it on private networks or nobody will find your game.</p>
+        <p class="note"><strong>On Linux:</strong> extract the file, then run <code>chmod +x NastyFloaters.x86_64</code>, or tick "Allow executing as program" in its Properties.</p>
+        <p class="note"><strong>Can't see each other?</strong> Some college and public networks block computers from finding one another. Type the host's IP under Join, and if that fails too, ask IT to allow UDP ports 47480 and 47481 between the room's PCs.</p>
+        <p class="note"><strong>Small group?</strong> Bots fill the empty ships, and a real player joining always bumps a bot. You can play on your own against 19 bots too.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pics">
+    <h2 class="sec" id="h-pics">From the deck</h2>
+    <div class="gallery">
+      <figure>
+        <img src="img/kraken2.jpg" width="1600" height="900" loading="lazy" alt="The whole fleet surrounding the Kraken, cannonballs flying and foam rings on the water as ships are dragged under">
+        <figcaption>The whole fleet against the Kraken. It heals if you leave it alone, so keep firing.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/podium.jpg" width="1600" height="900" loading="lazy" alt="The end-of-round results: gold, silver and bronze podium blocks with the winners' names and gold, and awards listed underneath">
+        <figcaption>Every round ends with a podium and prizes.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/menu.jpg" width="1600" height="900" loading="lazy" alt="The title screen: a big gold Nasty Floaters title, a name box, twenty sail colours, host options with a mode picker, and a list of games on the network">
+        <figcaption>Pick a name and a sail colour, and the host's game shows up by itself.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-made">
+    <h2 class="sec" id="h-made">Made in County Down</h2>
+    <p class="note" style="margin-top:0">Made by 3BL in Godot for our games design students to play together. Every ship, island and kraken is a stack of pixel slices built in code, which gives that chunky 3D look from above, and the sound effects and sea shanty are made in code too. The menu music is <em>Legends of Iron and Gold</em>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>&copy; 3BL_Indie · <a href="../../">gamesdevni.site</a></span>
+  <span>Fair winds, pirates</span>
+</footer>
+</body>
+</html>
