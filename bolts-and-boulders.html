@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Its own page so that Google finds the game for castle siege, catapult and destructible-castle searches (James, 8 December 2026).
+     Words from boltsandboulders/STORE_DESCRIPTION.md. -->
+<title>Bolts &amp; Boulders: a castle siege game - smash voxel castles with a catapult, then storm the gate | 3BL_Indie</title>
+<meta name="description" content="Bolts &amp; Boulders is a castle siege game with destructible voxel castles: aim the catapult, smash the walls brick by brick, then storm the gate. Build your own castle in the Castle Designer. Out now on the Microsoft Store, with a free demo on itch.io.">
+<link rel="canonical" href="https://gamesdevni.site/bolts-and-boulders.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bolts &amp; Boulders: a castle siege game with destructible voxel castles">
+<meta property="og:description" content="Bolts &amp; Boulders is a castle siege game with destructible voxel castles: aim the catapult, smash the walls brick by brick, then storm the gate. Build your own castle in the Castle Designer. Out now on the Microsoft Store, with a free demo on itch.io.">
+<meta property="og:url" content="https://gamesdevni.site/bolts-and-boulders.html">
+<meta property="og:image" content="https://gamesdevni.site/screenshots/bb_ember_duke_fire_pot.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gamesdevni.site/screenshots/bb_ember_duke_fire_pot.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 11'%3E%3Cg fill='%23FF8C2B'%3E%3Crect x='1' y='2' width='3' height='2'/%3E%3Crect x='0' y='4' width='5' height='2'/%3E%3Crect x='1' y='6' width='3' height='2'/%3E%3Crect x='1' y='8' width='1' height='2'/%3E%3Crect x='3' y='8' width='1' height='2'/%3E%3Crect x='0' y='10' width='2' height='1'/%3E%3Crect x='3' y='10' width='2' height='1'/%3E%3Crect x='9' y='0' width='3' height='2'/%3E%3Crect x='7' y='2' width='7' height='4'/%3E%3Crect x='8' y='6' width='5' height='1'/%3E%3Crect x='8' y='7' width='2' height='3'/%3E%3Crect x='11' y='7' width='2' height='3'/%3E%3Crect x='7' y='10' width='3' height='1'/%3E%3Crect x='11' y='10' width='3' height='1'/%3E%3Crect x='17' y='2' width='3' height='2'/%3E%3Crect x='16' y='4' width='5' height='2'/%3E%3Crect x='17' y='6' width='3' height='2'/%3E%3Crect x='17' y='8' width='1' height='2'/%3E%3Crect x='19' y='8' width='1' height='2'/%3E%3Crect x='16' y='10' width='2' height='1'/%3E%3Crect x='19' y='10' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Bolts & Boulders",
+  "alternateName": "Bolts and Boulders",
+  "description": "Bolts & Boulders is a castle siege game with destructible voxel castles: aim the catapult, smash the walls brick by brick, then storm the gate. Build your own castle in the Castle Designer. Out now on the Microsoft Store, with a free demo on itch.io.",
+  "url": "https://gamesdevni.site/bolts-and-boulders.html",
+  "image": ["https://gamesdevni.site/screenshots/bb_ember_duke_fire_pot.jpg", "https://gamesdevni.site/screenshots/bb_siege_ladders.jpg", "https://gamesdevni.site/screenshots/bb_castle_designer.jpg"],
+  "genre": ["Strategy", "Artillery", "Siege", "Turn-based"],
+  "gamePlatform": "PC",
+  "operatingSystem": "Windows",
+  "playMode": ["SinglePlayer", "MultiPlayer"],
+  "author": {"@type": "Organization", "name": "3BL_Indie", "url": "https://gamesdevni.site/"},
+  "publisher": {"@type": "Organization", "name": "3BL_Indie", "url": "https://gamesdevni.site/"},
+  "trailer": {"@type": "VideoObject", "name": "Bolts & Boulders trailer", "description": "27-second trailer.", "thumbnailUrl": "https://gamesdevni.site/video/bolts_and_boulders_poster.jpg", "contentUrl": "https://gamesdevni.site/video/bolts_and_boulders_trailer.mp4", "uploadDate": "2026-11-08"},
+  "sameAs": ["https://apps.microsoft.com/detail/9p27lsgjpq8p", "https://gamesdevnisite.itch.io/bolts-and-boulders"]
+}
+</script>
+
+<link rel="stylesheet" href="site.css?v=20261127a">
+<style>
+.bb-page { padding-top: 120px; --bb: #FFB13B; background: linear-gradient(180deg, rgba(255,177,59,.07), transparent 50%), var(--bg); }
+.bb-page h1 { margin: 0 0 6px; font-size: clamp(34px, 6vw, 60px); }
+.bb-page h1 .hl { color: var(--bb); }
+.bb-page .sub { font-size: 1.15em; margin: 8px 0 18px; }
+.bb-page h2 { margin-top: 44px; font-size: clamp(22px, 3vw, 30px); }
+.bb-page .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 18px; }
+.bb-page .shots figure { margin: 0; }
+.bb-page .shots img { width: 100%; height: auto; display: block; border-radius: 4px; }
+.bb-page .shots figcaption { font-size: 0.9em; margin-top: 4px; opacity: 0.85; }
+.bb-page .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+.bb-page .video-frame video { width: 100%; display: block; }
+</style>
+</head>
+<body>
+
+<!-- Reusable logo parts: the three figures, and the 3BL_INDIE wordmark (the studio is 3BL_Indie
+     from 18 October 2026; another company is called 3BL). _INDIE carries its own cyan. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="figs">
+      <rect x="1" y="2" width="3" height="2"/><rect x="0" y="4" width="5" height="2"/><rect x="1" y="6" width="3" height="2"/>
+      <rect x="1" y="8" width="1" height="2"/><rect x="3" y="8" width="1" height="2"/><rect x="0" y="10" width="2" height="1"/><rect x="3" y="10" width="2" height="1"/>
+      <rect x="9" y="0" width="3" height="2"/><rect x="7" y="2" width="7" height="4"/><rect x="8" y="6" width="5" height="1"/>
+      <rect x="8" y="7" width="2" height="3"/><rect x="11" y="7" width="2" height="3"/><rect x="7" y="10" width="3" height="1"/><rect x="11" y="10" width="3" height="1"/>
+      <rect x="17" y="2" width="3" height="2"/><rect x="16" y="4" width="5" height="2"/><rect x="17" y="6" width="3" height="2"/>
+      <rect x="17" y="8" width="1" height="2"/><rect x="19" y="8" width="1" height="2"/><rect x="16" y="10" width="2" height="1"/><rect x="19" y="10" width="2" height="1"/>
+    </g>
+    <g id="letters">
+      <rect x="0" y="0" width="5" height="1"/><rect x="4" y="1" width="1" height="5"/><rect x="1" y="3" width="3" height="1"/><rect x="0" y="6" width="5" height="1"/>
+      <rect x="7" y="0" width="1" height="7"/><rect x="7" y="0" width="4" height="1"/><rect x="10" y="1" width="2" height="2"/><rect x="7" y="3" width="4" height="1"/>
+      <rect x="10" y="4" width="2" height="2"/><rect x="7" y="6" width="4" height="1"/><rect x="14" y="0" width="1" height="7"/><rect x="14" y="6" width="5" height="1"/>
+      <g fill="#1FC8DA"><rect x="21" y="6" width="4" height="1"/>
+        <rect x="27" y="0" width="3" height="1"/><rect x="28" y="1" width="1" height="5"/><rect x="27" y="6" width="3" height="1"/>
+        <rect x="32" y="0" width="1" height="7"/><rect x="36" y="0" width="1" height="7"/><rect x="33" y="1" width="1" height="2"/><rect x="34" y="3" width="1" height="1"/><rect x="35" y="4" width="1" height="2"/>
+        <rect x="39" y="0" width="1" height="7"/><rect x="39" y="0" width="4" height="1"/><rect x="42" y="1" width="2" height="5"/><rect x="39" y="6" width="4" height="1"/>
+        <rect x="46" y="0" width="3" height="1"/><rect x="47" y="1" width="1" height="5"/><rect x="46" y="6" width="3" height="1"/>
+        <rect x="51" y="0" width="1" height="7"/><rect x="51" y="0" width="5" height="1"/><rect x="51" y="3" width="4" height="1"/><rect x="51" y="6" width="5" height="1"/></g>
+    </g>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="3BL_Indie home">
+      <svg viewBox="0 0 21 11" fill="#FF8C2B" aria-hidden="true" style="height:24px"><use href="#figs"/></svg>
+      <svg viewBox="0 0 56 7" fill="#FF8C2B" aria-hidden="true" style="height:14px"><use href="#letters"/></svg>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">Menu</button>
+    <ul id="menu">
+      <li><a href="forged-in-formation.html">Forged in Formation</a></li>
+      <li><a href="defend-the-drift.html">Defend the Drift</a></li>
+      <li><a href="bolts-and-boulders.html" aria-current="page">Bolts &amp; Boulders</a></li>
+      <li><a href="index.html#games">Games</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="nav-cta" href="https://apps.microsoft.com/detail/9p27lsgjpq8p" target="_blank" rel="noopener">Get it</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ BOLTS & BOULDERS: its own page (8 December 2026) ============ -->
+<section id="top" class="bb-page">
+  <div class="wrap">
+    <p class="eyebrow">Out now on the Microsoft Store - free demo on itch.io - Windows</p>
+    <h1>Bolts <span class="hl">&amp; Boulders</span></h1>
+    <p class="sub">A castle siege game with real physics. Two castles, one field, and everything breaks: load the catapult, smash the walls, pick off the archers, then sally forth and storm the gate.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://apps.microsoft.com/detail/9p27lsgjpq8p" target="_blank" rel="noopener">Get Bolts &amp; Boulders on the Microsoft Store</a>
+      <a class="btn" href="https://gamesdevnisite.itch.io/bolts-and-boulders" target="_blank" rel="noopener">Free demo on itch.io</a>
+      <a class="btn" href="#trailer">Watch the trailer</a>
+    </div>
+
+    <div class="video-frame" id="trailer">
+      <video controls preload="none" poster="video/bolts_and_boulders_poster.jpg" playsinline>
+        <source src="video/bolts_and_boulders_trailer.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="video/bolts_and_boulders_trailer.mp4">Download the trailer</a>.
+      </video>
+    </div>
+    <p class="video-note">27-second trailer.</p>
+
+    <h2>Destructible voxel castles</h2>
+    <p class="lead">Bolts &amp; Boulders is a turn-based castle-smashing game. Every wall is built from hundreds of voxel bricks that crack, topple, burn and come crashing down. Aim your catapult, read the wind, knock the merlons off their battlements so their archers have nowhere to hide, and when their gate gives way, sally forth: march your garrison across under a hail of arrows and take the castle hand to hand.</p>
+
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure><a href="screenshots/bb_ember_duke_fire_pot.jpg"><img src="screenshots/bb_ember_duke_fire_pot_thumb.jpg" alt="Bolts and Boulders, a castle siege game: fire pots against the Ember Duke's castle at sunset" width="640" height="360" loading="lazy"></a><figcaption>Fire pots against the Ember Duke's castle at sunset</figcaption></figure>
+      <figure><a href="screenshots/bb_lady_lagan_belfast_lough.jpg"><img src="screenshots/bb_lady_lagan_belfast_lough_thumb.jpg" alt="Bolts and Boulders, a castle siege game: lady Lagan's Norman keep on the shore of Belfast Lough" width="640" height="360" loading="lazy"></a><figcaption>Lady Lagan's Norman keep on the shore of Belfast Lough</figcaption></figure>
+      <figure><a href="screenshots/bb_ragnar_snow_wreckage.jpg"><img src="screenshots/bb_ragnar_snow_wreckage_thumb.jpg" alt="Bolts and Boulders, a castle siege game: ragnar Ironbeard's timber stockade, smashed in the snow" width="640" height="360" loading="lazy"></a><figcaption>Ragnar Ironbeard's timber stockade, smashed in the snow</figcaption></figure>
+      <figure><a href="screenshots/bb_black_knight_night_volley.jpg"><img src="screenshots/bb_black_knight_night_volley_thumb.jpg" alt="Bolts and Boulders, a castle siege game: a night volley at the Black Knight's castle" width="640" height="360" loading="lazy"></a><figcaption>A night volley at the Black Knight's castle</figcaption></figure>
+      <figure><a href="screenshots/bb_your_turn_aiming.jpg"><img src="screenshots/bb_your_turn_aiming_thumb.jpg" alt="Bolts and Boulders, a castle siege game: your turn: aim the catapult, read the wind" width="640" height="360" loading="lazy"></a><figcaption>Your turn: aim the catapult, read the wind</figcaption></figure>
+      <figure><a href="screenshots/bb_siege_ladders.jpg"><img src="screenshots/bb_siege_ladders_thumb.jpg" alt="Bolts and Boulders, a castle siege game: siege mode: ladders against the walls" width="640" height="360" loading="lazy"></a><figcaption>Siege mode: ladders against the walls</figcaption></figure>
+      <figure><a href="screenshots/bb_siege_mine_goes_up.jpg"><img src="screenshots/bb_siege_mine_goes_up_thumb.jpg" alt="Bolts and Boulders, a castle siege game: the mine goes up under the curtain wall" width="640" height="360" loading="lazy"></a><figcaption>The mine goes up under the curtain wall</figcaption></figure>
+      <figure><a href="screenshots/bb_siege_muster.jpg"><img src="screenshots/bb_siege_muster_thumb.jpg" alt="Bolts and Boulders, a castle siege game: muster your army: men-at-arms, archers, sappers, a ram and catapults" width="640" height="360" loading="lazy"></a><figcaption>Muster your army: men-at-arms, archers, sappers, a ram and catapults</figcaption></figure>
+      <figure><a href="screenshots/bb_castle_designer.jpg"><img src="screenshots/bb_castle_designer_thumb.jpg" alt="Bolts and Boulders, a castle siege game: the Castle Designer: build your own castle brick by brick" width="640" height="360" loading="lazy"></a><figcaption>The Castle Designer: build your own castle brick by brick</figcaption></figure>
+      <figure><a href="screenshots/bb_campaign_map.jpg"><img src="screenshots/bb_campaign_map_thumb.jpg" alt="Bolts and Boulders, a castle siege game: the Road to Gloamfast: the campaign of six lords" width="640" height="360" loading="lazy"></a><figcaption>The Road to Gloamfast: the campaign of six lords</figcaption></figure>
+    </div>
+
+    <h2>Real-time Siege mode</h2>
+    <p>Buy an army and storm a great castle in real time: ladders against the walls, a battering ram at the gate, catapults, and sappers digging a mine under the curtain wall. Switch your squads between column, line and square formations as the arrows come down. The defenders fight back: their catapults reach right across the field, their bowmen outrange yours, and the garrison sallies out to smash your siege engines. Find a way in, then sound the CHARGE! Two players can play a siege over LAN: one storms the castle, the other defends it.</p>
+
+    <h2>Build your own castle</h2>
+    <p>With the Castle Designer, place bricks one by one or drag a whole row, add archers to the walls and garrison troops in the courtyard. Save your creation, then battle the computer with your castle, their castle, or both designed by you, with the enemy's aggression and accuracy set to suit.</p>
+
+    <h2>The Road to Gloamfast</h2>
+    <p>Fight your way down the road as Sir Roland of the Blue Keep, against six lords, each with their own castle, weather, theme music and a secret weapon you win when you beat them:</p>
+    <ul class="ticks">
+      <li><strong>Baron Grimsby the Patient</strong>: a gentle start in the summer meadows.</li>
+      <li><strong>Ragnar Ironbeard the Raider</strong>: a timber stockade in a snowstorm (he throws cows).</li>
+      <li><strong>Lady Morwen of the Marsh</strong>: twin towers in the mist, bristling with crossbows.</li>
+      <li><strong>The Ember Duke of Cinderhold</strong>: a burning sunset and far too much fire.</li>
+      <li><strong>Lady Lagan of Carrick Keep</strong>: a great Norman keep on the shore of Belfast Lough, with the shipyard cranes across the water. She fires anchors.</li>
+      <li><strong>The Black Knight of Gloamfast</strong>: black stone, dusk, lightning, and two powder kegs.</li>
+    </ul>
+
+    <h2>Features</h2>
+    <ul class="ticks">
+      <li>Catapult, crossbow, fire pots, powder kegs and six secret weapons, with wind, arcing shots and archers who shoot back every turn.</li>
+      <li>Sally forth with honest odds (Good chance / Risky / Suicide), or charge with everyone.</li>
+      <li>A six-lord campaign with 18 stars to win, and a guided How to Play battle.</li>
+      <li>Battle the computer, pass and play on one PC, or LAN battles between two PCs.</li>
+      <li>Eight pieces of original music, a theme for every lord, from a lute waltz to a Belfast jig.</li>
+      <li>Replays: save the big moment as a GIF.</li>
+    </ul>
+
+    <h2>Try it first</h2>
+    <p>The free demo includes Sir Roland, Baron Grimsby and Ragnar Ironbeard: battles, the first stretch of the campaign and Siege mode against their castles. The full game has all the lords and the whole road to Gloamfast. Made in Northern Ireland by 3BL_Indie with the Godot Engine.</p>
+
+    <div class="cta">
+      <a class="btn solid" href="https://apps.microsoft.com/detail/9p27lsgjpq8p" target="_blank" rel="noopener">Get Bolts &amp; Boulders on the Microsoft Store</a>
+      <a class="btn" href="https://gamesdevnisite.itch.io/bolts-and-boulders" target="_blank" rel="noopener">Free demo on itch.io</a>
+      <a class="btn" href="games.html">More of our games</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 21 11" fill="#FF8C2B" style="height:34px" aria-hidden="true"><use href="#figs"/></svg><svg viewBox="0 0 56 7" fill="#FF8C2B" style="height:22px" aria-hidden="true"><use href="#letters"/></svg></a>
+      <small>A dad and his twin sons, making games in County Down</small>
+      <small>&copy; 2026 3BL_Indie. County Down, Northern Ireland.</small>
+    </div>
+    <div class="links">
+      <a href="index.html">Forged in Formation</a><a href="games.html">The Games</a><a href="forged-in-formation.html">Forged in Formation</a><a href="defend-the-drift.html">Defend the Drift</a><a href="the-turn-out-1798.html">The Turn Out: 1798</a><a href="jungle-and-tunnels.html">Jungle &amp; Tunnels</a><a href="the-house-is-haunted.html">The House Is Haunted</a><a href="planks-and-powder.html">Planks &amp; Powder</a><a href="bolts-and-boulders.html">Bolts &amp; Boulders</a><a href="about.html">About</a><a href="book/">The book</a><a href="https://gamesdevnisite.itch.io" target="_blank" rel="noopener">3BL_Indie on itch.io</a><a href="https://store.steampowered.com/app/5622490/Forged_in_Formation/" target="_blank" rel="noopener">Wishlist</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
+</script>
+</body>
+</html>
