@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="tag">An Irish music session. A silly one.</p>
     <p class="how">Start with the Mountains of Mourne, then She'll Be Coming Round the Mountain, then Bob Piper's own jig. Watch the wee man, then copy him: tap the three lanes (or keys A S D) as the circles land. Each round he swaps to a new instrument and the last one stays behind to keep playing, until the whole session is one tune. Turn your sound up!</p>
     <div class="btns"><button class="btn green" id="playBtn" data-primary>Play</button><button class="btn alt" id="contBtn" hidden>Continue</button><span id="tuneBtns" style="display:contents"></span></div>
-    <p class="foot"><span id="starsTot"></span><a href="../../index.html#silly">Back to gamesdevni.site</a> &middot; <button class="lnk" id="setBtn">Sound timing</button></p>
+    <p class="foot"><span id="starsTot"></span><a href="../../free-stuff.html#silly">Back to gamesdevni.site</a> &middot; <button class="lnk" id="setBtn">Sound timing</button></p>
   </div>
 </div>
 
@@ -595,7 +595,7 @@ function showResult(run) {
     card.innerHTML = '<div class="minis">' + [0, 1, 2, 3, 4].map(i => '<div class="mini">' + WEE(i) + '</div>').join('') + '</div><h2>' + title + '</h2>' + stars(n) + nums + adj +
       '<p>' + tot18 + ' of 18 stars on ' + SONG.name + '. The wee man is delighted with himself. All five of him.</p>' +
       '<div class="btns">' + (SONGI < SONGS.length - 1 ? '<button class="btn green" data-primary id="rNext2">Next tune: ' + SONGS[SONGI + 1].name + '</button><button class="btn alt" id="rAgain">Finale again</button>' : '<button class="btn green" data-primary id="rAgain">Play the finale again</button><button class="btn alt" id="rHome">Start from the top</button>') + '</div>' +
-      '<p class="hint" style="margin-top:12px"><a href="../../index.html#silly" style="color:inherit">Back to gamesdevni.site</a></p>';
+      '<p class="hint" style="margin-top:12px"><a href="../../free-stuff.html#silly" style="color:inherit">Back to gamesdevni.site</a></p>';
     $('rAgain').onclick = () => startRun('fin-play', 5);
     if ($('rHome')) $('rHome').onclick = () => intro(0);
     if ($('rNext2')) $('rNext2').onclick = () => { setSong(SONGI + 1); intro(0); };

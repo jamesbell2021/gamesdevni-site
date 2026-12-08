@@ -62,7 +62,7 @@ Pin it after posting.
 ## Sat 17 Oct: #ScreenshotSaturday, Defend the Drift (the reminder reached the session a day late; prepared for Sun 18 Oct with #strategygame in place of #ScreenshotSaturday)
 
 **File:** `screenshots/drift_hospital_fire.jpg`
-**Reply:** https://gamesdevni.site/#drift
+**Reply:** https://gamesdevni.site/defend-the-drift.html
 
 > Rorke's Drift, the night of 22 January 1879. The hospital's thatch is alight and the garrison holds the wall beyond it. Captured in engine. #ScreenshotSaturday #indiegame #indiedev
 
@@ -90,14 +90,14 @@ Pin it after posting.
 ## Sun 25 Oct: where it began (prepared 25 Oct; James to post it tonight or Mon 26 Oct, since Saturday's picture was moved to the 25th)
 
 **File:** `brand/where_it_began_1080.png` (made 25 Oct from `brand/where_it_began_card.html`: the two marks in gold on the dark ground, the W tilted as the punch slipped, three lines under them, the 3BL mark; no photo)
-**Reply:** The story: https://gamesdevni.site/#drift
+**Reply:** The story: https://gamesdevni.site/defend-the-drift.html
 
 > Defend the Drift began with a family heirloom: a Victorian sword bayonet that came down through our mother's family, the Bouchers. On one side someone cut J B; on the other, letter by letter, BORE WAR. It's why the game tells both sides with care. #indiedev #history
 
 ## Tue 27 Oct: the rest of the war (prepared 27 Oct)
 
 **File:** `video/defend_the_drift_war.mp4`
-**Reply:** https://gamesdevni.site/#drift
+**Reply:** https://gamesdevni.site/defend-the-drift.html
 
 > Hlobane, Kambula and Ulundi: the rest of the Anglo-Zulu War in Defend the Drift. Horsemen off the mountain by the Devil's Pass, the uNgobamakhosi stung into charging alone, and the 17th Lancers riding out of the square. Captured in engine. #indiegame #indiedev #TrailerTuesday
 
@@ -154,7 +154,7 @@ page pointing to it.
 ## Ready whenever James wants it: The House Is Haunted, coming soon (added 19 Oct)
 
 **File:** `video/the_house_is_haunted_reel.mp4` for Instagram (it is already vertical, 1080x1920, so it fills the Reel), and the same file on X. The full-quality original is in the Belfast-Haunting repo (`./make_reel.sh`).
-**Reply:** https://gamesdevni.site/#haunted
+**Reply:** https://gamesdevni.site/the-house-is-haunted.html
 
 > You are the ghost. A terraced house in Belfast, three families from 1980 to 1987, and one job: get them out without laying a hand on anyone. Make the room stink and they'll blame Granny. The House Is Haunted, coming soon. #indiegame #indiedev #pixelart
 

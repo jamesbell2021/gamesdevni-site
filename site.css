@@ -561,7 +561,7 @@ footer small{display:block;color:var(--muted);margin-top:12px;font-size:12px}
 .game-card h3 a:hover{color:var(--text)}
 .game-card p{font-size:13px;line-height:1.5;margin:0;flex:1}
 .game-card .gc-plat{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.game-card .gc-links{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:10px}
+.game-card .gc-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:10px}
 .game-card .gc-links a{color:var(--text-dim)}
 .game-card .gc-links a:hover{color:var(--c)}
 .game-card .gc-new{position:absolute;top:10px;left:10px;background:var(--c);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 8px}

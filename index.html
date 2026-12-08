@@ -3,18 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forged in Formation | 3BL_Indie - Wishlist on Steam</title>
-<meta name="description" content="Forged in Formation: round up the scattered rebels of '98 and lead them out across a Caribbean island full of redcoats, charging boars, alligators and one very angry gaoler. One button snaps your crowd into Column, Line or Square. From 3BL_Indie, County Down. Wishlist it on Steam now.">
+<title>3BL_Indie | Indie games from County Down: Forged in Formation, Defend the Drift, Jungle &amp; Tunnels and more</title>
+<meta name="description" content="3BL_Indie is a small independent games studio in County Down, Northern Ireland: a dad and his twin sons. Wishlist Forged in Formation and Defend the Drift on Steam, and play Jungle &amp; Tunnels, Trenches &amp; Tunnels, The House Is Haunted, Planks &amp; Powder, Bolts &amp; Boulders and more today.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Forged in Formation | 3BL_Indie">
 <meta property="og:description" content="Shape your people. Shape your nation. Round up a crowd of rebels, snap them into Column, Line or Square, and get every one of them out. Wishlist it on Steam now.">
-<meta property="og:url" content="https://jamesbell2021.github.io/gamesdevni-site/">
-<meta property="og:image" content="https://jamesbell2021.github.io/gamesdevni-site/screenshots/fif_the_lines_meet.jpg">
+<link rel="canonical" href="https://gamesdevni.site/">
+<meta property="og:url" content="https://gamesdevni.site/">
+<meta property="og:image" content="https://gamesdevni.site/screenshots/fif_the_lines_meet.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jamesbell2021.github.io/gamesdevni-site/screenshots/fif_the_lines_meet.jpg">
+<meta name="twitter:image" content="https://gamesdevni.site/screenshots/fif_the_lines_meet.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 11'%3E%3Cg fill='%23FF8C2B'%3E%3Crect x='1' y='2' width='3' height='2'/%3E%3Crect x='0' y='4' width='5' height='2'/%3E%3Crect x='1' y='6' width='3' height='2'/%3E%3Crect x='1' y='8' width='1' height='2'/%3E%3Crect x='3' y='8' width='1' height='2'/%3E%3Crect x='0' y='10' width='2' height='1'/%3E%3Crect x='3' y='10' width='2' height='1'/%3E%3Crect x='9' y='0' width='3' height='2'/%3E%3Crect x='7' y='2' width='7' height='4'/%3E%3Crect x='8' y='6' width='5' height='1'/%3E%3Crect x='8' y='7' width='2' height='3'/%3E%3Crect x='11' y='7' width='2' height='3'/%3E%3Crect x='7' y='10' width='3' height='1'/%3E%3Crect x='11' y='10' width='3' height='1'/%3E%3Crect x='17' y='2' width='3' height='2'/%3E%3Crect x='16' y='4' width='5' height='2'/%3E%3Crect x='17' y='6' width='3' height='2'/%3E%3Crect x='17' y='8' width='1' height='2'/%3E%3Crect x='19' y='8' width='1' height='2'/%3E%3Crect x='16' y='10' width='2' height='1'/%3E%3Crect x='19' y='10' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E">
 
-<link rel="stylesheet" href="site.css?v=20261127a">
+<script>
+/* The home page was rearranged on 8 December 2026. Old links to its sections (shared on social media and
+   from the games' own pages) still land in the right place: each game now has its own page, and the
+   Christmas presents, silly games and free tools are on free-stuff.html. */
+(function(){
+  var fif='forged-in-formation.html', m={drift:'defend-the-drift.html',jt:'jungle-and-tunnels.html',
+    turnout:'the-turn-out-1798.html',haunted:'the-house-is-haunted.html',game:fif,formations:fif,island:fif,
+    dog:fif,play:fif,screens:fif,story:fif,christmas:'free-stuff.html#christmas',silly:'free-stuff.html#silly',
+    music:'free-stuff.html#music',sprites:'free-stuff.html#sprites'};
+  var h=location.hash.slice(1);
+  if (m[h]) location.replace(m[h]);
+  else if (/^xmas-(gift|party|lava|joust|ski)$/.test(h)) location.replace('free-stuff.html#'+h);
+})();
+</script>
+<link rel="stylesheet" href="site.css?v=20261208a">
 </head>
 <body>
 
@@ -52,12 +67,11 @@
     </a>
     <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">Menu</button>
     <ul id="menu">
-      <li><a href="#top">Forged in Formation</a></li>
-      <li><a href="#games">Games</a></li>
-      <li><a href="#news">News</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="index.html#news">News</a></li>
+      <li><a class="nav-music" href="free-stuff.html">&#9733; Free Stuff</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a class="nav-music" href="#music">&#9733; Free Tools</a></li>
-      <li><a class="nav-cta" data-steam href="#wishlist">Wishlist</a></li>
+      <li><a class="nav-cta" href="https://store.steampowered.com/app/5622490/Forged_in_Formation/" target="_blank" rel="noopener">Wishlist</a></li>
     </ul>
   </div>
 </nav>
@@ -100,133 +114,43 @@
   </div>
 </section>
 
-<!-- ============ CHRISTMAS (takes itself down after Twelfth Night: see the script below) ============ -->
-<section id="christmas" class="xmas" aria-label="Happy Christmas from 3BL">
+<!-- ============ CHRISTMAS: a short note; the presents are on free-stuff.html. Takes itself down after Twelfth Night. ============ -->
+<section id="xmas-note" class="xmas" aria-label="Happy Christmas from 3BL" style="padding:40px 0">
   <div class="wrap">
-    <p class="eyebrow">Five free presents from the studio</p>
+    <p class="eyebrow">Free presents from the studio</p>
     <h2>Happy Christmas <span class="hl">from 3BL</span></h2>
-    <p class="lead">Thank you for following 3BL this year. There are five free games under the tree for you: <a href="#xmas-gift">Carpet Grand Prix</a>, <a href="#xmas-party">Christmas Day Party</a>, <a href="#xmas-lava">Lava Raid</a>, <a href="#xmas-joust">Voxel Joust</a> and <a href="#xmas-ski">Sleigh the Slopes</a>. Unwrap them below. And while you're here, decorate <strong>A Timeless Christmas Tree</strong>: watch a little pine grow up in a wood beneath the Mournes, then dress it in a candlelit Edwardian parlour on Christmas Eve, 1901. It plays right here in your browser.</p>
-    <div class="xmas-frame cut" id="xmas-frame" style="background-image:url('christmas/poster.jpg')">
-      <button type="button" class="xmas-play" id="xmas-play" aria-label="Play A Timeless Christmas Tree">
-        <i class="ring" aria-hidden="true"></i>
-        <span>Play A Timeless Christmas Tree</span>
-      </button>
-    </div>
+    <p class="lead">Thank you for following 3BL this year. There are free games under the tree for you: A Timeless Christmas Tree, Christmas Day Party, Lava Raid, Voxel Joust and Sleigh the Slopes.</p>
     <div class="xmas-actions">
-      <a class="btn gold" href="christmas/index.html" target="_blank" rel="noopener">Play full screen</a>
+      <a class="btn gold" href="free-stuff.html#christmas">Open your presents</a>
+      <a class="btn" href="christmas/index.html" target="_blank" rel="noopener">Play A Timeless Christmas Tree</a>
     </div>
-    <p class="video-note">Every picture, carol and crackle is made in code. Best on a computer or tablet; on a phone, turn it sideways. Your trees are saved in your browser.</p>
-
-    <!-- Present 1: Carpet Grand Prix, free download until Christmas Day (its own page: carpet-grand-prix/) -->
-    <a class="xmas-gift" id="xmas-gift" href="carpet-grand-prix/">
-      <img src="carpet-grand-prix/img/race.jpg" alt="Slot cars racing on a figure-of-eight track on a patterned living-room carpet" width="1600" height="900" loading="lazy">
-      <div>
-        <p class="xmas-gift-tag">Present no. 1</p>
-        <h3>Carpet Grand Prix</h3>
-        <p>Slot-car racing on the living-room floor, Christmas morning 1986. Up to four players, and your phones are the hand controllers. Free to download for Windows and Linux until Christmas Day.</p>
-        <span class="btn gold">Unwrap it</span>
-      </div>
-    </a>
-
-    <!-- Present 2: Christmas Day Party, free download until Twelfth Night (its own page: christmas-day-party/) -->
-    <a class="xmas-gift" id="xmas-party" href="christmas-day-party/">
-      <img src="christmas-day-party/img/tv-lobby.jpg" alt="A 1980s wood-veneer telly with a rabbit-ear aerial showing the game's lobby: a QR code to join and cartoon characters including an elf, a penguin, a snowman and a robin" width="1600" height="990" loading="lazy" style="object-fit:contain;background:#0b0716">
-      <div>
-        <p class="xmas-gift-tag">Present no. 2 · for the whole family</p>
-        <h3>Christmas Day Party!</h3>
-        <p>A family game show for the telly. Up to eight players on their phones: a pub quiz with a family round, Pass the Parcel Bomb, Musical Chairs and silly prizes. Free to download for Windows and Linux until Twelfth Night.</p>
-        <span class="btn gold">Unwrap it</span>
-      </div>
-    </a>
-
-    <!-- Present 3: Lava Raid, a 1980s LCD handheld game that plays in the browser (its own page: lava-raid/) -->
-    <a class="xmas-gift" id="xmas-lava" href="lava-raid/">
-      <img src="lava-raid/lava-raid.jpg" alt="Lava Raid: a 1980s-style LCD handheld game with big red buttons, showing a volcano spitting lava, a caveman and a sleeping dinosaur by her nest" width="1600" height="900" loading="lazy" style="object-fit:contain;background:#0b0716">
-      <div>
-        <p class="xmas-gift-tag">Present no. 3 · for your stocking</p>
-        <h3>Lava Raid</h3>
-        <p>A 1980s pocket LCD game. Nick the dinosaur's eggs while she's asleep and dodge the lava from the volcano on the way back to your cave. No download: it plays right here, best on a phone held sideways.</p>
-        <span class="btn gold">Play it now</span>
-      </div>
-    </a>
-
-    <!-- Present 4: Voxel Joust, free download for Windows and Linux (its own page: voxel-joust/) -->
-    <a class="xmas-gift" id="xmas-joust" href="voxel-joust/">
-      <img src="voxel-joust/img/santa-raid.jpg" alt="Knights in Santa hats on flying mounts over a lava pit in a voxel cavern, with Santa's sleigh flying past and a Christmas tree on a snowy ledge" width="1600" height="900" loading="lazy">
-      <div>
-        <p class="xmas-gift-tag">Present no. 4 · for your LAN party</p>
-        <h3>Voxel Joust</h3>
-        <p>The 1982 arcade classic in chunky 3D voxels: knights on flying mounts over a lava pit, and the higher lance wins. Up to 20 players on your home network, bots fill the empty seats, two maps (a lava cavern and floating sky islands), and a mode where you rob Santa's sleigh. Free for Windows and Linux.</p>
-        <span class="btn gold">Unwrap it</span>
-      </div>
-    </a>
-    <!-- Present 5: Sleigh the Slopes, a Christmas ski game that plays in the browser and works offline (its own page: sleigh-the-slopes/) -->
-    <a class="xmas-gift" id="xmas-ski" href="sleigh-the-slopes/">
-      <img src="sleigh-the-slopes/thumb.jpg" alt="Sleigh the Slopes: Santa skiing down a snowy slope past candy-cane gates hung with fairy lights, decorated Christmas trees and floating presents, with Krampus chasing behind" width="1600" height="900" loading="lazy">
-      <div>
-        <p class="xmas-gift-tag">Present no. 5 · for the ski trip</p>
-        <h3>Sleigh the Slopes</h3>
-        <p>A Christmas ski race for your phone. Ski as Santa, an elf, Rudolph or a snowman, grab the presents, carve the candy-cane gates and spin off the ramps, with Krampus on your tail. Three slopes (the last one at night), a ghost of your best run, and a Hall of Fame to pass round the bus. No download: it plays right here, and once it has loaded it works with no signal.</p>
-        <span class="btn gold">Play it now</span>
-      </div>
-    </a>
   </div>
 </section>
 <script>
 (function () {
-  // Christmas ends on Twelfth Night: from 7 January 2027 the section removes
-  // itself. To keep it up longer (or bring it back next year) change END.
-  var END = new Date(2027, 0, 7);
-  var s = document.getElementById('christmas');
-  if (!s) return;
-  // Carpet Grand Prix's download closes at the end of Christmas Day.
-  var gift = document.getElementById('xmas-gift');
-  if (gift && new Date() >= new Date(2026, 11, 26)) gift.parentNode.removeChild(gift);
-  // The games grid's cards for the presents go when the presents do.
-  document.querySelectorAll('[data-until]').forEach(function (card) {
-    var d = card.getAttribute('data-until').split('-');
-    if (new Date() >= new Date(+d[0], +d[1] - 1, +d[2])) card.parentNode.removeChild(card);
-  });
-  if (new Date() >= END) { s.parentNode.removeChild(s); return; }
-  document.getElementById('xmas-play').addEventListener('click', function () {
-    var song = document.getElementById('xmas-song');
-    if (song) song.pause();
-    // Phones get the game full screen; bigger screens play it in place.
-    if (window.matchMedia('(max-width: 700px)').matches) {
-      window.location.href = 'christmas/index.html';
-      return;
-    }
-    var frame = document.getElementById('xmas-frame');
-    var f = document.createElement('iframe');
-    f.src = 'christmas/index.html';
-    f.title = 'A Timeless Christmas Tree';
-    f.allow = 'autoplay; fullscreen; gamepad';
-    f.setAttribute('allowfullscreen', '');
-    frame.innerHTML = '';
-    frame.appendChild(f);
-    f.focus();
-  });
+  // Christmas ends on Twelfth Night, as it does on free-stuff.html.
+  if (new Date() >= new Date(2027, 0, 7)) { var s = document.getElementById('xmas-note'); if (s) s.parentNode.removeChild(s); }
 })();
 </script>
 
-<!-- ============ OUR GAMES: coming to Steam, free, and out now (the itch.io games in full on games.html) ============ -->
+<!-- ============ OUR GAMES: the newest; every game is on games.html (rearranged 8 December 2026) ============ -->
 <section id="games" class="itch">
   <span id="itch"></span>
   <div class="wrap">
     <p class="eyebrow">Every game from 3BL_Indie</p>
     <h2>Our <span class="hl">games</span></h2>
-    <p class="lead" style="margin-top:16px">Everything we've made, in one place: what's coming to Steam and what you can play today. Every one has a bit of home in it.</p>
+    <p class="lead" style="margin-top:16px">What's coming to Steam and what you can play today. Every one has a bit of home in it, and every one has its own page.</p>
 
     <h3 class="games-group">Coming to Steam</h3>
     <div class="game-grid">
       <div class="game-card" style="--c:#FF8C2B">
-        <a class="gc-shot" data-steam href="#wishlist" tabindex="-1" aria-hidden="true"><img src="screenshots/fif_the_pike_charge_thumb.jpg" alt="Forged in Formation: the rebels charge with levelled pikes" loading="lazy"></a>
+        <a class="gc-shot" href="forged-in-formation.html" tabindex="-1" aria-hidden="true"><img src="screenshots/fif_the_pike_charge_thumb.jpg" alt="Forged in Formation: the rebels charge with levelled pikes" loading="lazy"></a>
         <span class="gc-new">Wishlist now</span>
         <div class="gc-body">
-          <h3><a data-steam href="#wishlist">Forged in Formation</a></h3>
+          <h3><a href="forged-in-formation.html">Forged in Formation</a></h3>
           <p>Round up the rebels of '98 and snap them into Column, Line or Square to get them off the island.</p>
           <span class="gc-plat">Windows · Steam · Coming soon</span>
-          <div class="gc-links"><a href="#trailer">Trailer</a><a href="#game">About</a><a data-steam href="#wishlist">Wishlist</a></div>
+          <div class="gc-links"><a href="forged-in-formation.html">About</a><a href="https://store.steampowered.com/app/5622490/Forged_in_Formation/" target="_blank" rel="noopener">Wishlist</a></div>
         </div>
       </div>
       <div class="game-card" style="--c:#5E8C4A">
@@ -235,13 +159,13 @@
           <h3><a href="the-turn-out-1798.html">The Turn Out: 1798</a></h3>
           <p>The rising of the United Irishmen: battles on the real ground, and the map of Ireland county by county.</p>
           <span class="gc-plat">Work in progress · Early Access coming soon to Steam</span>
-          <div class="gc-links"><a href="#turnout">About</a></div>
+          <div class="gc-links"><a href="the-turn-out-1798.html">About</a></div>
         </div>
       </div>
       <div class="game-card" style="--c:#C9A227">
-        <a class="gc-shot" href="#drift" tabindex="-1" aria-hidden="true"><img src="screenshots/drift_new_volley_thumb.jpg" alt="Defend the Drift: B Company at the mealie-bag wall, Rorke's Drift" loading="lazy"></a>
+        <a class="gc-shot" href="defend-the-drift.html" tabindex="-1" aria-hidden="true"><img src="screenshots/drift_new_volley_thumb.jpg" alt="Defend the Drift: B Company at the mealie-bag wall, Rorke's Drift" loading="lazy"></a>
         <div class="gc-body">
-          <h3><a href="#drift">Defend the Drift</a></h3>
+          <h3><a href="defend-the-drift.html">Defend the Drift</a></h3>
           <p>The Anglo-Zulu War of 1879 in six battles, from either side, alone or with a friend.</p>
           <span class="gc-plat">Windows · Steam · 22 January 2027</span>
           <div class="gc-links"><a href="defend-the-drift.html">About</a><a href="https://store.steampowered.com/app/5622860/Defend_the_Drift/" target="_blank" rel="noopener">Wishlist</a></div>
@@ -279,6 +203,24 @@
           <div class="gc-links"><a href="bolts-and-boulders.html">About</a><a href="https://apps.microsoft.com/detail/9p27lsgjpq8p?ocid=webpdpshare" target="_blank" rel="noopener">Microsoft Store</a><a href="https://gamesdevnisite.itch.io/bolts-and-boulders" target="_blank" rel="noopener">itch.io</a></div>
         </div>
       </div>
+      <div class="game-card" style="--c:#46FF86">
+        <a class="gc-shot" href="trenches-and-tunnels.html" tabindex="-1" aria-hidden="true"><img src="screenshots/tt_over_the_top_thumb.jpg" alt="Trenches &amp; Tunnels: soldiers going over the top across no man's land" loading="lazy"></a>
+        <div class="gc-body">
+          <h3><a href="trenches-and-tunnels.html">Trenches &amp; Tunnels</a></h3>
+          <p>Dig under no-man's-land, blow the mine and go over the top in six real WW1 battles.</p>
+          <span class="gc-plat">Windows · Linux</span>
+          <div class="gc-links"><a href="trenches-and-tunnels.html">About</a><a href="https://gamesdevnisite.itch.io/trenches-and-tunnels" target="_blank" rel="noopener">itch.io</a></div>
+        </div>
+      </div>
+      <div class="game-card" style="--c:#8FE6CF">
+        <a class="gc-shot" href="the-house-is-haunted.html" tabindex="-1" aria-hidden="true"><img src="screenshots/hih_house_thumb.jpg" alt="The House Is Haunted: a Belfast terraced house at night, cut away to show every room" loading="lazy"></a>
+        <div class="gc-body">
+          <h3><a href="the-house-is-haunted.html">The House Is Haunted</a></h3>
+          <p>You are the ghost in a wee Belfast terraced house. Scare four households out without laying a hand on anyone.</p>
+          <span class="gc-plat">Windows · Linux · Android · Early access</span>
+          <div class="gc-links"><a href="the-house-is-haunted.html">About</a><a href="https://gamesdevnisite.itch.io/the-house-is-haunted" target="_blank" rel="noopener">itch.io</a></div>
+        </div>
+      </div>
       <div class="game-card" style="--c:#2EE6FF">
         <a class="gc-shot" href="https://gamesdevnisite.itch.io/weeman" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="screenshots/wm_cover_thumb.jpg" alt="Wee Man cover: a pixel-art wee man waving outside his cottage under a starry sky" loading="lazy"></a>
         <div class="gc-body">
@@ -312,356 +254,12 @@
           <div class="gc-links"><a href="https://gamesdevnisite.itch.io/geode-2" target="_blank" rel="noopener">itch.io</a></div>
         </div>
       </div>
-      <div class="game-card" style="--c:#46FF86">
-        <a class="gc-shot" href="trenches-and-tunnels.html" tabindex="-1" aria-hidden="true"><img src="screenshots/tt_over_the_top_thumb.jpg" alt="Trenches &amp; Tunnels: soldiers going over the top across no man's land" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="trenches-and-tunnels.html">Trenches &amp; Tunnels</a></h3>
-          <p>Dig under no-man's-land, blow the mine and go over the top in six real WW1 battles.</p>
-          <span class="gc-plat">Windows · Linux</span>
-          <div class="gc-links"><a href="trenches-and-tunnels.html">About</a><a href="https://gamesdevnisite.itch.io/trenches-and-tunnels" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#FF3B30">
-        <a class="gc-shot" href="games.html#kc" tabindex="-1" aria-hidden="true"><img src="screenshots/kc_reveal_thumb.jpg" alt="Kaiju Coast: a neon wireframe kaiju smashes a torii gate at the water's edge under a blood moon" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#kc">Kaiju Coast</a></h3>
-          <p>Hold a neon Japanese bay against giant kaiju, then man the guns yourself.</p>
-          <span class="gc-plat">Browser · Windows · Linux</span>
-          <div class="gc-links"><a href="games.html#kc">More</a><a href="https://gamesdevnisite.itch.io/kaiju-coast" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#FF8A00">
-        <a class="gc-shot" href="games.html#rd" tabindex="-1" aria-hidden="true"><img src="screenshots/rd_helideck_thumb.jpg" alt="Rig-Down: the helideck blowing apart over a stormy night sea" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#rd">Rig-Down</a></h3>
-          <p>Turn-based tactics on oil rigs that fall into the sea under your feet.</p>
-          <span class="gc-plat">Windows · Linux · Android</span>
-          <div class="gc-links"><a href="games.html#rd">More</a><a href="https://gamesdevnisite.itch.io/rig-down" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#19E6FF">
-        <a class="gc-shot" href="games.html#ri" tabindex="-1" aria-hidden="true"><img src="screenshots/ri_overview_thumb.jpg" alt="Rust &amp; Iron: a neon tower city on a rock in the sea, with a harbour, an airfield and wind turbines" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#ri">Rust &amp; Iron</a></h3>
-          <p>A neon city on a rock in the sea. Stack it high and keep it standing.</p>
-          <span class="gc-plat">Windows · Linux · Android</span>
-          <div class="gc-links"><a href="games.html#ri">More</a><a href="https://gamesdevnisite.itch.io/rust-and-iron" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#8A6BFF">
-        <a class="gc-shot" href="games.html#geode" tabindex="-1" aria-hidden="true"><img src="screenshots/geode_title_thumb.jpg" alt="Geode: the ore hauler Copeland in orbit over the grey moon Lir, her hold full of rock" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#geode">Geode</a></h3>
-          <p>You're the thing in the rock. Take a body, take the ship, bring her down.</p>
-          <span class="gc-plat">Windows · Linux</span>
-          <div class="gc-links"><a href="games.html#geode">More</a><a href="https://gamesdevnisite.itch.io/geode" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#4DFF7A">
-        <a class="gc-shot" href="games.html#ta" tabindex="-1" aria-hidden="true"><img src="screenshots/ta_leg_down_thumb.jpg" alt="LEG DOWN! A Martian fighting-machine collapsing in a shower of green vector sparks" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#ta">Tripod Attack!</a></h3>
-          <p>The Martians have landed and Belfast is the last free city. Shoot the legs.</p>
-          <span class="gc-plat">Windows · Linux · Android</span>
-          <div class="gc-links"><a href="games.html#ta">More</a><a href="https://gamesdevnisite.itch.io/tripod-attack" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#56c4d8">
-        <a class="gc-shot" href="games.html#hi" tabindex="-1" aria-hidden="true"><img src="screenshots/hi_the_camp_thumb.jpg" alt="The camp on Hippo Island, built up" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#hi">Hippo Island</a></h3>
-          <p>A shipwrecked family, a paradise island, and a hippo you can't kill.</p>
-          <span class="gc-plat">Windows · Linux · Android</span>
-          <div class="gc-links"><a href="games.html#hi">More</a><a href="https://gamesdevnisite.itch.io/hippo-island" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#FF2EC8">
-        <a class="gc-shot" href="games.html#bw" tabindex="-1" aria-hidden="true"><img src="screenshots/bw_a_block_comes_down_thumb.jpg" alt="A tower block coming down in Block War Belfast 2098" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#bw">Block War Belfast 2098</a></h3>
-          <p>Four neon tower blocks by Belfast Lough knock lumps out of each other.</p>
-          <span class="gc-plat">Browser · Windows · Linux</span>
-          <div class="gc-links"><a href="games.html#bw">More</a><a href="https://gamesdevnisite.itch.io/block-war-belfast-2098" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#38F2C8">
-        <a class="gc-shot" href="games.html#pv" tabindex="-1" aria-hidden="true"><img src="screenshots/pv_periscope_thumb.jpg" alt="The periscope view in Periscope Vectors" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#pv">Periscope Vectors</a></h3>
-          <p>Sink the convoys, count the tonnage, survive the depth charges.</p>
-          <span class="gc-plat">Windows · Android</span>
-          <div class="gc-links"><a href="games.html#pv">More</a><a href="https://gamesdevnisite.itch.io/periscope-vectors" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#FFD23A">
-        <a class="gc-shot" href="games.html#vc" tabindex="-1" aria-hidden="true"><img src="screenshots/vc_table_thumb.jpg" alt="The Vector Cascades table" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#vc">Vector Cascades</a></h3>
-          <p>Pinball, pachinko and a coin pusher in one, made for your phone.</p>
-          <span class="gc-plat">Windows · Android</span>
-          <div class="gc-links"><a href="games.html#vc">More</a><a href="https://gamesdevnisite.itch.io/vector-cascades" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#FF5A5A">
-        <a class="gc-shot" href="games.html#vv" tabindex="-1" aria-hidden="true"><img src="screenshots/vv_cannon_thumb.jpg" alt="Cannon fire in Vector Volley" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#vv">Vector Volley</a></h3>
-          <p>Two neon armies on one screen. Lose your commander and you lose.</p>
-          <span class="gc-plat">Windows · Android</span>
-          <div class="gc-links"><a href="games.html#vv">More</a><a href="https://gamesdevnisite.itch.io/vector-volley" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#33D6FF">
-        <a class="gc-shot" href="games.html#nmt" tabindex="-1" aria-hidden="true"><img src="screenshots/nmt_tower_falls_thumb.jpg" alt="Neon Mega Tank bringing a tower down" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#nmt">Neon Mega Tank</a></h3>
-          <p>One tank, four crew, and everyone running about the deck.</p>
-          <span class="gc-plat">Windows · Linux · Android</span>
-          <div class="gc-links"><a href="games.html#nmt">More</a><a href="https://gamesdevnisite.itch.io/neon-mega-tank" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#FFB13B">
-        <a class="gc-shot" href="games.html#pultz" tabindex="-1" aria-hidden="true"><img src="screenshots/pultz_fire_thumb.jpg" alt="A fire shot in Pultz" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#pultz">Pultz</a></h3>
-          <p>Pull back, let fly, smash the castle.</p>
-          <span class="gc-plat">Browser · Windows · Android</span>
-          <div class="gc-links"><a href="games.html#pultz">More</a><a href="https://gamesdevnisite.itch.io/pultz" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#9A5CFF">
-        <a class="gc-shot" href="games.html#cyber" tabindex="-1" aria-hidden="true"><img src="screenshots/cyber_battle_thumb.jpg" alt="A battle in Cyber Vikings" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#cyber">Cyber Vikings</a></h3>
-          <p>Turn-based Viking raids, drawn like an 80s vector arcade cabinet.</p>
-          <span class="gc-plat">Browser · Windows · Linux · Android</span>
-          <div class="gc-links"><a href="games.html#cyber">More</a><a href="https://gamesdevnisite.itch.io/cybervikings" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#FF4FD8">
-        <a class="gc-shot" href="games.html#aom" tabindex="-1" aria-hidden="true"><img src="screenshots/aom_lightning_thumb.jpg" alt="Lightning in Angry Old Men" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#aom">Angry Old Men</a></h3>
-          <p>Four grumpy old wizards, one screen. Last old man standing wins.</p>
-          <span class="gc-plat">Windows · Android</span>
-          <div class="gc-links"><a href="games.html#aom">More</a><a href="https://gamesdevnisite.itch.io/angry-old-men" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
-      <div class="game-card" style="--c:#46FF86">
-        <a class="gc-shot" href="games.html#vbn" tabindex="-1" aria-hidden="true"><img src="screenshots/vbn_exchange_thumb.jpg" alt="Missiles crossing in Victory By None" loading="lazy"></a>
-        <div class="gc-body">
-          <h3><a href="games.html#vbn">Victory By None</a></h3>
-          <p>Two nations, one phone, and a salvo each.</p>
-          <span class="gc-plat">Windows · Android</span>
-          <div class="gc-links"><a href="games.html#vbn">More</a><a href="https://gamesdevnisite.itch.io/victory-by-none" target="_blank" rel="noopener">itch.io</a></div>
-        </div>
-      </div>
     </div>
     <div class="itch-actions">
-      <a class="btn solid" href="games.html">See all twenty-three</a>
+      <a class="btn solid" href="games.html">See all our games</a>
+      <a class="btn" href="free-stuff.html">Free games and tools</a>
       <a class="btn" href="https://gamesdevnisite.itch.io" target="_blank" rel="noopener">3BL_Indie on itch.io</a>
     </div>
-  </div>
-</section>
-
-<!-- ============ THE GAME ============ -->
-<section id="game">
-  <div class="wrap">
-    <p class="eyebrow">The Game</p>
-    <div class="pitch">
-      <div>
-        <h2>Lead the many. <span class="hl">Lose none.</span></h2>
-        <p class="quote" style="margin-top:28px">Think <em>Pikmin</em> meets <em>Holdfast</em>: a straggling crowd becomes a drilled little army, and every call you make decides who makes it.</p>
-      </div>
-      <div>
-        <p class="lead">You are <strong>the Founder</strong>, and you don't stay down. Every rebel you find falls in behind you, and <strong>every one is a spare life</strong>: get knocked down and you're back up in the nearest of them. The ones you lose are gone for good. Scout ahead on your own if you dare, but out there alone, one more knock ends it.</p>
-        <p class="lead">You can throw a punch, and you will, but <strong>the shape of your squad is your real weapon:</strong> thread a breach in Column, sweep the open ground in Line, and plant a Square when the cavalry comes thundering in. Change too late and the stragglers pay for it.</p>
-        <p class="lead">Get your people out, bank them toward a nation of a hundred, and go back for more. The island will be waiting.</p>
-      </div>
-    </div>
-
-    <div class="features four">
-      <div class="panel cut feature"><div class="num">01</div><h3>Recruit</h3><p>Rebels hide in villages, wander the cane and wait in the Crown's cells. Walk close and they fall in: a growing column of men and women at your back.</p></div>
-      <div class="panel cut feature"><div class="num">02</div><h3>Reform</h3><p>Column, Line, Square, on one button. Every enemy's cone tells you what it's doing: green while it looks, amber when it's seen you, red before it fires. Read it, reform, and the danger walks past you.</p></div>
-      <div class="panel cut feature"><div class="num">03</div><h3>Rise</h3><p>Every man and woman you bring home counts toward a free nation. The bigger it grows, the more the Crown sends to stop you.</p></div>
-      <div class="panel cut feature"><div class="num">04<span class="new">NEW</span></div><h3>Many hands</h3><p>The bigger your crowd, the more you can do. Six men on a platform lift a gate. A crew at the capstan winds up a drawbridge. Hands on the pump drain a ford and strand its alligators. A team drags a field gun up to the Redoubt. And there's a hole in the wall only Bonnie fits, with a bell beyond it.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FORMATIONS ============ -->
-<section id="formations" class="formations">
-  <div class="wrap">
-    <p class="eyebrow">Core Mechanic</p>
-    <h2>Three shapes. <span class="hl">One right answer.</span></h2>
-    <p class="lead" style="margin-top:16px">Every formation saves your people from something and leaves them open to something else. Your men need time to move into the new shape, so a change made a heartbeat too late still costs you.</p>
-
-    <div class="form-grid">
-      <div class="panel cut form-card">
-        <svg viewBox="0 0 200 120" fill="#FF8C2B" aria-hidden="true">
-          <rect x="92" y="6" width="16" height="16"/><rect x="92" y="30" width="16" height="16"/><rect x="92" y="54" width="16" height="16"/><rect x="92" y="78" width="16" height="16"/><rect x="92" y="102" width="16" height="12"/>
-        </svg>
-        <h3>Column</h3>
-        <p class="use">Breaches, bridges, mountain ledges</p>
-        <p>Single file through the gap in the fort wall and along the cliff path. Long and thin: a volley down its length is a disaster.</p>
-      </div>
-      <div class="panel cut form-card">
-        <svg viewBox="0 0 200 120" fill="#1FC8DA" aria-hidden="true">
-          <rect x="14" y="52" width="16" height="16"/><rect x="48" y="52" width="16" height="16"/><rect x="82" y="52" width="16" height="16"/><rect x="116" y="52" width="16" height="16"/><rect x="150" y="52" width="16" height="16"/>
-        </svg>
-        <h3 style="color:var(--accent-2)">Line</h3>
-        <p class="use">Open ground</p>
-        <p>A wide front, fast across the open field. A volley from the side only catches its end. Caught head on, it loses everyone.</p>
-      </div>
-      <div class="panel cut form-card">
-        <svg viewBox="0 0 200 120" fill="#F2EFE6" aria-hidden="true">
-          <rect x="62" y="18" width="16" height="16"/><rect x="92" y="18" width="16" height="16"/><rect x="122" y="18" width="16" height="16"/>
-          <rect x="62" y="52" width="16" height="16"/><rect x="122" y="52" width="16" height="16"/>
-          <rect x="62" y="86" width="16" height="16"/><rect x="92" y="86" width="16" height="16"/><rect x="122" y="86" width="16" height="16"/>
-          <rect x="94" y="54" width="12" height="12" fill="#FF8C2B"/>
-        </svg>
-        <h3 style="color:var(--text)">Square</h3>
-        <p class="use">Cavalry, bayonets, the boar</p>
-        <p>A closed ring with you at its heart. It turns a bayonet charge and stops dragoons and a wild boar dead. Slow, and too wide for narrow ground. Against the cannon, no shape helps: get out of its cone.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE ISLAND ============ -->
-<section id="island">
-  <div class="wrap">
-    <p class="eyebrow">The Island</p>
-    <h2>An island that <span class="hl">fights back</span></h2>
-    <p class="lead" style="margin-top:16px">The redcoats hold the forts. The island holds everything else.</p>
-
-    <div class="threats">
-      <div class="panel cut threat"><h3><i>!</i>Redcoat lines</h3><p>"Make ready! Present!" Muskets level, their lane on the ground turns from amber to red, and you have a heartbeat to get out of it.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>Dragoons</h3><p>They sweep the open ground in threes. Nothing in your squad can touch them, except Bonnie.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>Cannon batteries</h3><p>A fire cone swings across the ground to find you, the gunners present, and the gun roars. No formation stops a cannonball: get out of the cone, or get to the gun.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>Riflemen and grenadiers</h3><p>Green-jacketed marksmen who punish standing still. Grenades that sit in a red ring, fizzing, before they burst.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>The eagle</h3><p>It circles the mountain pass and stoops on the straggler. Men thrown from the ledge vanish into the fog below.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>Alligators</h3><p>One lies in every ford, patient and impossible to kill. Wading slows everyone, in any formation. You'll hear the hiss before the jaws.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>The fer-de-lance</h3><p>It waits in the cane. Walk your people round it, or count the cost.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>Man traps</h3><p>Steel jaws hidden on the plantation paths. Look before you lead anyone through.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>The gaoler</h3><p>A bearded brute in a foul temper, with a cudgel that sends your whole squad flying and the key to the cells on his belt. Knock him down for it. It takes a while.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>The barracks</h3><p>Fight within earshot of it and the bugle sounds: squads of line infantry turn out to hunt you down. Go low, and go round.</p></div>
-      <div class="panel cut threat"><h3><i>!</i>The wild boar</h3><p>It charges your squad on sight and scatters everyone it hits, unless it meets a Square.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE DOG ============ -->
-<section id="dog" style="padding-top:0">
-  <div class="wrap">
-    <div class="split">
-      <img src="screenshots/fif_bonnie_meets_the_dragoons.jpg" alt="Bonnie the dog runs at the dragoons" loading="lazy">
-      <div>
-        <p class="eyebrow">Bonnie, a loyal dog at your heel</p>
-        <h2>The only thing on the island <span class="hl">a dragoon fears</span></h2>
-        <ul class="ticks">
-          <li>Bonnie follows you everywhere and goes for any redcoat who comes near your people.</li>
-          <li>She runs down fleeing snipers and grenadiers, and she is the only thing that can bring down a dragoon.</li>
-          <li>She's terrified of alligators, snakes and traps. Listen for her warning growl.</li>
-          <li><strong>Second player: Bonnie.</strong> Hand her to a friend on a controller. She stays tethered to the Founder, the camera pulls out to keep her in frame, every redcoat hunts her too, and if she falls one of your people gives his life for hers. Only she fits through the gaps in the walls, and she is the only one who can ring the bell beyond them.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WAYS TO PLAY ============ -->
-<section id="play" style="background:linear-gradient(180deg,transparent,rgba(255,140,43,.04),transparent)">
-  <div class="wrap">
-    <p class="eyebrow">Ways to Play</p>
-    <h2>Four ways to <span class="hl">take the field</span></h2>
-    <p class="lead" style="margin-top:16px">Follow the Founder from the cove to Kingston, push your luck on an endless island, or settle it on the battlefield, against the computer or a friend on the same sofa.</p>
-
-    <div class="features four">
-      <div class="panel cut feature"><div class="num">MODE 01<span class="new">REBUILT</span></div><h3>Campaign</h3><p>Ten levels across the island, from the Cove Landing to Kingston Harbour, and none of them a corridor: a village on its terrace above the beach, three cane fields climbing to a mill, a causeway through the swamp, a river in flood, a hill in three belts, a town on a slope. Dusk at the mill, rain on the Cane Road, lamplight at the magazine, fog on the Mountain Pass, and an ending worth the march. Bring a friend: Bonnie takes a second controller.</p></div>
-      <div class="panel cut feature"><div class="num">MODE 02<span class="new">NEW WEAPONS</span></div><h3>Skirmish</h3><p>A freshly made island every trip. Go back inland for more men, again and again, harder every time, until one trip is too many. Your score is how far you got. Save nearly everyone on the right campaign levels and the Founder takes a weapon with him: a claymore from the Smugglers' Harbour, a flintlock from the Sugar Mill, timed grenades from the Powder Magazine and a long rifle from the Redoubt.</p></div>
-      <div class="panel cut feature"><div class="num">MODE 03<span class="new">NEW</span></div><h3>1 Player Battle</h3><p>Take on the computer at Easy, Normal or Hard. It plays by your rules: it forms Square against your horse, waits for your line to fire, and comes for your commander the moment you look away.</p></div>
-      <div class="panel cut feature"><div class="num">MODE 04<span class="new">UPDATED</span></div><h3>2 Player Battle</h3><p>Couch versus on one screen, keyboard against gamepad, in the spirit of the classic 16-bit field battles. River, Chasm or Desert, drawn at random. Lose your commander and you lose the battle, and a sniper can see the whole way across the field: keep yours behind his rock. Built for Steam Remote Play Together too, so the sofa can be two sofas.</p></div>
-    </div>
-
-    <div style="margin-top:48px">
-      <p class="eyebrow">Your army on the battlefield</p>
-      <div class="tags">
-        <span class="hot">Commander</span><span>Line</span><span>Bayonets</span><span>Cavalry</span><span>Cannon</span><span>Sniper</span><span>Brawler</span><span>Grenadier</span>
-      </div>
-      <p style="margin-top:18px;font-size:14px;max-width:72ch">Steer one unit at a time, each with its own readiness bar. Hold fire and the cannon's marker walks out, then let go. Line up your sniper and a ring closes on the man he's about to hit, from anywhere on the field; both players can see it, so that man had better move. Cross the bridge in Column, charge in Line, and nobody fires from the river. And every field has powder kegs: one good shot and both armies scatter.</p>
-      <div class="video-frame">
-        <video autoplay muted loop playsinline preload="metadata" poster="video/two_player_battle_poster.jpg" aria-label="The 2 Player Battle in play">
-          <source src="video/two_player_battle.mp4" type="video/mp4">
-        </video>
-      </div>
-      <p class="video-note">The 2 Player Battle, captured in engine from the current build: the computer playing both armies at the bridge on the River.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SCREENSHOTS ============ -->
-<section id="screens">
-  <div class="wrap">
-    <p class="eyebrow">In Engine</p>
-    <h2>Screenshots</h2>
-    <p class="lead" style="margin-top:16px">The twelve on our Steam page, captured in the game. Click any image to enlarge.</p>
-
-    <!-- To add a screenshot: put the full image and a _thumb copy in /screenshots and add a matching button below. -->
-    <div class="gallery" id="gallery">
-      <button class="shot" data-full="screenshots/fif_the_claymore_cuts_through.jpg"><img src="screenshots/fif_the_claymore_cuts_through_thumb.jpg" alt="The Founder's claymore cuts through a knot of redcoats" loading="lazy"><span class="cap">The claymore cuts through</span></button>
-      <button class="shot" data-full="screenshots/fif_the_lines_meet.jpg"><img src="screenshots/fif_the_lines_meet_thumb.jpg" alt="The rebels' line and the redcoats' meet on open ground" loading="lazy"><span class="cap">The lines meet</span></button>
-      <button class="shot" data-full="screenshots/fif_a_grenade_in_their_ranks.jpg"><img src="screenshots/fif_a_grenade_in_their_ranks_thumb.jpg" alt="A grenade bursts among the redcoats" loading="lazy"><span class="cap">A grenade in their ranks</span></button>
-      <button class="shot" data-full="screenshots/fif_over_the_river.jpg"><img src="screenshots/fif_over_the_river_thumb.jpg" alt="The squad crosses the river" loading="lazy"><span class="cap">Over the river</span></button>
-      <button class="shot" data-full="screenshots/fif_the_powder_goes_up.jpg"><img src="screenshots/fif_the_powder_goes_up_thumb.jpg" alt="A powder keg goes up at the magazine" loading="lazy"><span class="cap">The powder goes up</span></button>
-      <button class="shot" data-full="screenshots/fif_bonnie_meets_the_dragoons.jpg"><img src="screenshots/fif_bonnie_meets_the_dragoons_thumb.jpg" alt="Bonnie the dog runs at the dragoons" loading="lazy"><span class="cap">Bonnie meets the dragoons</span></button>
-      <button class="shot" data-full="screenshots/fif_a_volley_at_the_ford.jpg"><img src="screenshots/fif_a_volley_at_the_ford_thumb.jpg" alt="Redcoats fire a volley across the ford" loading="lazy"><span class="cap">A volley at the ford</span></button>
-      <button class="shot" data-full="screenshots/fif_rain_on_the_cane_road.jpg"><img src="screenshots/fif_rain_on_the_cane_road_thumb.jpg" alt="The squad on the Cane Road in a tropical downpour" loading="lazy"><span class="cap">Rain on the Cane Road</span></button>
-      <button class="shot" data-full="screenshots/fif_dragoons_in_the_clearing.jpg"><img src="screenshots/fif_dragoons_in_the_clearing_thumb.jpg" alt="Dragoons ride into a jungle clearing" loading="lazy"><span class="cap">Dragoons in the clearing</span></button>
-      <button class="shot" data-full="screenshots/fif_the_redcoats_come_by_sea.jpg"><img src="screenshots/fif_the_redcoats_come_by_sea_thumb.jpg" alt="A redcoat ship lands soldiers on the skirmish island" loading="lazy"><span class="cap">The redcoats come by sea</span></button>
-      <button class="shot" data-full="screenshots/fif_the_pike_charge.jpg"><img src="screenshots/fif_the_pike_charge_thumb.jpg" alt="The rebels charge with levelled pikes" loading="lazy"><span class="cap">The pike charge</span></button>
-      <button class="shot" data-full="screenshots/fif_square_against_horse.jpg"><img src="screenshots/fif_square_against_horse_thumb.jpg" alt="A Square of pikes stands against charging dragoons" loading="lazy"><span class="cap">Square against horse</span></button>
-    </div>
-  </div>
-</section>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
-  <button type="button" class="lb-btn" id="lb-close">Close</button>
-  <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous">&lt;</button>
-  <button type="button" class="lb-btn" id="lb-next" aria-label="Next">&gt;</button>
-  <img id="lb-img" alt="">
-  <div class="lb-cap" id="lb-cap"></div>
-</div>
-
-<!-- ============ STORY ============ -->
-<section id="story" style="background:linear-gradient(180deg,transparent,rgba(31,200,218,.04),transparent)">
-  <div class="wrap">
-    <p class="eyebrow">Setting</p>
-    <h2>From County Down, <span class="hl">1798</span></h2>
-    <p class="crawl">"They buried the Founder with his sword and his colours. The grave did not hold him."</p>
-
-    <div class="story">
-      <div class="panel cut">
-        <h3>The <span>history</span></h3>
-        <p>In the summer of 1798 the United Irishmen rose against the Crown, and in County Down the rising ended at Ballynahinch. The rebels who survived were hanged, jailed, transported or scattered, and some of them ended up across the ocean, on the Crown's sugar islands. Forged in Formation begins there.</p>
-      </div>
-      <div class="panel cut">
-        <h3>The <span>voices</span></h3>
-        <p>The Founder, his followers and the redcoats who hunt them are voiced by a young Northern Irish cast. Every order, rallying cry and line of narration was recorded here at home for the game.</p>
-      </div>
-    </div>
-    <p class="note">Forged in Formation is a work of fiction inspired by the 1798 rebellion and the Irish rebels who ended up in the Caribbean after it. It depicts colonial warfare and the plantation system, including the man traps planters set for people escaping slavery. The fighting is stylised and bloodless: men are knocked down, not torn apart.</p>
-  </div>
-</section>
-
-<!-- ============ WISHLIST ============ -->
-<section id="wishlist" class="wishlist">
-  <div class="wrap">
-    <p class="eyebrow">Coming to Steam</p>
-    <h2>Wishlist <span class="hl">Forged in Formation</span></h2>
-    <p>Wishlisting is the single biggest thing you can do for a small studio. It tells Steam to show the game to more players, and Steam will tell you the moment it's out. The store page is live now, with the trailer and screenshots.</p>
-    <a class="btn solid" data-steam href="#wishlist">Wishlist on Steam</a>
-    <div class="steam-widget" id="steam-widget" hidden></div>
   </div>
 </section>
 
@@ -675,19 +273,19 @@
         <p class="news-date">4 December 2026</p>
         <h3>Announcing The Turn Out: 1798</h3>
         <p>Our strategy game about the rising of the United Irishmen: eight battles on their real ground and the map of Ireland, county by county. It is coming soon to Steam Early Access and is still a work in progress, so expect some rough edges in the trailer.</p>
-        <div class="news-links"><a class="btn solid" href="#turnout">See the trailer</a></div>
+        <div class="news-links"><a class="btn solid" href="the-turn-out-1798.html">See the trailer</a></div>
       </article>
       <article class="panel cut news-item">
         <p class="news-date">4 December 2026</p>
         <h3>Jungle &amp; Tunnels is on Steam to wishlist</h3>
         <p>Command the squad, then go down the hole. Jungle &amp; Tunnels now has its Steam page, with release there planned for January 2027, and you can play it today from itch.io or the Microsoft Store.</p>
-        <div class="news-links"><a class="btn solid" href="https://store.steampowered.com/app/5663570/" target="_blank" rel="noopener">Wishlist Jungle &amp; Tunnels</a><a class="btn" href="#jt">See the game</a></div>
+        <div class="news-links"><a class="btn solid" href="https://store.steampowered.com/app/5663570/" target="_blank" rel="noopener">Wishlist Jungle &amp; Tunnels</a><a class="btn" href="jungle-and-tunnels.html">See the game</a></div>
       </article>
       <article class="panel cut news-item">
         <p class="news-date">3 December 2026</p>
         <h3>Defend the Drift: wishlist it now on Steam</h3>
         <p>Our battle game of the Anglo-Zulu War has its Steam page, with a new trailer and new pictures. It comes to Steam Early Access on 22 January 2027, the anniversary of Rorke's Drift. A wishlist is the biggest help you can give a small studio.</p>
-        <div class="news-links"><a class="btn solid" href="https://store.steampowered.com/app/5622860/Defend_the_Drift/" target="_blank" rel="noopener">Wishlist Defend the Drift</a><a class="btn" href="#drift">Watch the trailer</a></div>
+        <div class="news-links"><a class="btn solid" href="https://store.steampowered.com/app/5622860/Defend_the_Drift/" target="_blank" rel="noopener">Wishlist Defend the Drift</a><a class="btn" href="defend-the-drift.html">Watch the trailer</a></div>
       </article>
       <article class="panel cut news-item">
         <p class="news-date">22 November 2026 · New</p>
@@ -728,7 +326,7 @@
         <p class="news-date">14 November 2026</p>
         <h3>Both our games are coming to Steam in 2027</h3>
         <p>Forged in Formation and Defend the Drift now each have their own place on Steam. Both are coming to Steam Early Access in 2027: Forged in Formation in March, and Defend the Drift, our battle game of the Anglo-Zulu War. </p>
-        <div class="news-links"><a class="btn" href="#trailer">Forged in Formation</a><a class="btn" href="#drift">Defend the Drift</a></div>
+        <div class="news-links"><a class="btn" href="#trailer">Forged in Formation</a><a class="btn" href="defend-the-drift.html">Defend the Drift</a></div>
       </article>
       <article class="panel cut news-item">
         <p class="news-date">8 November 2026</p>
@@ -787,351 +385,14 @@
   </div>
 </section>
 
-<!-- ============ JUNGLE & TUNNELS ============ -->
-<section id="jt" class="jt">
+<!-- ============ WISHLIST ============ -->
+<section id="wishlist" class="wishlist">
   <div class="wrap">
-    <p class="eyebrow">Out now on itch.io and the Microsoft Store / Wishlist now on Steam</p>
-    <h2>Jungle <span class="hl">&amp; Tunnels</span></h2>
-    <p class="date">Command the squad, then go down the hole</p>
-    <div class="jt-get">
-      <a class="jt-btn" href="https://apps.microsoft.com/detail/9NRKLB9KJX9L" target="_blank" rel="noopener">Microsoft Store</a>
-      <a class="jt-btn" href="https://gamesdevnisite.itch.io/jungle-and-tunnels" target="_blank" rel="noopener">itch.io</a>
-      <a class="jt-btn" href="https://store.steampowered.com/app/5663570/" target="_blank" rel="noopener">Wishlist on Steam</a>
-    </div>
-    <p class="jt-steam-note">Jungle &amp; Tunnels now has its Steam page, with release there planned for January 2027. Wishlist it, or play it now on Windows from itch.io or the Microsoft Store.</p>
-    <div class="steam-widget"><iframe src="https://store.steampowered.com/widget/5663570/" title="Jungle &amp; Tunnels on Steam" loading="lazy"></iframe></div>
-    <div class="jt-media">
-      <span class="jt-badge"><i></i>In the media</span>
-      <h3>As seen on YouTube: Richard Yorke goes down the tunnels</h3>
-    </div>
-    <div class="video-frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/7Q1hZVEoVbE" title="Command the Squad, Enter the Tunnels | Jungle and Tunnels, by Richard Yorke" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
-    <p class="video-note">Played and reviewed by <a href="https://youtu.be/7Q1hZVEoVbE" target="_blank" rel="noopener">Richard Yorke on YouTube</a>.</p>
-    <p><a class="jt-btn" href="jungle-and-tunnels.html">More about Jungle &amp; Tunnels, the Vietnam tunnel warfare game</a></p>
-  </div>
-</section>
-
-<!-- ============ DEFEND THE DRIFT (in development) ============ -->
-<!-- The studio's second game, and the serious one: keep its words as sober as its colours. -->
-<section id="drift" class="drift">
-  <div class="wrap">
-    <p class="eyebrow">Also from 3BL_Indie - coming to Steam Early Access</p>
-    <h2>Defend <span class="hl">the Drift</span></h2>
-    <p class="date">The Anglo-Zulu War, 1879</p>
-    <div class="when"><i></i>Wishlist now on Steam - Early Access from 22 January 2027</div>
-    <!-- Shown once DRIFT_STEAM_URL is filled in (the script at the end of the page). -->
-    <div class="drift-steam" id="drift-steam" hidden>
-      <a class="btn solid" id="drift-steam-btn" href="#drift" target="_blank" rel="noopener">Wishlist on Steam</a>
-      <div class="steam-widget" id="drift-steam-widget" hidden></div>
-    </div>
-    <!-- The trailer of 3 December 2026, for the store page going live. -->
-    <div class="video-frame drift-video drift-trailer">
-      <video controls preload="none" poster="video/defend_the_drift_trailer_2026_12_poster.jpg" playsinline>
-        <source src="video/defend_the_drift_trailer_2026_12.mp4" type="video/mp4">
-        Your browser can't play this video. <a href="video/defend_the_drift_trailer_2026_12.mp4">Download the trailer</a>.
-      </video>
-    </div>
-    <p class="video-note drift-trailer-note">Trailer, with sound: Rorke's Drift from the waiting afternoon, through the night the hospital burned, to the flag at dawn. Captured in engine from the current build, December 2026.</p>
-    <div class="pitch drift-pitch">
-      <div>
-        <p class="lead">Our second game is the serious one. <strong>Defend the Drift</strong> is a battle game of the Anglo-Zulu War for one or two players: one side commands the British garrison, the other the Zulu army.</p>
-        <p class="lead">Six battles, the whole campaign from the first British defeat to the last Zulu one, fought on their real ground and following their day as it went: the eclipse over Isandlwana, the hospital burning through the night at Rorke's Drift, Wood's horsemen riding for their lives down the Devil's Pass at Hlobane, Buller's horsemen drawing the uNgobamakhosi on at Kambula the next day, the mist lifting off the laager at Gingindlovu, and the great square on the plain before oNdini at Ulundi, the last battle of the war.</p>
-        <p class="lead">Between and after the fighting, the people who were there speak: every battle opens with a line from the record of 1879, its worst moment is told in the words of the time, and it ends in silence with a passage from each side, a British writer and a Zulu voice. Every line was checked against the original.</p>
-      </div>
-      <div>
-        <p class="eyebrow">Where it stands, October 2026</p>
-        <ul class="ticks">
-          <li>Two players on one screen, splitting when the commanders part, or a screen each over a LAN or online through Steam.</li>
-          <li>One player against the computer on either side, or two together against it.</li>
-          <li>Lead from overhead or through your commander's eyes: fire the officer's revolver, fight with the induna's iklwa, or man a Gatling yourself.</li>
-          <li>The Zulu army's horns of the buffalo, the British volley by ranks, and Gatlings, 9-pounders and rockets in the laager.</li>
-          <li>Hold the buildings: walk a commander into the hospital or the storehouse and his men take its windows and loopholes, until the thatch above them catches.</li>
-          <li>Every squad has its nerve. Losses and being outnumbered close up wear it down, and a broken squad falls back until its commander reaches it and rallies it, on either side.</li>
-          <li>Warriors climb the mealie-bag walls to get at the garrison.</li>
-          <li>At Kambula an ibutho kept waiting under the guns, or ridden at by Buller's horsemen, may charge alone before the horns are ready, as the uNgobamakhosi did in 1879.</li>
-          <li>At Ulundi the 17th Lancers wait inside the square with their lances, and ride out when the attack breaks.</li>
-          <li>Hlobane is won by getting away: get the horsemen off the mountain by its one steep pass and across the plain before the Zulu army closes in. Men whose horses fall are taken up behind their comrades, riding double.</li>
-          <li>Men carry the sick out of the burning hospital and the mealie bags into the redoubt, runners bring ammunition up to the line, and the guns have their crews in the Royal Artillery's blue.</li>
-          <li>When a battle ends the side that held the field rests where it stands and the other walks away. Nobody cheers.</li>
-          <li>Mounted men in the dress their corps wore in 1879: Buller's Frontier Light Horse in yellow-brown cord and the red-banded slouch hat, colonial horse, burghers, Mounted Infantry, the Natal Native Horse and the 17th Lancers, each on a horse that walks, canters and gallops.</li>
-          <li>Both armies are animated with the same care: the redcoats march and charge with their rifles, the warriors carry shield and iklwa and throw their spears, and every officer and induna signals his orders.</li>
-          <li>A campaign through all six battles in the order they were fought, with records and difficulty settings. It ends the way the war did: a last set of cards in silence, from Cetshwayo's offer of peace after Isandlwana to his capture, and the line that tells you whose voice you have been hearing after every battle.</li>
-          <li>The first battle teaches as you play: a hint at a time under the clock, in your own keys, gone once you have done it.</li>
-          <li>Each battle opens with a flight over the field and ends with a slow pan over the fallen of both sides.</li>
-          <li>Music from the period, every note made in code from the old printed and manuscript settings: The Warwickshire Lads for the 24th, The Campbells Are Coming on the pipes at Gingindlovu, and The Girl I Left Behind Me for the campaign. The Zulu side has no borrowed songs: its own sound is thousands of feet in time, spears on shields and a wordless hum.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="gallery">
-      <button class="shot big" data-full="screenshots/drift_new_volley.jpg"><img src="screenshots/drift_new_volley_thumb.jpg" alt="Rorke's Drift: B Company volleys by ranks at the mealie-bag wall" loading="lazy"><span class="cap">Rorke's Drift: B Company volleys by ranks at the mealie-bag wall</span></button>
-      <button class="shot big" data-full="screenshots/drift_new_hospital.jpg"><img src="screenshots/drift_new_hospital_thumb.jpg" alt="Rorke's Drift: the hospital's thatch alight in the night" loading="lazy"><span class="cap">Rorke's Drift: the hospital's thatch alight in the night</span></button>
-      <button class="shot" data-full="screenshots/drift_new_impi.jpg"><img src="screenshots/drift_new_impi_thumb.jpg" alt="Isandlwana: the Zulu army under the mountain" loading="lazy"><span class="cap">Isandlwana: the Zulu army under the mountain</span></button>
-      <button class="shot" data-full="screenshots/drift_new_isandlwana.jpg"><img src="screenshots/drift_new_isandlwana_thumb.jpg" alt="Isandlwana: the firing line" loading="lazy"><span class="cap">Isandlwana: the firing line</span></button>
-      <button class="shot" data-full="screenshots/drift_new_pass.jpg"><img src="screenshots/drift_new_pass_thumb.jpg" alt="Hlobane: the Devil's Pass" loading="lazy"><span class="cap">Hlobane: the Devil's Pass</span></button>
-      <button class="shot" data-full="screenshots/drift_new_summit.jpg"><img src="screenshots/drift_new_summit_thumb.jpg" alt="Hlobane: mounted men on the summit" loading="lazy"><span class="cap">Hlobane: mounted men on the summit</span></button>
-      <button class="shot" data-full="screenshots/drift_new_gingindlovu.jpg"><img src="screenshots/drift_new_gingindlovu_thumb.jpg" alt="Gingindlovu: the laager" loading="lazy"><span class="cap">Gingindlovu: the laager</span></button>
-      <button class="shot" data-full="screenshots/drift_new_kambula.jpg"><img src="screenshots/drift_new_kambula_thumb.jpg" alt="Kambula: the charge" loading="lazy"><span class="cap">Kambula: the charge</span></button>
-      <button class="shot" data-full="screenshots/drift_new_ulundi.jpg"><img src="screenshots/drift_new_ulundi_thumb.jpg" alt="Ulundi: the square" loading="lazy"><span class="cap">Ulundi: the square</span></button>
-    </div>
-
-    <!-- Where the game began: James's yes to the wording, 12 October. Keep the inscription as struck: J B and BORE WAR. -->
-    <div class="began">
-      <h3>Where it began</h3>
-      <p>Defend the Drift began with a family heirloom: a sword bayonet that came down through James's mother's family, the Bouchers. On one side of the blade someone cut the initials J&nbsp;B; on the other, letter by letter, BORE&nbsp;WAR. It got the family reading about the wars in southern Africa, and it is why this game tries to tell that history carefully, from both sides.</p>
-    </div>
-    <p class="memory">In memory of Private Richard Mussen of Belfast, whom his city remembers as one of the garrison.</p>
-    <p class="note">Defend the Drift is about real battles in which many people died on both sides, and it gives both sides the same care: no kill counts, nothing gloats, and the fallen stay where they fall. It is made for adults and its violence is realistic; blood and gore is a setting, off by default. Work in progress, captured in engine.</p>
-    <p><a class="btn" href="defend-the-drift.html">More about Defend the Drift, the Rorke's Drift game</a></p>
-  </div>
-</section>
-
-<!-- ============ THE TURN OUT: 1798 (added 4 December 2026, James: "add the 1798 game to my website now") ============ -->
-<section id="turnout" class="turnout">
-  <div class="wrap">
-    <p class="eyebrow">New from 3BL_Indie - coming soon to Steam Early Access</p>
-    <h2>The Turn Out: <span class="hl">1798</span></h2>
-    <p class="date">The Rising of the United Irishmen</p>
-    <div class="when"><i></i>Coming soon to Steam Early Access</div>
-    <div class="to-wip"><strong>Early Access: a work in progress.</strong> The trailer and pictures show the game as it is today, and it is still a bit rough in places: the soldiers, their movement and the battles are being worked on. It will get better as we go.</div>
-    <div class="video-frame to-video">
-      <video controls preload="none" poster="video/the_turn_out_1798_poster.jpg" playsinline>
-        <source src="video/the_turn_out_1798_trailer.mp4" type="video/mp4">
-        Your browser can't play this video. <a href="video/the_turn_out_1798_trailer.mp4">Download the trailer</a>.
-      </video>
-    </div>
-    <p class="video-note">Trailer, with sound. Work in progress: captured from the unfinished game, December 2026.</p>
-    <div class="pitch">
-      <div>
-        <p class="lead">The first strategy game about the 1798 rising. In that summer the United Irishmen rose against the Crown's government of Ireland: Presbyterian weavers in Antrim and Down, Catholic farmers in Wexford, and in August a French army in Mayo. In Ulster they called it the Turn Out.</p>
-        <p class="lead">Fight its battles on their real ground, as the United Irishmen or the Crown. Neither side is the villain: militiamen and yeomen were Irishmen too, and the game shows both sides with the same care.</p>
-      </div>
-      <div>
-        <p class="eyebrow">What's in it</p>
-        <ul class="ticks">
-          <li>Eight battles built from survey heights and the old streets: Antrim, Saintfield, Newtownards, Ballynahinch, Oulart Hill, New Ross, Vinegar Hill and Castlebar.</li>
-          <li>The map of Ireland, county by county: raise companies, march on the next county, and wait on the French.</li>
-          <li>Pikes against volleys: pikemen in close blocks, musketmen behind the hedges, redcoats firing by ranks, dragoons and the Crown's guns.</li>
-          <li>Draw a route and your company walks it, or lead it yourself beside your officer. Every company has its nerve.</li>
-          <li>Story scenes in the style of the hand-coloured prints of the time, and a HISTORY section with the words of people on both sides.</li>
-          <li>Against the computer, or two players over a LAN or online.</li>
-          <li>Made in County Down, the county of Saintfield, Newtownards and Ballynahinch.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="gallery">
-      <button class="shot big" data-full="screenshots/to1798_map.jpg"><img src="screenshots/to1798_map_thumb.jpg" alt="The Turn Out: 1798: All Ireland, county by county" loading="lazy"><span class="cap">All Ireland, county by county</span></button>
-      <button class="shot big" data-full="screenshots/to1798_oulart.jpg"><img src="screenshots/to1798_oulart_thumb.jpg" alt="The Turn Out: 1798: Oulart Hill, Wexford" loading="lazy"><span class="cap">Oulart Hill, Wexford</span></button>
-      <button class="shot" data-full="screenshots/to1798_saintfield.jpg"><img src="screenshots/to1798_saintfield_thumb.jpg" alt="The Turn Out: 1798: Saintfield, 9 June" loading="lazy"><span class="cap">Saintfield, 9 June</span></button>
-      <button class="shot" data-full="screenshots/to1798_newtownards.jpg"><img src="screenshots/to1798_newtownards_thumb.jpg" alt="The Turn Out: 1798: Newtownards, Pike Sunday" loading="lazy"><span class="cap">Newtownards, Pike Sunday</span></button>
-      <button class="shot" data-full="screenshots/to1798_ballynahinch.jpg"><img src="screenshots/to1798_ballynahinch_thumb.jpg" alt="The Turn Out: 1798: Ballynahinch, 13 June" loading="lazy"><span class="cap">Ballynahinch, 13 June</span></button>
-      <button class="shot" data-full="screenshots/to1798_newross.jpg"><img src="screenshots/to1798_newross_thumb.jpg" alt="The Turn Out: 1798: New Ross" loading="lazy"><span class="cap">New Ross</span></button>
-      <button class="shot" data-full="screenshots/to1798_castlebar.jpg"><img src="screenshots/to1798_castlebar_thumb.jpg" alt="The Turn Out: 1798: Castlebar: the French are landed" loading="lazy"><span class="cap">Castlebar: the French are landed</span></button>
-      <button class="shot" data-full="screenshots/to1798_story.jpg"><img src="screenshots/to1798_story_thumb.jpg" alt="The Turn Out: 1798: The story scenes: Ulster, June 1798" loading="lazy"><span class="cap">The story scenes: Ulster, June 1798</span></button>
-    </div>
-    <p class="note">The game depicts the rising of 1798, in which many people died on both sides. Its battles show realistic violence with some blood, never gore.</p>
-    <p><a class="btn" href="the-turn-out-1798.html">More about The Turn Out: 1798, the 1798 rebellion game</a></p>
-  </div>
-</section>
-
-<!-- ============ THE HOUSE IS HAUNTED (out now on itch.io, early access, 21 October 2026) ============ -->
-<!-- A Belfast ghost game: funny and frightening at once. Nobody is ever hurt in it; keep the words that way. -->
-<section id="haunted" class="haunted">
-  <div class="wrap">
-    <p class="eyebrow">Also from 3BL_Indie - out now in early access</p>
-    <h2>The House <span class="hl">Is Haunted</span></h2>
-    <p class="date">Belfast, 1980, 1983, 1987 and 1991</p>
-    <a class="when" href="https://gamesdevnisite.itch.io/the-house-is-haunted" target="_blank" rel="noopener"><i></i>Out now on itch.io - early access - Windows, Linux and Android</a>
-    <div class="haunted-grid">
-      <div>
-        <div class="video-frame reel">
-          <video controls preload="none" poster="video/the_house_is_haunted_reel_poster.jpg" playsinline>
-            <source src="video/the_house_is_haunted_reel.mp4" type="video/mp4">
-            Your browser can't play this video. <a href="video/the_house_is_haunted_reel.mp4">Download the reel</a>.
-          </video>
-        </div>
-        <p class="video-note">The reel, captured live in engine, October 2026.</p>
-      </div>
-      <div>
-        <p class="lead"><strong>You are the ghost.</strong> A wee terraced house in Belfast, four households over eleven years, and one job: get them out. You never lay a hand on anyone. You knock in the walls, flicker the lights, leave the cooker on and switch the fridge off, and let the house do the rest.</p>
-        <p class="lead">January 1980, a man on his own with a kettle and a television. Halloween 1983, a mother and her wee girl, with guisers at the door all evening. Christmas 1987, seven of them, a tree in the corner and Granny Mac on the sherry, so whatever you do, they'll blame Granny. July 1991, the Eleventh Night: Peggy, eighty-four, has her bunting up for the Twelfth, and she isn't one bit afraid. She thinks you're her Billy, come home.</p>
-        <p class="lead">Then Free Play: any household, any season, residents you make yourself. Put yourself in the house and see if you can scare yourself out. About two hours for all four chapters.</p>
-        <ul class="ticks">
-          <li>Every trick is done to the house, never the people: rattle the windows, slam doors, slide the chairs, fling the front door open and let a bird in (a bat at Halloween, a squirrel at Christmas).</li>
-          <li>Tap on the glass and someone comes to look out. Two wee red eyes look back.</li>
-          <li>Halloween: be the caller at the door, and the wee girl opens it to an old woman made of mist, finger to her lips.</li>
-          <li>Make a room stink, or leave ectoplasm inside the door: they'll slip, get up, and blame each other.</li>
-          <li>Fear and belief over every head. Sceptics explain things away, children tell everyone, and the household leaves when it has had enough.</li>
-          <li>Push too hard and they send for help: Mrs Lavery the psychic, Father Connolly the priest, or Sammy and Big Davy, ghost hunters. Lead them a merry dance, or they'll have you out instead.</li>
-          <li>Everyone talks like home: "Catch yerself on", "Houl yer whisht", "That's boggin'".</li>
-          <li>Before each chapter, a real Belfast ghost story: James Haddock's ghost at Drum Bridge in 1662, Friar's Bush, Biddy Farrelly of Smithfield, the Grey Man of the Grand Opera House, and more. All ten are on the main menu.</li>
-          <li>Pixel art, music, voices and sound all made in code, in Godot 4.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="haunted-buy">
-      <iframe src="https://itch.io/embed/5197583?linkback=true&amp;bg_color=0a0f0e&amp;fg_color=e8fff8&amp;link_color=8FE6CF&amp;border_color=1f3a34" width="552" height="167" title="Get The House Is Haunted on itch.io" loading="lazy"><a href="https://gamesdevnisite.itch.io/the-house-is-haunted">The House Is Haunted by 3BL_Indie</a></iframe>
-      <a class="haunted-buy-link" href="https://gamesdevnisite.itch.io/the-house-is-haunted" target="_blank" rel="noopener">Get The House Is Haunted on itch.io</a>
-    </div>
-
-    <div class="gallery">
-      <button class="shot big" data-full="screenshots/hih_house.jpg"><img src="screenshots/hih_house_thumb.jpg" alt="The whole terraced house at night, cut away to show every room, the lamps lit and the shipyard cranes beyond" loading="lazy"><span class="cap">The house, January 1980</span></button>
-      <button class="shot big" data-full="screenshots/hih_old_woman.jpg"><img src="screenshots/hih_old_woman_thumb.jpg" alt="Halloween: a floating old woman made of pale green mist on the front step, finger to her lips, as the wee girl comes to the door" loading="lazy"><span class="cap">Halloween: not every caller is a guiser</span></button>
-      <button class="shot" data-full="screenshots/hih_red_eyes.jpg"><img src="screenshots/hih_red_eyes_thumb.jpg" alt="The man at the living-room window after a tap on the glass: 'Jesus, Mary and Joseph, what was that?'" loading="lazy"><span class="cap">A tap on the glass</span></button>
-      <button class="shot" data-full="screenshots/hih_guisers.jpg"><img src="screenshots/hih_guisers_thumb.jpg" alt="Two guisers at the front door, a bedsheet ghost and a wee witch with a turnip lantern: 'Help the Halloween party, missus!'" loading="lazy"><span class="cap">"Help the Halloween party, missus!"</span></button>
-      <button class="shot" data-full="screenshots/hih_christmas.jpg"><img src="screenshots/hih_christmas_thumb.jpg" alt="Christmas 1987: the family in the settee and armchairs round the television, the tree lit in the corner" loading="lazy"><span class="cap">Christmas 1987: seven of them</span></button>
-      <button class="shot" data-full="screenshots/hih_stink.jpg"><img src="screenshots/hih_stink_thumb.jpg" alt="A green stink cloud over the living room as the family turns on Granny: 'Granny! Was that you?!'" loading="lazy"><span class="cap">Make it stink. They'll blame Granny.</span></button>
-      <button class="shot" data-full="screenshots/hih_blame.jpg"><img src="screenshots/hih_blame_thumb.jpg" alt="A puddle of glowing ectoplasm inside the door; Frank, back on his feet: 'I'm grand. Siobhan, what's this?' 'I never!'" loading="lazy"><span class="cap">Ectoplasm: "I'm grand. Siobhan, what's this?"</span></button>
-      <button class="shot" data-full="screenshots/hih_story.jpg"><img src="screenshots/hih_story_thumb.jpg" alt="A Belfast ghost story between chapters: the Gothic gate of Friar's Bush graveyard at night, a figure behind the bars" loading="lazy"><span class="cap">A Belfast ghost story: Friar's Bush</span></button>
-    </div>
-    <p class="note">The ghost never harms anyone: no injuries, nobody hurt, just a family deciding the house isn't for them. Early access: captured in engine, and still being added to.</p>
-    <p><a class="btn" href="the-house-is-haunted.html">More about The House Is Haunted, the Belfast ghost game</a></p>
-  </div>
-</section>
-
-<!-- ============ SILLY STUFF: daft things made for fun for the kids (each lives in silly/) ============ -->
-<section id="silly" class="silly">
-  <div class="wrap">
-    <p class="eyebrow">Just for fun</p>
-    <h2>Silly <span class="hl">stuff</span></h2>
-    <p class="lead">Daft wee things we made for fun for the kids. Nothing to buy, nothing to wishlist, just nonsense. Most play right here in your browser, and one's a free download for a whole class to play together.</p>
-    <div class="silly-grid">
-      <a class="silly-card" href="silly/nasty-floaters/">
-        <span class="silly-pics one"><img src="silly/nasty-floaters/thumb.jpg" alt="Nasty Floaters: a giant pink octopus with writhing tentacles fighting pixel-art sailing ships beside an island, with a red target ring on the water where a tentacle is about to land" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Nasty Floaters</h3>
-          <p>A retro pirate battle for up to 20 players on one network, made for our games class. Sail cargo between the ports to get rich or sink your mates for their gold, go Red against Blue, or all take on the Kraken, a ghost galleon, a fire-breathing monster or a giant prehistoric shark together. Free for Windows and Linux.</p>
-          <span class="btn silly-btn">Download</span>
-        </span>
-      </a>
-      <a class="silly-card" href="silly/costa-chaos/">
-        <span class="silly-pics"><img src="silly/costa-chaos/lookee.jpg" alt="Lookee Lookee Tycoon cover: a beach seller in a red cap waving" width="630" height="500" loading="lazy"><img src="silly/costa-chaos/hotel.jpg" alt="Zero Star Hotel cover: the hotel manager waving at sunset" width="630" height="500" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Costa Chaos!</h3>
-          <p>Two games in one from the Spanish Costa. Flog plastic tat to sunburnt tourists in <strong>Lookee Lookee Tycoon</strong>, or drag the worst hotel on the strip up to three stars in <strong>Zero Star Hotel</strong>. Hello chicken nugget!</p>
-          <span class="btn silly-btn">Play</span>
-        </span>
-      </a>
-      <a class="silly-card" href="silly/silly-session/">
-        <span class="silly-pics one"><img src="silly/silly-session/thumb.jpg" alt="The Silly Session: five wee men playing bodhr&aacute;n, tin whistle, fiddle, banjo and accordion" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>The Silly Session</h3>
-          <p>An Irish music session, but a silly one. Bob Piper swaps from bodhr&aacute;n to whistle, fiddle, banjo and accordion until the whole band plays one tune: The Mountains of Mourne to start, then She'll Be Coming Round the Mountain, and finally his own tough jig. Tap or use A S D.</p>
-          <span class="btn silly-btn">Play</span>
-        </span>
-      </a>
-      <a class="silly-card" href="silly/escape-from-east-belfast/">
-        <span class="silly-pics one"><img src="silly/escape-from-east-belfast/thumb.jpg" alt="Escape from East Belfast: four mates brawling on the Comber Greenway in ZX Spectrum style, Harland and Wolff cranes behind them" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Escape from East Belfast</h3>
-          <p>You and your mates fell asleep on the Glider. Now battle back from Dundonald, past the Moat and down the Comber Greenway to the city centre, punching hoods, scumbags and bag ladies on the way. Four players on gamepads or CPU mates, five levels, Spectrum graphics and a tune for every one.</p>
-          <span class="btn silly-btn">Play</span>
-        </span>
-      </a>
-      <a class="silly-card" href="daddys-tales/">
-        <span class="silly-pics one"><img src="daddys-tales/thumb.jpg" alt="Daddy's Tales: a pop-up book open at The Wee Man in the Well, a wee man peeking out of a stone well at night" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Daddy&rsquo;s Tales</h3>
-          <p>Twenty-four spooky and silly bedtime stories written for Aaron and Connor as they grew up, now a pop-up book you can read right here. Turn the pages, pull the tabs, and turn the sound up for knocks, burps and coo coos. Best read with the big light on.</p>
-          <span class="btn silly-btn">Read</span>
-        </span>
-      </a>
-      <a class="silly-card" href="silly/sugar-spell/">
-        <span class="silly-pics one"><img src="silly/sugar-spell/thumb.jpg" alt="Claire&rsquo;s Sugar Spell: a glossy candy-coloured five-letter word game shown in a pink candy theme and a green Christmas peppermint theme, with confetti bursting from the tiles" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Claire&rsquo;s Sugar Spell</h3>
-          <p>A sweet five-letter word game with three lives. Guess the word before you run out of hearts, with bubbly pops, sparkly bursts a Christmas peppermint mode that switches on by itself in December, and a fizzy diet cola look with bubbles. Best on a phone.</p>
-          <span class="btn silly-btn">Play</span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MAKE GAME MUSIC: free browser tools (bit-pocket/ and jingle-bits/) ============ -->
-<section id="music" class="tools">
-  <div class="wrap">
-    <p class="eyebrow">Free tools</p>
-    <h2>Make your own <span class="hl">game music</span></h2>
-    <p class="lead">The chiptune makers we use with games students, free for everyone (<a href="https://jamesbell2021.github.io/free_music_makers/">all our music makers</a>). Tap out a tune on 16 pads, save it in your browser and export a WAV that loops cleanly in Godot or Unreal. They work best on a phone held upright, with nothing to install. Looking for art instead? Try <a href="#sprites">SpriteForge, our pixel sprite animator</a>.</p>
-    <div class="silly-grid">
-      <a class="silly-card tool-card" href="https://jamesbell2021.github.io/free_music_makers/bit-pocket/">
-        <span class="silly-pics one"><img src="https://jamesbell2021.github.io/free_music_makers/bit-pocket/thumb.jpg" alt="Bit Pocket: a purple handheld with a green LCD screen showing a four-track step sequencer, knobs and pink step pads" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Bit Pocket</h3>
-          <p>A pocket chiptune sequencer with four sound-chip channels: two pulse leads, a triangle bass and noise drums with lasers and coins. Chord arps, slides and rolls, 16 patterns chained into a song, a retro sound effects workshop, and seamless-loop WAV export for your own games.</p>
-          <span class="btn silly-btn">Make music</span>
-        </span>
-      </a>
-      <a class="silly-card tool-card" href="https://jamesbell2021.github.io/free_music_makers/jingle-bits/">
-        <span class="silly-pics one"><img src="https://jamesbell2021.github.io/free_music_makers/jingle-bits/thumb.jpg" alt="Jingle Bits: a candy-cane striped handheld with an icy LCD screen, a dancing snowman and red step pads" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Jingle Bits</h3>
-          <p>The Christmas edition, for festive platformers. Sleigh bells, church bells and reindeer hooves, a Jingle Bells demo, and an SFX workshop for jumps, presents, snowballs and a ho ho ho, all exported as WAVs.</p>
-          <span class="btn silly-btn">Make Christmas music</span>
-        </span>
-      </a>
-      <a class="silly-card tool-card" href="https://jamesbell2021.github.io/free_music_makers/grave-bits/">
-        <span class="silly-pics one"><img src="https://jamesbell2021.github.io/free_music_makers/grave-bits/thumb.jpg" alt="Grave Bits: a charred black handheld with a sickly green LCD screen, a floating ghost and blood-red buttons" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Grave Bits</h3>
-          <p>The horror edition, for creepy games. Heartbeats, door creaks, chains, screams and whispers, eerie scales that sound just wrong, and an SFX workshop for ghosts, jump scares and footsteps in the dark.</p>
-          <span class="btn silly-btn">Make scary sounds</span>
-        </span>
-      </a>
-      <a class="silly-card tool-card" href="https://jamesbell2021.github.io/free_music_makers/astro-theremin/">
-        <span class="silly-pics one"><img src="https://jamesbell2021.github.io/free_music_makers/astro-theremin/thumb.jpg" alt="Astro Theremin: a teal and copper 1950s science-fiction console with a round green oscilloscope and an alien landscape play field with a glowing orb" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Astro Theremin</h3>
-          <p>A touch theremin straight out of a 1950s science-fiction film. Slide your finger for eerie swoops, flying saucers and growling monsters, let the circuits play themselves, then record it and export the WAV for your game.</p>
-          <span class="btn silly-btn">Play the theremin</span>
-        </span>
-      </a>
-      <a class="silly-card tool-card" href="https://jamesbell2021.github.io/free_music_makers/buzz-box/">
-        <span class="silly-pics one"><img src="https://jamesbell2021.github.io/free_music_makers/buzz-box/thumb.jpg" alt="Buzz Box: a 1970s wood and cream pocket organ with tape reels, squared paper with a blue biro line and a chrome keyboard" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Buzz Box</h3>
-          <p>A 1970s pocket pen organ where your finger is the pen. Buzz out a tune on the chrome keyboard, draw a melody on Magic Paper, switch on the cheesy rhythm box, then play your tape back slow, fast or backwards.</p>
-          <span class="btn silly-btn">Play the Buzz Box</span>
-        </span>
-      </a>
-      <a class="silly-card tool-card" href="https://jamesbell2021.github.io/free_music_makers/chroma-sampler/">
-        <span class="silly-pics one"><img src="https://jamesbell2021.github.io/free_music_makers/chroma-sampler/thumb.jpg" alt="Chroma Sampler: a cream pocket sampler with a green LCD showing a drum waveform and a pixel robot, and a grid of colourful pads" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Chroma Sampler</h3>
-          <p>A pocket sampler and voice changer. Record your own voice or load a sound, play it on 16 pads, turn it into a chipmunk, a monster or a robot, then export the WAVs for your game.</p>
-          <span class="btn silly-btn">Play the sampler</span>
-        </span>
-      </a>
-      <a class="silly-card tool-card" href="https://jamesbell2021.github.io/free_music_makers/pipe-rig/">
-        <span class="silly-pics one"><img src="https://jamesbell2021.github.io/free_music_makers/pipe-rig/thumb.jpg" alt="Pipe Rig: a hazard-striped drum machine with a green LCD showing sixteen hanging pipes, orange and cyan pads and a step strip" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>Pipe Rig</h3>
-          <p>A crazy techno drum machine played on plastic pipes, oil drums and scrap metal. Hit the pads, build a beat on the 16-step sequencer, turn up the acid filter and dub echo, then export the WAVs for your game.</p>
-          <span class="btn silly-btn">Play the pipes</span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MAKE GAME ART (SpriteForge lives in spriteforge/) ============ -->
-<section id="sprites" class="tools sprites">
-  <div class="wrap">
-    <p class="eyebrow">Free tool</p>
-    <h2>Make your own <span class="hl">pixel sprites</span></h2>
-    <p class="lead">Draw one pixel character and let the computer animate it. A free sprite editor for game students that works on a phone and needs nothing installed.</p>
-    <div class="silly-grid">
-      <a class="silly-card tool-card" href="spriteforge/">
-        <span class="silly-pics one"><img src="spriteforge/thumb.jpg" alt="SpriteForge: a pixel knight on a green LCD drawing screen next to a grid showing twelve animations of the same knight" width="640" height="349" loading="lazy"></span>
-        <span class="silly-txt">
-          <h3>SpriteForge</h3>
-          <p>Draw a 16, 24 or 32 pixel hero, or start from one of 13 characters, and SpriteForge builds 12 animations from it: idle, walk, run, jump, fall, climb, crouch, dash, cast, attack, hit and dead. Test your sprite in a playable level with a ladder, then export a sprite sheet PNG, an atlas JSON and a ready-made Godot 4 SpriteFrames file.</p>
-          <span class="btn silly-btn">Make a sprite</span>
-        </span>
-      </a>
-    </div>
+    <p class="eyebrow">Coming to Steam</p>
+    <h2>Wishlist <span class="hl">Forged in Formation</span></h2>
+    <p>Wishlisting is the single biggest thing you can do for a small studio. It tells Steam to show the game to more players, and Steam will tell you the moment it's out. The store page is live now, with the trailer and screenshots.</p>
+    <a class="btn solid" data-steam href="#wishlist">Wishlist on Steam</a>
+    <div class="steam-widget" id="steam-widget" hidden></div>
   </div>
 </section>
 
@@ -1167,7 +428,7 @@
       <small>&copy; 2026 3BL_Indie. County Down, Northern Ireland.</small>
     </div>
     <div class="links">
-      <a href="#games">Games</a><a href="#trailer">Trailer</a><a href="#screens">Screenshots</a><a href="forged-in-formation.html">Forged in Formation</a><a href="defend-the-drift.html">Defend the Drift</a><a href="the-turn-out-1798.html">The Turn Out: 1798</a><a href="jungle-and-tunnels.html">Jungle &amp; Tunnels</a><a href="trenches-and-tunnels.html">Trenches &amp; Tunnels</a><a href="the-house-is-haunted.html">The House Is Haunted</a><a href="planks-and-powder.html">Planks &amp; Powder</a><a href="bolts-and-boulders.html">Bolts &amp; Boulders</a><a href="games.html">itch.io Games</a><a href="#music">Make game music</a><a href="#sprites">Make pixel sprites</a><a href="about.html">About</a><a href="https://gamesdevnisite.itch.io" target="_blank" rel="noopener">3BL_Indie on itch.io</a><a data-steam href="#wishlist">Wishlist</a>
+      <a href="games.html">All our games</a><a href="forged-in-formation.html">Forged in Formation</a><a href="defend-the-drift.html">Defend the Drift</a><a href="the-turn-out-1798.html">The Turn Out: 1798</a><a href="jungle-and-tunnels.html">Jungle &amp; Tunnels</a><a href="trenches-and-tunnels.html">Trenches &amp; Tunnels</a><a href="the-house-is-haunted.html">The House Is Haunted</a><a href="planks-and-powder.html">Planks &amp; Powder</a><a href="bolts-and-boulders.html">Bolts &amp; Boulders</a><a href="free-stuff.html">Free stuff</a><a href="index.html#news">News</a><a href="about.html">About</a><a href="book/">The book</a><a href="https://gamesdevnisite.itch.io" target="_blank" rel="noopener">3BL_Indie on itch.io</a><a href="https://store.steampowered.com/app/5622490/Forged_in_Formation/" target="_blank" rel="noopener">Wishlist</a>
     </div>
   </div>
 </footer>
@@ -1181,10 +442,6 @@
    https://store.steampowered.com/app/5622490/Forged_in_Formation/ */
 var STEAM_URL = "https://store.steampowered.com/app/5622490/Forged_in_Formation/";
 var STEAM_APP_ID = "5622490";
-/* Defend the Drift's store page: the same, for the button and widget in its own section. */
-/* Defend the Drift is Steam app 5622860: https://store.steampowered.com/app/5622860/Defend_the_Drift/ */
-var DRIFT_STEAM_URL = "https://store.steampowered.com/app/5622860/Defend_the_Drift/";
-var DRIFT_STEAM_APP_ID = "5622860";
 
 (function(){
   document.querySelectorAll('[data-steam]').forEach(function(a){
@@ -1200,46 +457,6 @@ var DRIFT_STEAM_APP_ID = "5622860";
     w.innerHTML = '<iframe src="https://store.steampowered.com/widget/' + encodeURIComponent(STEAM_APP_ID) + '/" title="Forged in Formation on Steam" loading="lazy"></iframe>';
     w.hidden = false;
   }
-  if (DRIFT_STEAM_URL) {
-    document.getElementById('drift-steam-btn').href = DRIFT_STEAM_URL;
-    document.getElementById('drift-steam').hidden = false;
-    if (DRIFT_STEAM_APP_ID) {
-      var d = document.getElementById('drift-steam-widget');
-      d.innerHTML = '<iframe src="https://store.steampowered.com/widget/' + encodeURIComponent(DRIFT_STEAM_APP_ID) + '/" title="Defend the Drift on Steam" loading="lazy"></iframe>';
-      d.hidden = false;
-    }
-  }
-})();
-
-
-/* ---- Gallery: thumbnails open full size in a lightbox, with arrows and Escape ---- */
-(function(){
-  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap'), shots=[], at=0;
-  function show(i){
-    at=(i+shots.length)%shots.length;
-    var b=shots[at], cap=b.querySelector('.cap'); lbImg.src=b.dataset.full; lbImg.alt=b.querySelector('img').alt;
-    lbCap.textContent=cap?cap.textContent:lbImg.alt; lb.classList.add('open');
-  }
-  /* each gallery is its own run of pictures: the arrows stay within one game */
-  document.querySelectorAll('.gallery').forEach(function(g){
-    var own=[].slice.call(g.querySelectorAll('.shot'));
-    own.forEach(function(btn,i){
-      var img=btn.querySelector('img');
-      img.addEventListener('error',function(){ btn.style.display='none'; });
-      btn.addEventListener('click',function(){ shots=own; show(i); });
-    });
-  });
-  function close(){lb.classList.remove('open'); lbImg.src='';}
-  document.getElementById('lb-close').addEventListener('click',close);
-  document.getElementById('lb-prev').addEventListener('click',function(e){e.stopPropagation();show(at-1);});
-  document.getElementById('lb-next').addEventListener('click',function(e){e.stopPropagation();show(at+1);});
-  lb.addEventListener('click',function(e){if(e.target===lb) close();});
-  document.addEventListener('keydown',function(e){
-    if(!lb.classList.contains('open')) return;
-    if(e.key==='Escape') close();
-    if(e.key==='ArrowLeft') show(at-1);
-    if(e.key==='ArrowRight') show(at+1);
-  });
 })();
 
 /* close mobile menu after tapping a link */
