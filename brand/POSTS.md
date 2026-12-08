@@ -108,7 +108,7 @@ Pin it after posting.
 
 > Pull back. Let fly. Smash the castle. Haul the catapult's arm back, watch the dotted arc, and let go: stones trail light across a neon night and castles of wood, stone and glass teeter and crash down. Pultz. #indiegame #indiedev #pixelart
 
-## Sat 31 Oct: #ScreenshotSaturday, Angry Old Men
+## Sat 31 Oct: #ScreenshotSaturday, Angry Old Men (never marked prepared; prepared Tue 8 Dec with #retrogaming in place of #ScreenshotSaturday on X, and #localmultiplayer in place of #pixelart on Instagram, since it is vector art)
 
 **File:** `screenshots/aom_fire.jpg`
 **Reply:** https://gamesdevnisite.itch.io/angry-old-men
