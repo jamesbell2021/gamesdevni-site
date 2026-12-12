@@ -80,7 +80,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="badge-soon"><i></i>Our Steam page is live - wishlist it now</div>
+      <div class="badge-soon"><i></i><span id="fif-badge">Out on Steam on Tuesday 15 December</span></div>
       <h1>Forged in <span>Formation</span></h1>
       <p class="tag">Shape your people. Shape your nation.</p>
       <p class="sub">Round up the scattered rebels of '98 on a Crown-held Caribbean island and lead them out past redcoat volleys, charging boars, alligators and one very angry gaoler. <strong>One button snaps your crowd into Column, Line or Square.</strong> Pick the right shape in time and the danger walks straight past you.</p>
@@ -89,7 +89,7 @@
         <a class="btn" href="#trailer">Watch the trailer</a>
         <a class="btn" href="forged-in-formation.html">About the game</a>
       </div>
-      <div class="cd-label">Coming to Steam as the full game. The store page is up now: wishlist it and Steam will tell you the day it's out.</div>
+      <div class="cd-label" id="fif-when">Out on Steam on Tuesday 15 December 2026, the full game. Wishlist it now and Steam will tell you the moment it's out.</div>
     </div>
 
     <div class="lockup" role="img" aria-label="3BL_Indie studio logo: three figures above the letters 3BL_INDIE">
@@ -149,7 +149,7 @@
         <div class="gc-body">
           <h3><a href="forged-in-formation.html">Forged in Formation</a></h3>
           <p>Round up the rebels of '98 and snap them into Column, Line or Square to get them off the island.</p>
-          <span class="gc-plat">Windows · Steam · Coming soon</span>
+          <span class="gc-plat">Windows · Steam · 15 December</span>
           <div class="gc-links"><a href="forged-in-formation.html">About</a><a href="https://store.steampowered.com/app/5622490/Forged_in_Formation/" target="_blank" rel="noopener">Wishlist</a></div>
         </div>
       </div>
@@ -269,6 +269,12 @@
     <p class="eyebrow">Latest news from 3BL_Indie</p>
     <h2>Fresh from <span class="hl">the studio</span></h2>
     <div class="news-grid">
+      <article class="panel cut news-item">
+        <p class="news-date">12 December 2026 · New</p>
+        <h3>Forged in Formation is out on Steam on 15 December</h3>
+        <p>It's official: Valve has reviewed Forged in Formation and passed it, so the full game, with the ten-level campaign, Skirmish, the 1 Player Battle and the 2 Player Battle, goes on sale on Steam on Tuesday 15 December. Thank you to everyone who wishlisted it, played the test builds and stuck with us through the delays. Wishlist it now and Steam will tell you the moment it's out.</p>
+        <div class="news-links"><a class="btn solid" data-steam href="#wishlist">Wishlist on Steam</a><a class="btn" href="#trailer">Watch the trailer</a></div>
+      </article>
       <article class="panel cut news-item">
         <p class="news-date">4 December 2026</p>
         <h3>Announcing The Turn Out: 1798</h3>
@@ -420,7 +426,7 @@
   <div class="wrap">
     <div>
       <a class="brand" href="#top"><svg viewBox="0 0 21 11" fill="#FF8C2B" style="height:34px" aria-hidden="true"><use href="#figs"/></svg><svg viewBox="0 0 56 7" fill="#FF8C2B" style="height:22px" aria-hidden="true"><use href="#letters"/></svg></a>
-      <small>Forged in Formation - coming to Steam, wishlist it now</small>
+      <small>Forged in Formation - out on Steam 15 December 2026</small>
       <small>Defend the Drift - wishlist now on Steam, coming 22 January 2027</small>
       <small>The House Is Haunted - out now on itch.io, early access</small>
       <small>Out now on the Microsoft Store: Planks &amp; Powder and Bolts &amp; Boulders</small>
@@ -457,6 +463,18 @@ var STEAM_APP_ID = "5622490";
     w.innerHTML = '<iframe src="https://store.steampowered.com/widget/' + encodeURIComponent(STEAM_APP_ID) + '/" title="Forged in Formation on Steam" loading="lazy"></iframe>';
     w.hidden = false;
   }
+})();
+
+/* Release day for Forged in Formation: 15 December 2026 (UK date) */
+(function(){
+  var d=new Date(), day=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()), rel=Date.UTC(2026,11,15);
+  var left=Math.round((rel-day)/864e5), b=document.getElementById('fif-badge'), w=document.getElementById('fif-when');
+  if(!b) return;
+  if(left>1){ b.textContent='Out on Steam in '+left+' days: Tuesday 15 December'; }
+  else if(left===1){ b.textContent='Out on Steam tomorrow, Tuesday 15 December'; }
+  else if(left===0){ b.textContent='Out today on Steam'; w.textContent='Forged in Formation comes out on Steam today, Tuesday 15 December. The full game.'; }
+  else { b.textContent='Out now on Steam'; w.textContent='Forged in Formation is out now on Steam: the full game.';
+    document.querySelectorAll('[data-steam]').forEach(function(a){ if(/Wishlist/.test(a.textContent)) a.textContent='Get it on Steam'; }); }
 })();
 
 /* close mobile menu after tapping a link */
