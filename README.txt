@@ -359,12 +359,14 @@ sub-gallery of four nmt_ja_*.jpg screenshots (title menu, a wave banner, the
 boss fight and game over), taken on 13 October 2026 with the game switched to
 Japanese and its phone controls on.
 
-Geode (on itch.io since 20 October 2026, Windows and Linux, $5.99 or more,
-https://gamesdevnisite.itch.io/geode) has its own section, #geode, at the top
-of games.html, and a card in both grids. Its trailer is the YouTube video from
-its itch.io page (SSZp-fdo7CY); the six geode_*.jpg screenshots are the
-itch.io page's own. The section embeds itch.io's buy widget (project 5197472);
-on screens under 600px a "Get Geode on itch.io" button shows in its place.
+GEODE (version 1.0, December 2026, $9.99 on
+https://gamesdevnisite.itch.io/geode for Windows, Linux and Android) has its own
+page, geode.html, a strip under the front page's hero (#geode, because every GEODE
+video ends on gamesdevni.site), the first card in both grids and a short #geode
+section on games.html. The words come from itch/description.html in the repo
+jamesbell2021/geode; the geode1_*.jpg pictures and the video/geode_*.mp4 loops come
+from its itch.io kit, and video/geode_trailer.mp4 is the YouTube trailer, made smaller.
+When the front page needs its space back, delete the geo-strip section.
 
 Rust & Iron: Vertical Decay (on itch.io since October 2026, Windows, Linux
 and Android, https://gamesdevnisite.itch.io/rust-and-iron) has its own
