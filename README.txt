@@ -1,5 +1,15 @@
 3BL_Indie - Forged in Formation website (rebuilt 1 October 2026; the studio is 3BL_Indie from 18 October 2026)
 
+DRONES & TUNNELS, IN DEVELOPMENT (added 25 December 2026): the third game in the
+Trenches & Tunnels series isn't out and has no store page yet, so it has its own
+"In development" group, between "Coming to Steam" and "Out now", in the card grids on
+index.html and games.html, and the first card in Latest news
+(index.html#drones-and-tunnels, which both cards link to). The card is
+<div class="game-card wide">: one wide card with the picture beside the words (styles in
+the last block of site.css). Pictures: screenshots/dt_robot_tank_thumb.jpg and
+screenshots/dt_drone_tower_thumb.jpg, from the game. When it gets a page or a store
+link, point both cards at it; when it's out, move the card to "Out now" and drop "wide".
+
 MAKING-OF BOOK (added 30 November 2026): book/ is "Hold the Line: The Making of
 Forged in Formation", a page-turning web book for students (gamesdevni.site/book).
 book/index.html holds the whole text and paginates it in the browser (StPageFlip,

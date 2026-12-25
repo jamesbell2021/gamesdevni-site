@@ -746,3 +746,17 @@ nav ul a.nav-music:hover{background:#ff4fa3;color:var(--bg);text-shadow:none}
 .turnout ul.ticks li::before{background:#d9b45a}
 .turnout .to-wip{margin-top:18px;max-width:78ch;border-left:4px solid #d9b45a;background:rgba(217,180,90,.12);padding:14px 18px;color:#efe3c4;font-size:15px}
 .turnout .to-wip strong{color:#d9b45a}
+
+/* ---- In development: one wide card with the picture beside the words, and a picture in a news item (25 December 2026) ---- */
+.game-card.wide{grid-column:1/-1;flex-direction:row;border-top:1px solid var(--line);border-left:3px solid var(--c)}
+.game-card.wide .gc-shot{flex:0 0 46%}
+.game-card.wide .gc-body{padding:26px 28px 22px;gap:14px}
+.game-card.wide h3{font-size:clamp(20px,2.6vw,30px)}
+.game-card.wide p{font-size:15px;line-height:1.6;flex:0 1 auto}
+.game-card.wide .gc-links{margin-top:auto;justify-content:flex-start;gap:8px 24px}
+@media(max-width:760px){
+  .game-card.wide{flex-direction:column;border-left:1px solid var(--line);border-top:3px solid var(--c)}
+  .game-card.wide .gc-shot{flex:none}
+  .game-card.wide .gc-body{padding:16px}
+}
+.news-item .news-pic{width:100%;height:auto;margin:2px 0 14px;box-shadow:0 0 0 1px var(--line)}
