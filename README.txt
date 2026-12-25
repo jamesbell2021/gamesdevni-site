@@ -10,6 +10,12 @@ the last block of site.css). Pictures: screenshots/dt_robot_tank_thumb.jpg and
 screenshots/dt_drone_tower_thumb.jpg, from the game. When it gets a page or a store
 link, point both cards at it; when it's out, move the card to "Out now" and drop "wide".
 
+FORGED IN FORMATION IS OUT (tidied 25 December 2026): its card is first under "Out now"
+on both pages. The front page's four posts from before release (14, 18 and 22 November,
+12 December) and the release-day countdown script are gone; they're in the repo's
+history. The front page says "Out now on Steam" at the top and in the 15 December post,
+and the section at the bottom (still #wishlist, for old links) asks for a review.
+
 MAKING-OF BOOK (added 30 November 2026): book/ is "Hold the Line: The Making of
 Forged in Formation", a page-turning web book for students (gamesdevni.site/book).
 book/index.html holds the whole text and paginates it in the browser (StPageFlip,
