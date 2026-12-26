@@ -171,8 +171,9 @@ copy the two files from its dist/ folder over these.
 Updated 26 December 2026 (second version): Million Pound Pudding and Deal or
 Humbug!, The Big Money Night (both in a row), and start.sh for the Steam Deck.
 The page got an "Updated" note, a section on the two games and Steam Deck
-steps. The download links carry ?v=2 so browsers fetch the new files; bump it
-on the next update. The page swaps its
+steps. Third build the same day: a clear warning when the computer isn't on the
+Wi-Fi or the game is started twice. The download links carry ?v=3 so browsers
+fetch the new files; bump it on the next update. The page swaps its
 buttons for a thank-you from 6 January 2027 (END in its script), and its
 front-page card (#xmas-party, under Carpet Grand Prix) goes when the whole
 Christmas section comes down on 7 January. To remove it for good, delete the
