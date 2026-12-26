@@ -165,8 +165,14 @@ hero picture is the game on a drawn 1980s telly (img/tv-lobby.jpg and
 tv-reveal.jpg, made with a Python script from game screenshots); the other
 screenshots sit in CSS wood-effect tellies (fonts copied from carpet-grand-prix/
 so it stands on its own). Downloads in christmas-day-party/downloads/: a
-single program with no install (built with yao-pkg from the game repo:
-npm run build), Windows zip 23 MB, Linux tar.gz 29 MB. The page swaps its
+single program with no install, Windows zip 24 MB, Linux and Steam Deck
+tar.gz 29 MB. To update them, run tools/make_downloads.sh in the game repo and
+copy the two files from its dist/ folder over these.
+Updated 26 December 2026 (second version): Million Pound Pudding and Deal or
+Humbug!, The Big Money Night (both in a row), and start.sh for the Steam Deck.
+The page got an "Updated" note, a section on the two games and Steam Deck
+steps. The download links carry ?v=2 so browsers fetch the new files; bump it
+on the next update. The page swaps its
 buttons for a thank-you from 6 January 2027 (END in its script), and its
 front-page card (#xmas-party, under Carpet Grand Prix) goes when the whole
 Christmas section comes down on 7 January. To remove it for good, delete the
