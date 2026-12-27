@@ -109,7 +109,8 @@ footer p{margin:0 0 8px}
     </ul>
   </header>
 
-  <div class="tag" id="tag">
+  <!-- Closed: "over" shows the thank-you. The downloads were deleted on 27 December 2026 (README.txt says how to get them back) -->
+  <div class="tag over" id="tag">
     <div class="open">
       <h2>Happy Christmas! Here's your present.</h2>
       <p>Free to download until Christmas Day. Unwrap it, plug in the telly, and get the family round.</p>
@@ -184,8 +185,8 @@ footer p{margin:0 0 8px}
 (function () {
   // The present is free until the end of Christmas Day (in the visitor's own
   // time zone). After that the download buttons are replaced by a thank-you.
-  // To change the date, edit END. The files themselves stay in downloads/
-  // until they're deleted from the repo (see README.txt).
+  // To change the date, edit END. The files themselves were deleted on
+  // 27 December 2026, so put them back first (see README.txt).
   var END = new Date(2026, 11, 26, 0, 0, 0);
   var tag = document.getElementById('tag');
   var out = document.getElementById('countdown');

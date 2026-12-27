@@ -51,9 +51,9 @@ itch/trailer/SeaTheyAreAngry-gameplay.mp4 in the game's repo. Its section's colo
 site doesn't give one: when it has a page, add the link to the section, both cards and the
 post.
 
-SIZE (27 December 2026): the site is 998 MB, counting a MB as a million bytes, and GitHub
-Pages allows about 1 GB, so something has to go before anything else big comes in.
-carpet-grand-prix/downloads/ (61 MB) is the first thing that can.
+SIZE (27 December 2026): the site is 937 MB, counting a MB as a million bytes, and GitHub
+Pages allows about 1 GB. Carpet Grand Prix's downloads (61 MB) went on 27 December to make
+room for Fire & Fealty.
 
 DRONES & TUNNELS, IN DEVELOPMENT (added 25 December 2026): the third game in the
 Trenches & Tunnels series isn't out and has no store page yet, so it has its own
@@ -244,9 +244,9 @@ carpet-grand-prix/downloads/ (about 61 MB together). The front page's
 Christmas section has a card linking to it (#xmas-gift). From 26 December
 2026 the page swaps its download buttons for a thank-you and the front-page
 card removes itself (END in the page's script; the date in the Christmas
-script on index.html). The files are still reachable by direct link until
-deleted, so after Christmas delete carpet-grand-prix/downloads/ (or the
-whole folder and the card). To update the game, replace the two downloads
+script on index.html). The files were deleted on 27 December 2026; they're in the
+repo's history at commit 6698254 if they're ever wanted (put them back in
+downloads/, take "over" off the tag in the page and change END). To update the game, replace the two downloads
 with new builds from the cars repo (export presets "Windows Desktop" and
 "Linux", packaged with READ_ME.txt and the font licences).
 
