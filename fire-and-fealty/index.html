@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fire &amp; Fealty · a free medieval tabletop battle from 3BL_Indie</title>
+<meta name="description" content="A free medieval battle in painted lead for one or two players. Nine battles with bows, fire arrows, siege engines and a ten-sided die. Play it in your browser, or download it for Windows and Linux.">
+<link rel="canonical" href="https://gamesdevni.site/fire-and-fealty/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fire &amp; Fealty · a free gift from 3BL_Indie">
+<meta property="og:description" content="A medieval battle in painted lead, on somebody's table in 1986. Free in your browser, and for Windows and Linux.">
+<meta property="og:url" content="https://gamesdevni.site/fire-and-fealty/">
+<meta property="og:image" content="https://gamesdevni.site/fire-and-fealty/img/siege.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0605">
+<link rel="icon" href="play/index.icon.png">
+<link rel="apple-touch-icon" href="play/index.apple-touch-icon.png">
+<link rel="preload" href="fonts/jacquard-24.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fire & Fealty's page. It wears the game's own clothes: Jacquard 24 and Jersey 15 (SIL Open Font Licence, see
+   fonts/), the brass-cornered panels, and the row of diamonds that marks the steps of a turn.
+   play/ and downloads/ are filled by tools/site_pack.py in the game's folder: see README.txt at the top of the site. */
+@font-face{font-family:Jacquard;src:url(fonts/jacquard-24.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Jersey;src:url(fonts/jersey-15.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--night:#0b0605;--panel:#1c110d;--wood:#2b1812;--ink:#f3e3bd;--dim:#c5ad86;--gold:#ffbd4d;--brass:#c9a227;--red:#b3261e;--blue:#7fa8ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--night);scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:var(--night);font:22px/1.4 Jersey,ui-monospace,Consolas,monospace;overflow-x:clip}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+a{color:var(--gold)}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:Jacquard,Georgia,serif;font-weight:400;color:var(--gold);line-height:.95;margin:0}
+h2{font-size:clamp(42px,5vw,60px);text-shadow:3px 3px 0 #59100a;margin-bottom:18px}
+h3{font-weight:400;font-size:27px;line-height:1.1;margin:0;color:var(--gold)}
+p{margin:0 0 14px;max-width:62ch}
+nav{display:flex;justify-content:space-between;gap:16px;padding:14px 0}
+nav a{color:var(--dim);text-decoration:none}
+
+/* The panel from the game: a brass line, a dark one, and a square stud on each corner */
+.panel{--s:9px;position:relative;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--brass) border-box;border:3px solid transparent;box-shadow:0 0 0 3px #0b0605,0 0 0 4px #5a431a}
+.panel::before{content:"";position:absolute;inset:-6px;pointer-events:none;background:
+  linear-gradient(var(--gold) 0 0) 0 0,linear-gradient(var(--gold) 0 0) 100% 0,linear-gradient(var(--gold) 0 0) 0 100%,linear-gradient(var(--gold) 0 0) 100% 100%;background-size:var(--s) var(--s);background-repeat:no-repeat}
+
+/* ---- The table: the picture, and then the game itself ---- */
+.table{margin-block:6px 0;aspect-ratio:16/9;max-height:calc(100dvh - 90px);width:100%;background:#000}
+.table>img,.table>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.lay{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px;padding:70px clamp(18px,3.5vw,44px) clamp(18px,3vw,38px);background:linear-gradient(#0b060500,#0b0605d9 45%)}
+h1{font-size:clamp(64px,10.5vw,142px);text-shadow:4px 4px 0 #59100a}
+.lay p{margin:6px 0 0;max-width:46ch;text-wrap:balance;line-height:1.2;font-size:clamp(20px,2.2vw,27px)}
+.btn{display:inline-block;font:inherit;font-size:27px;line-height:1.1;text-decoration:none;text-align:center;color:var(--ink);background:var(--wood);border:3px solid var(--brass);padding:13px 30px 14px;cursor:pointer}
+.btn small{display:block;font-size:19px;color:var(--dim)}
+.btn:hover{background:#4a2417;color:var(--ink)}
+.btn.go{background:var(--red);font-size:36px;padding:16px 46px 18px}
+.btn.go:hover{background:#d2382c}
+.under{max-width:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:14px 0 0;color:var(--dim);font-size:20px}
+
+section{margin-top:clamp(48px,6vw,84px)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.keep{padding:24px clamp(18px,2.4vw,30px) 26px}
+.keep h2{font-size:clamp(38px,4vw,50px)}
+.dl{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 0}
+.dl .btn{flex:1 1 180px}
+
+/* ---- Why it was made, in James's own words ---- */
+.why blockquote{margin:0}
+.why blockquote p{font:400 clamp(36px,5vw,62px)/1.02 Jacquard,Georgia,serif;color:var(--ink);max-width:none;margin:0;text-wrap:balance}
+.why .by{color:var(--dim);margin:14px 0 0}
+
+/* ---- A turn: the game's own track of diamonds ---- */
+.turn{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.turn li{position:relative;padding:44px 18px 0 0}
+.turn li::before{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;background:var(--brass);transform:rotate(45deg)}
+.turn li::after{content:"";position:absolute;left:34px;right:8px;top:12px;height:3px;background:#5a431a}
+.turn li:last-child::after{display:none}
+.turn li:nth-child(5)::before{background:#ff5b4a}
+.turn p{margin:6px 0 0;color:var(--dim);font-size:20px;line-height:1.25}
+
+/* ---- The nine battles ---- */
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,4vw,56px)}
+.boards ul{list-style:none;margin:10px 0 0;padding:0}
+.boards li{padding:12px 0 13px;border-top:2px solid #3a251a}
+.boards li b{font-weight:400;color:var(--ink);font-size:25px}
+.boards li span{display:block;color:var(--dim);font-size:20px;line-height:1.25}
+.boards li em{font-style:normal;color:var(--night);background:var(--gold);font-size:18px;padding:1px 8px 2px;margin-left:8px;white-space:nowrap}
+
+.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.shots figure{margin:0;grid-column:span 2}
+.shots figure:nth-child(-n+2){grid-column:span 3}
+.shots img{width:100%;border:3px solid var(--brass)}
+.shots figcaption{margin-top:8px;color:var(--dim);font-size:20px;line-height:1.25}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:21px}
+th,td{text-align:left;font-weight:400;vertical-align:top;padding:8px 14px 9px 0;border-top:2px solid #3a251a}
+thead th{color:var(--gold);border:0}
+tbody th{color:var(--ink)}
+td{color:var(--dim)}
+code{font:inherit;color:var(--ink);background:#000;padding:0 7px 2px}
+.notes p{color:var(--dim)}
+.notes b{font-weight:400;color:var(--ink)}
+footer{margin-top:clamp(48px,6vw,84px);padding:22px 0 44px;border-top:3px solid var(--brass);color:var(--dim);font-size:20px}
+footer p{max-width:none;margin:0 0 8px}
+
+@media(max-width:900px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .turn{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+  .turn li:nth-child(3)::after{display:none}
+}
+@media(max-width:700px){
+  body{font-size:21px}
+  /* Too small to write on: the words go under the picture */
+  .table{aspect-ratio:auto;max-height:none}
+  .table>img{position:static;height:auto;aspect-ratio:16/9;object-position:50% 40%}
+  .lay{position:static;background:none;padding:18px 18px 22px}
+  .btn.go{width:100%}
+  .boards,.turn{grid-template-columns:minmax(0,1fr)}
+  .turn{row-gap:0}
+  .turn li{padding:0 0 20px 40px}
+  .turn li::after,.turn li:nth-child(3)::after{display:block;left:12px;right:auto;top:32px;bottom:2px;height:auto;width:3px}
+  .turn li:last-child::after{display:none}
+  .shots figure:nth-child(n){grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a href="../free-stuff.html">&lt; Back to 3BL_Indie</a>
+  <a href="../games.html">Our games</a>
+</nav>
+
+<main>
+  <header class="wrap">
+    <div class="table panel" id="table">
+      <img src="img/table.jpg" width="1280" height="720" alt="A war-table in a wood-panelled room in 1986. A stone castle with a moat stands on a board of green hexes, with painted lead soldiers in red and blue lined up on both sides. Behind it are a home computer, a video recorder and a cassette deck.">
+      <div class="lay" id="lay">
+        <div>
+          <h1>Fire &amp; Fealty</h1>
+          <p>A medieval battle in painted lead, for one or two. It's a free gift from us to you.</p>
+        </div>
+        <a class="btn go" id="play" href="play/">Play</a>
+      </div>
+    </div>
+    <p class="under"><span>The first go downloads about 65 MB. Best on a computer or tablet, and there are touch controls for phones.</span><a href="play/" id="alone">Open it on a page of its own</a></p>
+  </header>
+
+  <section class="wrap why" aria-label="Why we made it">
+    <blockquote><p>Inspired by a game my brother and I loved and played together in the 1980s. Happy memories.</p></blockquote>
+    <p class="by">James, 3BL_Indie</p>
+  </section>
+
+  <section class="wrap two" id="download">
+    <div>
+      <h2>Somebody has set fire to the barn</h2>
+      <p>The table's laid, and it's 1986 again. The telly's on in the corner, there are crisps by the dice, and two wee armies are squaring up across the table.</p>
+      <p>Pick your figures up, put them down, roll the die, and leave the fallen where they drop. Bowmen shoot twice a turn. Hand cannons hit hardest of all, and sometimes go off in the gunner's face. Fire arrows light thatch, fire spreads, and anyone indoors runs or burns.</p>
+      <p>Play against the computer, or against somebody beside you at the same screen.</p>
+    </div>
+    <div class="panel keep">
+      <h2>Keep a copy</h2>
+      <p>The same game to play without the internet. There's nothing to install: unzip it and run it.</p>
+      <div class="dl">
+        <a class="btn" href="downloads/FireAndFealty_Windows.zip?v=1.2.2" download>Windows<small>64-bit, zip, 58 MB</small></a>
+        <a class="btn" href="downloads/FireAndFealty_Linux.tar.gz?v=1.2.2" download>Linux<small>64-bit, tar.gz, 52 MB</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>How a turn goes</h2>
+    <ol class="turn">
+      <li><h3>Short bows</h3><p>Archers loose their first arrows, plain or burning.</p></li>
+      <li><h3>Crossbows and guns</h3><p>They hit harder, but whoever shoots stands still. Siege engines go now too.</p></li>
+      <li><h3>Move</h3><p>Through doors, up ladders, round the back.</p></li>
+      <li><h3>Short bows again</h3><p>A second shot, at whatever just moved.</p></li>
+      <li><h3>Hand to hand</h3><p>Gang up on somebody and the odds go your way.</p></li>
+      <li><h3>Recover</h3><p>The stunned get back on their feet, if they're left alone.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2>Nine battles, four boards</h2>
+    <div class="boards">
+      <div><h3>The village</h3><ul>
+        <li><b>Sir Gilbert's Bad Day</b><em>Start with this one</em><span>One cross knight, three squires, a hangover, and a village full of outlaws. 12 turns.</span></li>
+        <li><b>Tax Day</b><span>The reeve's men have come for the harvest, and it's hidden in the great barn. 8 turns.</span></li></ul></div>
+      <div><h3>The forest</h3><ul>
+        <li><b>Ambush at the Copse</b><span>Get Sir Richard past the bows in the trees, or stop him. 10 turns.</span></li>
+        <li><b>The Poacher's Run</b><span>Three poachers, the lord's deer, and hounds behind them. 10 turns.</span></li></ul></div>
+      <div><h3>The crossroads</h3><ul>
+        <li><b>Meeting at the Pool</b><span>Two patrols, and the only water for miles. 8 turns.</span></li>
+        <li><b>The Brothers' Quarrel</b><span>Their father left the manor to whichever is still standing. 15 turns.</span></li></ul></div>
+      <div><h3>Blackthorn Castle</h3><ul>
+        <li><b>The Siege of Blackthorn</b><span>A ram, a bombard and a trebuchet against stone. 14 turns.</span></li>
+        <li><b>Escalade at Dawn</b><span>Six ladders, and a garrison that's still asleep. 10 turns.</span></li>
+        <li><b>The Great Assault</b><span>Four turns of bombardment, then the horns sound. 16 turns.</span></li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>On the table</h2>
+    <div class="shots">
+      <figure><img src="img/siege.jpg" width="1280" height="720" loading="lazy" alt="The whole castle board from above, with the red army and its siege engines drawn up across the moat from the blue garrison">
+        <figcaption>The Siege of Blackthorn, before anybody has done anything daft.</figcaption></figure>
+      <figure><img src="img/eye-level.jpg" width="1280" height="720" loading="lazy" alt="Table height, behind the red gunners: a bombard and a trebuchet point at the castle wall, with a computer and a hi-fi in the background">
+        <figcaption>Lean down to table height and see what your gunner can see.</figcaption></figure>
+      <figure><img src="img/fire.jpg" width="1280" height="720" loading="lazy" alt="Flames and smoke rising from a stone house while red soldiers close in and a blue figure stands outside">
+        <figcaption>Fire spreads, and smoke blinds.</figcaption></figure>
+      <figure><img src="img/sir-gilbert.jpg" width="1280" height="720" loading="lazy" alt="A mounted knight in red and gold charging through a doorway at three blue outlaws">
+        <figcaption>Sir Gilbert, not at his best.</figcaption></figure>
+      <figure><img src="img/taking-aim.jpg" width="1280" height="720" loading="lazy" alt="The game's own panels: whose turn it is, a peasant's card with attack and defence, and the odds of the shot being lined up">
+        <figcaption>The game works out the odds before you roll.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2>Controls</h2>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">To do this</th><th scope="col">Mouse and keys</th><th scope="col">Touch</th><th scope="col">Gamepad</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pick up, choose a target</th><td>Left click</td><td>Tap, then tap again</td><td>A</td></tr>
+          <tr><th scope="row">Put down</th><td>Right click</td><td>Tap empty ground</td><td>B</td></tr>
+          <tr><th scope="row">Slide the table</th><td>Drag, or WASD</td><td>One finger</td><td>Left stick</td></tr>
+          <tr><th scope="row">Turn and tilt</th><td>Right drag, or Q and E</td><td>Two fingers</td><td>Right stick</td></tr>
+          <tr><th scope="row">Lean in and out</th><td>Wheel</td><td>Pinch</td><td>Triggers</td></tr>
+          <tr><th scope="row">Take back a move</th><td>U</td><td>Button</td><td>Back</td></tr>
+          <tr><th scope="row">End the step</th><td>Enter</td><td>Button</td><td>X</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="notes">
+      <h2>Good to know</h2>
+      <p><b>Your battle saves itself</b> as you go. In the browser it's kept on that device, so clearing your browsing data clears it.</p>
+      <p><b>If Windows warns you:</b> we're a small studio and the program isn't signed, so Windows may say it "protected your PC". Click More info, then Run anyway.</p>
+      <p><b>On Linux:</b> extract the file and run <code>./FireAndFealty.x86_64</code></p>
+      <p><b>Running slowly?</b> In Options, set Sharpness to a smaller number.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Made by 3BL_Indie in County Down, with Godot. Inspired by the rules of Cry Havoc (Standard Games, 1981). An independent fan remake, not connected with the original's makers or publisher.</p>
+  <p>&copy; 3BL_Indie, <a href="../">gamesdevni.site</a></p>
+</footer>
+<script>
+{
+  // The game loads only when somebody asks for it. Phones, and anyone opening the link in a new tab, get play/ by itself.
+  document.getElementById('play').addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(max-width: 700px)').matches) return;
+    e.preventDefault();
+    const game = document.createElement('iframe');
+    game.src = 'play/';
+    game.title = 'Fire & Fealty';
+    game.allow = 'autoplay; fullscreen; gamepad';
+    game.allowFullscreen = true;
+    document.getElementById('lay').hidden = true;
+    document.getElementById('table').append(game);
+    game.focus();
+  });
+}
+</script>
+</body>
+</html>

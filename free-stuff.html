@@ -67,8 +67,9 @@
   <div class="wrap">
     <p class="eyebrow">Nothing to buy</p>
     <h1>Free <span>stuff</span></h1>
-    <p class="lead">Christmas presents, daft wee games we made for the kids, and the music and sprite makers we use with games students. Most play right here in your browser.</p>
+    <p class="lead">A medieval tabletop battle, Christmas presents, daft wee games we made for the kids, and the music and sprite makers we use with games students. Most play right here in your browser.</p>
     <div class="itch-actions" style="justify-content:flex-start">
+      <a class="btn gold" href="#fealty">Fire &amp; Fealty</a>
       <a class="btn gold" href="#christmas" data-xmas-link>Christmas presents</a>
       <a class="btn" href="#silly">Silly stuff</a>
       <a class="btn" href="#music">Make game music</a>
@@ -76,6 +77,53 @@
     </div>
   </div>
 </header>
+
+<!-- ============ FIRE & FEALTY: a free gift, with no closing date (its own page: fire-and-fealty/). The game itself loads only on Play. ============ -->
+<style>
+.fealty{border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 0,rgba(201,162,39,.12),transparent 60%),#0b0605}
+.fealty h2 .hl{color:#FFBD4D}
+.ff-frame{position:relative;aspect-ratio:16/9;margin-top:26px;border:3px solid #C9A227;background:#000 center/cover;overflow:hidden}
+.ff-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ff-play{position:absolute;inset:0;display:grid;place-content:end center;padding:0 16px 7%;text-decoration:none;background:linear-gradient(transparent 45%,rgba(11,6,5,.75))}
+.ff-play span{background:#B3261E;border:3px solid #C9A227;color:#F3E3BD;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(14px,2vw,20px);padding:14px 30px;text-align:center}
+.ff-play:hover span{background:#d2382c}
+.ff-play:focus-visible{outline:3px solid #F3E3BD;outline-offset:-8px}
+.ff-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.fealty .ff-why{color:#FFBD4D;margin-top:18px}
+.fealty .eyebrow,.fealty .video-note{color:#C5AD86}
+</style>
+<section id="fealty" class="fealty" aria-label="Fire &amp; Fealty, a free gift from 3BL_Indie">
+  <div class="wrap">
+    <p class="eyebrow">A free gift from the studio</p>
+    <h2>Fire <span class="hl">&amp; Fealty</span></h2>
+    <p class="lead">A medieval battle in painted lead, fought on somebody's table in 1986. Nine battles for one or two of you, with bows, fire arrows, siege engines and a ten-sided die. Play it here, or download it for Windows or Linux and keep it.</p>
+    <p class="ff-why">"Inspired by a game my brother and I loved and played together in the 1980s. Happy memories." James</p>
+    <div class="ff-frame" id="ff-frame" style="background-image:url('fire-and-fealty/img/table.jpg')">
+      <a class="ff-play" id="ff-play" href="fire-and-fealty/play/"><span>Play Fire &amp; Fealty</span></a>
+    </div>
+    <div class="ff-go">
+      <a class="btn gold" href="fire-and-fealty/downloads/FireAndFealty_Windows.zip?v=1.2.2" download>Windows, 58 MB</a>
+      <a class="btn gold" href="fire-and-fealty/downloads/FireAndFealty_Linux.tar.gz?v=1.2.2" download>Linux, 52 MB</a>
+      <a class="btn" href="fire-and-fealty/play/" target="_blank" rel="noopener">Play full screen</a>
+      <a class="btn" href="fire-and-fealty/">How to play</a>
+    </div>
+    <p class="video-note">The first go in the browser downloads about 65 MB. Best on a computer or tablet. Your battle is saved on your own device. If Windows says it "protected your PC", choose More info, then Run anyway: we're a small studio and the program isn't signed.</p>
+  </div>
+</section>
+<script>
+document.getElementById('ff-play').addEventListener('click', function (e) {
+  // Phones, and anyone opening it in a new tab, get the game on a page of its own; bigger screens play it in place.
+  if (e.metaKey || e.ctrlKey || e.shiftKey || window.matchMedia('(max-width: 700px)').matches) return;
+  e.preventDefault();
+  var f = document.createElement('iframe');
+  f.src = 'fire-and-fealty/play/';
+  f.title = 'Fire & Fealty';
+  f.allow = 'autoplay; fullscreen; gamepad';
+  f.setAttribute('allowfullscreen', '');
+  this.parentNode.replaceChild(f, this);
+  f.focus();
+});
+</script>
 
 <!-- ============ CHRISTMAS (takes itself down after Twelfth Night: see the script below) ============ -->
 <section id="christmas" class="xmas" aria-label="Happy Christmas from 3BL">

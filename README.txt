@@ -1,5 +1,22 @@
 3BL_Indie - Forged in Formation website (rebuilt 1 October 2026; the studio is 3BL_Indie from 18 October 2026)
 
+FIRE & FEALTY (added 27 December 2026): a free gift with no closing date. A medieval
+tabletop battle (Godot 4.3, from the Animation- repo, folder fire-and-fealty/) that plays
+in the browser and downloads for Windows and Linux. Its page is fire-and-fealty/index.html.
+It also plays in place on free-stuff.html (#fealty, first on the page, above the Christmas
+section and with its own styles, so it stays when Christmas comes down). There's a card
+under "Free" on games.html and one in Latest news on index.html. The quote about the game
+James and his brother played is in James's own words.
+  - fire-and-fealty/play/ is the browser version. It has no engine of its own: it uses
+    silly/costa-chaos/engine.* (the very same Godot 4.3 files), which saves 35 MB. Keep
+    those files even if Costa Chaos goes.
+  - To update it: export Web, Windows Desktop and Linux in the game's folder, run
+    python3 tools/site_pack.py PATH_TO_THIS_SITE there, and change ?v= on the four download
+    links (two on its page, two on free-stuff.html). The script fills play/ and downloads/
+    and says how big the site is.
+  - GitHub Pages allows a site 1 GB, and with this the site is about 951 MB. The quickest
+    room to win back is carpet-grand-prix/downloads/ (61 MB): see Carpet Grand Prix below.
+
 DRONES & TUNNELS, IN DEVELOPMENT (added 25 December 2026): the third game in the
 Trenches & Tunnels series isn't out and has no store page yet, so it has its own
 "In development" group, between "Coming to Steam" and "Out now", in the card grids on
