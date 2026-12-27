@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Everything free in one place: moved off the home page on 8 December 2026. -->
-<title>Free games and game-making tools | 3BL_Indie: Christmas games, silly games, chiptune music makers and a sprite maker</title>
-<meta name="description" content="Free games and tools from 3BL_Indie in County Down: Christmas games to play in your browser or download, silly games for the kids, chiptune music makers and SpriteForge, a free pixel sprite maker for game students.">
+<title>Free games and game-making tools | 3BL_Indie: New Year gifts, silly games, chiptune music makers and a sprite maker</title>
+<meta name="description" content="Free games and tools from 3BL_Indie in County Down: New Year gifts to download or play in your browser, silly games for the kids, chiptune music makers and SpriteForge, a free pixel sprite maker for game students.">
 <link rel="canonical" href="https://gamesdevni.site/free-stuff.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free games and tools from 3BL_Indie">
-<meta property="og:description" content="Free games and tools from 3BL_Indie in County Down: Christmas games to play in your browser or download, silly games for the kids, chiptune music makers and SpriteForge, a free pixel sprite maker for game students.">
+<meta property="og:description" content="Free games and tools from 3BL_Indie in County Down: New Year gifts to download or play in your browser, silly games for the kids, chiptune music makers and SpriteForge, a free pixel sprite maker for game students.">
 <meta property="og:url" content="https://gamesdevni.site/free-stuff.html">
-<meta property="og:image" content="https://gamesdevni.site/christmas/poster.jpg">
+<meta property="og:image" content="https://gamesdevni.site/brand/new-year-2027.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://gamesdevni.site/christmas/poster.jpg">
+<meta name="twitter:image" content="https://gamesdevni.site/brand/new-year-2027.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 11'%3E%3Cg fill='%23FF8C2B'%3E%3Crect x='1' y='2' width='3' height='2'/%3E%3Crect x='0' y='4' width='5' height='2'/%3E%3Crect x='1' y='6' width='3' height='2'/%3E%3Crect x='1' y='8' width='1' height='2'/%3E%3Crect x='3' y='8' width='1' height='2'/%3E%3Crect x='0' y='10' width='2' height='1'/%3E%3Crect x='3' y='10' width='2' height='1'/%3E%3Crect x='9' y='0' width='3' height='2'/%3E%3Crect x='7' y='2' width='7' height='4'/%3E%3Crect x='8' y='6' width='5' height='1'/%3E%3Crect x='8' y='7' width='2' height='3'/%3E%3Crect x='11' y='7' width='2' height='3'/%3E%3Crect x='7' y='10' width='3' height='1'/%3E%3Crect x='11' y='10' width='3' height='1'/%3E%3Crect x='17' y='2' width='3' height='2'/%3E%3Crect x='16' y='4' width='5' height='2'/%3E%3Crect x='17' y='6' width='3' height='2'/%3E%3Crect x='17' y='8' width='1' height='2'/%3E%3Crect x='19' y='8' width='1' height='2'/%3E%3Crect x='16' y='10' width='2' height='1'/%3E%3Crect x='19' y='10' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css?v=20261208a">
+<script src="new-year.js?v=20261227a"></script>
+<link rel="stylesheet" href="site.css?v=20261227a">
 </head>
 <body>
 
@@ -63,13 +64,13 @@
 </nav>
 
 <!-- ============ FREE STUFF ============ -->
-<header class="games-hero" id="top" style="padding-top:120px">
+<header class="games-hero" id="top" style="padding-top:120px" data-ny-sky>
   <div class="wrap">
-    <p class="eyebrow">Nothing to buy</p>
+    <p class="eyebrow"><span data-new-year>Happy New Year · </span>Nothing to buy</p>
     <h1>Free <span>stuff</span></h1>
-    <p class="lead">Christmas presents, daft wee games we made for the kids, and the music and sprite makers we use with games students. Most play right here in your browser.</p>
+    <p class="lead">Daft wee games we made for the kids, and the music and sprite makers we use with games students. Most play right here in your browser.</p>
     <div class="itch-actions" style="justify-content:flex-start">
-      <a class="btn gold" href="#christmas" data-xmas-link>Christmas presents</a>
+      <a class="btn solid" href="#new-year" data-new-year>New Year gifts</a>
       <a class="btn" href="#silly">Silly stuff</a>
       <a class="btn" href="#music">Make game music</a>
       <a class="btn" href="#sprites">Make pixel sprites</a>
@@ -77,114 +78,63 @@
   </div>
 </header>
 
-<!-- ============ CHRISTMAS (takes itself down after Twelfth Night: see the script below) ============ -->
-<section id="christmas" class="xmas" aria-label="Happy Christmas from 3BL">
+<!-- ============ NEW YEAR GIFTS: they go when the New Year look does (END in new-year.js) ============ -->
+<section id="new-year" class="ny-gifts" data-new-year aria-label="Free gifts for the New Year from 3BL_Indie">
+  <span id="christmas"></span>
   <div class="wrap">
-    <p class="eyebrow">Five free presents from the studio</p>
-    <h2>Happy Christmas <span class="hl">from 3BL</span></h2>
-    <p class="lead">Thank you for following 3BL this year. There are five free games under the tree for you: <a href="#xmas-gift">Carpet Grand Prix</a>, <a href="#xmas-party">Christmas Day Party</a>, <a href="#xmas-lava">Lava Raid</a>, <a href="#xmas-joust">Voxel Joust</a> and <a href="#xmas-ski">Sleigh the Slopes</a>. Unwrap them below. And while you're here, decorate <strong>A Timeless Christmas Tree</strong>: watch a little pine grow up in a wood beneath the Mournes, then dress it in a candlelit Edwardian parlour on Christmas Eve, 1901. It plays right here in your browser.</p>
-    <div class="xmas-frame cut" id="xmas-frame" style="background-image:url('christmas/poster.jpg')">
-      <button type="button" class="xmas-play" id="xmas-play" aria-label="Play A Timeless Christmas Tree">
-        <i class="ring" aria-hidden="true"></i>
-        <span>Play A Timeless Christmas Tree</span>
-      </button>
+    <p class="eyebrow">From all of us at 3BL_Indie</p>
+    <h2>Free gifts <span class="hl">for the New Year</span></h2>
+    <p class="lead">Thank you for following 3BL in 2026. Every one of these is free, from us to you. Happy New Year.</p>
+    <div class="ny-gift-grid">
+      <a class="ny-gift big" id="xmas-joust" style="--c:#1FC8DA" href="voxel-joust/">
+        <img src="voxel-joust/img/sky-islands.jpg" alt="Voxel Joust: grassy islands of voxel cubes floating high above the clouds, with waterfalls pouring off them and knights flying between" width="1600" height="900" loading="lazy">
+        <div>
+          <p class="ny-gift-tag">For your LAN party</p>
+          <h3>Voxel Joust</h3>
+          <p>The 1982 arcade classic in chunky 3D voxels: knights on flying mounts, and the higher lance wins. Up to 20 players on your home network, bots in the empty seats, and two maps: a lava cavern, and these islands up in the clouds. Free for Windows and Linux.</p>
+          <span class="btn">Open it</span>
+        </div>
+      </a>
+      <!-- Christmas Day Party is free until Twelfth Night, as its own page says: the card goes that day -->
+      <a class="ny-gift" id="xmas-party" style="--c:#FFC14A" href="christmas-day-party/" data-until="2027-01-06">
+        <img src="christmas-day-party/img/tv-pudding.jpg" alt="A 1980s wood-veneer telly with a rabbit-ear aerial showing a quiz question about the Titanic's sister ship, with a ladder of money beside it" width="1600" height="990" loading="lazy" style="object-fit:contain;background:#0b0716">
+        <div>
+          <p class="ny-gift-tag">For New Year's Eve</p>
+          <h3>Christmas Day Party!</h3>
+          <p>A family game show for the telly, for up to eight of you on your phones: a pub quiz, a climb to a million pounds, Scrooge's Deal or Humbug!, Pass the Parcel Bomb and silly prizes. Free for Windows, Linux and Steam Deck until Twelfth Night.</p>
+          <span class="btn">Open it</span>
+        </div>
+      </a>
+      <a class="ny-gift" id="xmas-lava" style="--c:#FF6B4A" href="lava-raid/">
+        <img src="lava-raid/lava-raid.jpg" alt="Lava Raid: a 1980s-style LCD handheld game with big red buttons, showing a volcano spitting lava, a caveman and a sleeping dinosaur by her nest" width="1600" height="900" loading="lazy">
+        <div>
+          <p class="ny-gift-tag">For your pocket</p>
+          <h3>Lava Raid</h3>
+          <p>A 1980s pocket LCD game. Nick the dinosaur's eggs while she's asleep, and dodge the lava on the way back to your cave. No download: it plays right here, best on a phone held sideways.</p>
+          <span class="btn">Play it now</span>
+        </div>
+      </a>
+      <a class="ny-gift" id="xmas-ski" style="--c:#A98BFF" href="sleigh-the-slopes/">
+        <img src="sleigh-the-slopes/thumb.jpg" alt="Sleigh the Slopes: skiing down a snowy slope past candy-cane gates, decorated trees and floating presents" width="1600" height="900" loading="lazy">
+        <div>
+          <p class="ny-gift-tag">For the ski trip</p>
+          <h3>Sleigh the Slopes</h3>
+          <p>A ski race for your phone. Grab the presents, carve the candy-cane gates and spin off the ramps, with Krampus on your tail. Three slopes, a ghost of your best run, and a Hall of Fame to pass round the bus. No download, and once it has loaded it works with no signal.</p>
+          <span class="btn">Play it now</span>
+        </div>
+      </a>
+      <a class="ny-gift" id="xmas-tree" style="--c:#8FD14F" href="christmas/index.html" target="_blank" rel="noopener">
+        <img src="christmas/poster.jpg" alt="A Timeless Christmas Tree: a candlelit tree by the fire in an Edwardian parlour, with snow at the window" width="1600" height="900" loading="lazy">
+        <div>
+          <p class="ny-gift-tag">For anyone keeping theirs up</p>
+          <h3>A Timeless Christmas Tree</h3>
+          <p>Watch a little pine grow up in a wood beneath the Mournes, then dress it in an Edwardian parlour on Christmas Eve, 1901. Every picture, carol and crackle is made in code. Best on a computer or tablet; on a phone, turn it sideways.</p>
+          <span class="btn">Play it now</span>
+        </div>
+      </a>
     </div>
-    <div class="xmas-actions">
-      <a class="btn gold" href="christmas/index.html" target="_blank" rel="noopener">Play full screen</a>
-    </div>
-    <p class="video-note">Every picture, carol and crackle is made in code. Best on a computer or tablet; on a phone, turn it sideways. Your trees are saved in your browser.</p>
-
-    <!-- Present 1: Carpet Grand Prix, free download until Christmas Day (its own page: carpet-grand-prix/) -->
-    <a class="xmas-gift" id="xmas-gift" href="carpet-grand-prix/">
-      <img src="carpet-grand-prix/img/race.jpg" alt="Slot cars racing on a figure-of-eight track on a patterned living-room carpet" width="1600" height="900" loading="lazy">
-      <div>
-        <p class="xmas-gift-tag">Present no. 1</p>
-        <h3>Carpet Grand Prix</h3>
-        <p>Slot-car racing on the living-room floor, Christmas morning 1986. Up to four players, and your phones are the hand controllers. Free to download for Windows and Linux until Christmas Day.</p>
-        <span class="btn gold">Unwrap it</span>
-      </div>
-    </a>
-
-    <!-- Present 2: Christmas Day Party, free download until Twelfth Night (its own page: christmas-day-party/) -->
-    <a class="xmas-gift" id="xmas-party" href="christmas-day-party/">
-      <img src="christmas-day-party/img/tv-lobby.jpg" alt="A 1980s wood-veneer telly with a rabbit-ear aerial showing the game's lobby: a QR code to join and cartoon characters including an elf, a penguin, a snowman and a robin" width="1600" height="990" loading="lazy" style="object-fit:contain;background:#0b0716">
-      <div>
-        <p class="xmas-gift-tag">Present no. 2 · for the whole family</p>
-        <h3>Christmas Day Party!</h3>
-        <p>A family game show for the telly. Up to eight players on their phones: a pub quiz, a climb to a million pounds, Scrooge's Deal or Humbug!, Pass the Parcel Bomb and silly prizes. Free to download for Windows, Linux and Steam Deck until Twelfth Night.</p>
-        <span class="btn gold">Unwrap it</span>
-      </div>
-    </a>
-
-    <!-- Present 3: Lava Raid, a 1980s LCD handheld game that plays in the browser (its own page: lava-raid/) -->
-    <a class="xmas-gift" id="xmas-lava" href="lava-raid/">
-      <img src="lava-raid/lava-raid.jpg" alt="Lava Raid: a 1980s-style LCD handheld game with big red buttons, showing a volcano spitting lava, a caveman and a sleeping dinosaur by her nest" width="1600" height="900" loading="lazy" style="object-fit:contain;background:#0b0716">
-      <div>
-        <p class="xmas-gift-tag">Present no. 3 · for your stocking</p>
-        <h3>Lava Raid</h3>
-        <p>A 1980s pocket LCD game. Nick the dinosaur's eggs while she's asleep and dodge the lava from the volcano on the way back to your cave. No download: it plays right here, best on a phone held sideways.</p>
-        <span class="btn gold">Play it now</span>
-      </div>
-    </a>
-
-    <!-- Present 4: Voxel Joust, free download for Windows and Linux (its own page: voxel-joust/) -->
-    <a class="xmas-gift" id="xmas-joust" href="voxel-joust/">
-      <img src="voxel-joust/img/santa-raid.jpg" alt="Knights in Santa hats on flying mounts over a lava pit in a voxel cavern, with Santa's sleigh flying past and a Christmas tree on a snowy ledge" width="1600" height="900" loading="lazy">
-      <div>
-        <p class="xmas-gift-tag">Present no. 4 · for your LAN party</p>
-        <h3>Voxel Joust</h3>
-        <p>The 1982 arcade classic in chunky 3D voxels: knights on flying mounts over a lava pit, and the higher lance wins. Up to 20 players on your home network, bots fill the empty seats, two maps (a lava cavern and floating sky islands), and a mode where you rob Santa's sleigh. Free for Windows and Linux.</p>
-        <span class="btn gold">Unwrap it</span>
-      </div>
-    </a>
-    <!-- Present 5: Sleigh the Slopes, a Christmas ski game that plays in the browser and works offline (its own page: sleigh-the-slopes/) -->
-    <a class="xmas-gift" id="xmas-ski" href="sleigh-the-slopes/">
-      <img src="sleigh-the-slopes/thumb.jpg" alt="Sleigh the Slopes: Santa skiing down a snowy slope past candy-cane gates hung with fairy lights, decorated Christmas trees and floating presents, with Krampus chasing behind" width="1600" height="900" loading="lazy">
-      <div>
-        <p class="xmas-gift-tag">Present no. 5 · for the ski trip</p>
-        <h3>Sleigh the Slopes</h3>
-        <p>A Christmas ski race for your phone. Ski as Santa, an elf, Rudolph or a snowman, grab the presents, carve the candy-cane gates and spin off the ramps, with Krampus on your tail. Three slopes (the last one at night), a ghost of your best run, and a Hall of Fame to pass round the bus. No download: it plays right here, and once it has loaded it works with no signal.</p>
-        <span class="btn gold">Play it now</span>
-      </div>
-    </a>
   </div>
 </section>
-<script>
-(function () {
-  // Christmas ends on Twelfth Night: from 7 January 2027 the section removes
-  // itself. To keep it up longer (or bring it back next year) change END.
-  var END = new Date(2027, 0, 7);
-  var s = document.getElementById('christmas');
-  if (!s) return;
-  // Carpet Grand Prix's download closes at the end of Christmas Day.
-  var gift = document.getElementById('xmas-gift');
-  if (gift && new Date() >= new Date(2026, 11, 26)) gift.parentNode.removeChild(gift);
-  // The games grid's cards for the presents go when the presents do.
-  document.querySelectorAll('[data-until]').forEach(function (card) {
-    var d = card.getAttribute('data-until').split('-');
-    if (new Date() >= new Date(+d[0], +d[1] - 1, +d[2])) card.parentNode.removeChild(card);
-  });
-  if (new Date() >= END) { s.parentNode.removeChild(s); return; }
-  document.getElementById('xmas-play').addEventListener('click', function () {
-    var song = document.getElementById('xmas-song');
-    if (song) song.pause();
-    // Phones get the game full screen; bigger screens play it in place.
-    if (window.matchMedia('(max-width: 700px)').matches) {
-      window.location.href = 'christmas/index.html';
-      return;
-    }
-    var frame = document.getElementById('xmas-frame');
-    var f = document.createElement('iframe');
-    f.src = 'christmas/index.html';
-    f.title = 'A Timeless Christmas Tree';
-    f.allow = 'autoplay; fullscreen; gamepad';
-    f.setAttribute('allowfullscreen', '');
-    frame.innerHTML = '';
-    frame.appendChild(f);
-    f.focus();
-  });
-})();
-</script>
 
 <!-- ============ SILLY STUFF: daft things made for fun for the kids (each lives in silly/) ============ -->
 <section id="silly" class="silly">
@@ -350,8 +300,6 @@
 </footer>
 
 <script>
-/* after Twelfth Night the Christmas section takes itself down: so does its button */
-if (!document.getElementById('christmas')) { var x = document.querySelector('[data-xmas-link]'); if (x) x.parentNode.removeChild(x); }
 /* close mobile menu after tapping a link */
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
 </script>

@@ -1,5 +1,42 @@
 3BL_Indie - Forged in Formation website (rebuilt 1 October 2026; the studio is 3BL_Indie from 18 October 2026)
 
+NEW YEAR 2027 (added 27 December 2026): the whole site wears a Happy New Year look, and
+the Christmas presents are now "Free gifts for the New Year". It all hangs on new-year.js,
+which every page that uses site.css loads first, and it takes itself down: from 1 February
+2027 the colours, the greeting and the gifts go, and the site is back to its usual look. To
+keep it up longer, or take it down sooner, change END at the top of new-year.js.
+  Front page: a pixel night sky over County Down (Scrabo Tower, the Mournes, a harbour and
+  the three of us) with fireworks, a countdown to midnight on New Year's Eve, and a row of
+  gifts (#gifts) after the two videos. Free stuff page: the same sky and the gifts in full
+  (#new-year; old links to #christmas, #xmas-joust and so on still work). Every other page:
+  a ribbon under the menu.
+  Anything marked data-new-year shows only while the look is on. Anything marked
+  data-until="2027-01-06" goes on that day: that's Christmas Day Party's two cards, because
+  its own page closes the download on Twelfth Night.
+  Carpet Grand Prix isn't one of the gifts: its page said free until Christmas Day, and it
+  closed itself on 26 December.
+  The colours are the NEW YEAR block in site.css. brand/new-year-2027.jpg is the picture
+  people see when free-stuff.html is shared (og:image and twitter:image at the top of it):
+  give it another one in February.
+  The Christmas version of the site is in the repo's history, commit 550b112.
+
+THE CHRISTMAS SONG IS HIDDEN (27 December 2026): its card is still in index.html, near the
+end of Latest news's cards, inside a comment that says how to bring it back next Christmas.
+The film and its poster (video/the_roads_that_we_shared...) are still in video/.
+
+SEA THEY ARE ANGRY, IN DEVELOPMENT (added 27 December 2026): the gameplay video has its own
+section on the front page (#sea-they-are-angry, after the Forged in Formation trailer), and
+three things point at it: the first card under "In development" on index.html and on
+games.html, and the first post in Latest news. The video is
+video/sea_they_are_angry_gameplay.mp4 (2 minutes, 1280x720, 46 MB), a smaller copy of
+itch/trailer/SeaTheyAreAngry-gameplay.mp4 in the game's repo. Its section's colours are the
+.sea lines at the end of site.css. The game has no store page, price or date yet, and the
+site doesn't give one: when it has a page, add the link to the section, both cards and the
+post.
+
+SIZE (27 December 2026): the site is about 820 MB, and GitHub Pages allows about 1 GB. If
+room runs short, carpet-grand-prix/downloads/ is the first thing that can go.
+
 DRONES & TUNNELS, IN DEVELOPMENT (added 25 December 2026): the third game in the
 Trenches & Tunnels series isn't out and has no store page yet, so it has its own
 "In development" group, between "Coming to Steam" and "Out now", in the card grids on
@@ -110,7 +147,9 @@ Deck the Halls (public domain) played in code with sleigh bells.
   The card goes when the whole Christmas section comes down on 7 January; the game
   itself stays at gamesdevni.site/sleigh-the-slopes/.
 
-CHRISTMAS 2026 (added 12 November 2026): the front page opens with
+CHRISTMAS 2026 (added 12 November 2026; replaced by the New Year look on 27
+December, see the top of this file. This and the notes on each present below say
+how it was): the front page opened with
 "Happy Christmas from 3BL" (#christmas, just under the menu) and our
 browser game A Timeless Christmas Tree. The game's web build lives in
 christmas/ (copied from the docs/ folder of the timeless-christmas-tree-

@@ -586,51 +586,76 @@ footer small{display:block;color:var(--muted);margin-top:12px;font-size:12px}
 .news-more summary{cursor:pointer;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
 .news-more summary:hover{color:var(--accent)}
 
-/* ============ CHRISTMAS: A Timeless Christmas Tree (front page, until Twelfth Night) ============ */
-.xmas{padding:110px 0 64px;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 0%,rgba(170,30,45,.24),transparent 62%),
-             radial-gradient(ellipse at 12% 100%,rgba(30,110,64,.2),transparent 55%),
-             radial-gradient(ellipse at 90% 90%,rgba(232,196,104,.08),transparent 50%)}
-.xmas::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
-  background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.7),transparent),
-                   radial-gradient(1.5px 1.5px at 130px 80px,rgba(255,255,255,.55),transparent),
-                   radial-gradient(2.5px 2.5px at 70px 150px,rgba(255,255,255,.45),transparent),
-                   radial-gradient(1.5px 1.5px at 170px 190px,rgba(255,255,255,.6),transparent);
-  background-size:200px 220px;animation:xmas-snow 22s linear infinite}
-@keyframes xmas-snow{from{background-position:0 0}to{background-position:60px 440px}}
-@media (prefers-reduced-motion:reduce){.xmas::before{animation:none}}
-.xmas .wrap{position:relative}
-.xmas .eyebrow{color:#C9A14A}
-.xmas h2 .hl{color:#E8C468}
-.xmas .lead{margin-top:14px}
-.xmas-frame{position:relative;margin-top:26px;aspect-ratio:16/9;background:#000 center/cover no-repeat;
-  box-shadow:0 0 0 1px #5a4a22,0 0 60px rgba(232,196,104,.18),0 30px 80px rgba(0,0,0,.5)}
-.xmas-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.xmas-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  border:0;cursor:pointer;color:var(--text);font-family:var(--mono);
-  background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.6))}
-.xmas-play .ring{width:96px;height:96px;border-radius:50%;border:3px solid #E8C468;display:grid;place-items:center;
-  background:rgba(14,17,22,.6);box-shadow:0 0 30px rgba(232,196,104,.35);transition:transform .2s}
-.xmas-play .ring::after{content:"";margin-left:8px;border-left:30px solid #E8C468;border-top:18px solid transparent;border-bottom:18px solid transparent}
-.xmas-play:hover .ring,.xmas-play:focus-visible .ring{transform:scale(1.08)}
-.xmas-play span{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 2px 10px #000}
-.xmas-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
-.xmas .btn.gold{border-color:#E8C468;color:#E8C468}
-.xmas .btn.gold:hover{background:#E8C468;color:var(--bg)}
-@media(max-width:700px){.xmas{padding-top:96px}.xmas-play .ring{width:72px;height:72px}.xmas-play span{font-size:11px}}
-/* Second present: Carpet Grand Prix (early-80s slot-car box colours) */
-.xmas-gift{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center;margin-top:44px;padding:22px;
-  color:var(--text);background:#120b07;border:3px solid #f4ead2;box-shadow:8px 8px 0 #000;position:relative;overflow:hidden}
-.xmas-gift::after{content:"";position:absolute;top:0;right:-24px;width:150px;height:96px;pointer-events:none;opacity:.9;
-  background:linear-gradient(115deg,transparent 0 40%,#d8281e 40% 47%,transparent 47% 50%,#f08a1e 50% 57%,transparent 57% 60%,#f6cb2a 60% 67%,transparent 67% 70%,#2e9e4a 70% 77%,transparent 77%)}
-.xmas-gift img{border:3px solid #f4ead2;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.xmas-gift > div{position:relative;z-index:1;padding-top:30px}
-.xmas-gift-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#ef5b50;margin:0 0 8px}
-.xmas-gift h3{font-size:clamp(24px,3vw,32px);color:#f6cb2a;margin:0 0 10px;text-shadow:3px 3px 0 #d8281e}
-.xmas-gift p{color:#cfc3a6}
-.xmas-gift:hover{color:var(--text);transform:translate(2px,2px);box-shadow:6px 6px 0 #000}
-.xmas-gift:hover .btn.gold{background:#E8C468;color:var(--bg)}
-@media(max-width:760px){.xmas-gift{grid-template-columns:1fr}.xmas-gift > div{padding-top:0}}
+/* ============ NEW YEAR (27 December 2026 to 31 January 2027) ============
+   The colours hang on html.new-year, which new-year.js puts there until its END date; after that the
+   site is back to the palette at the top of this file. The Christmas styles that were here (the .xmas
+   ones) are in the repo's history: commit 550b112. */
+html.new-year{--bg:#0A0E1D;--bg-2:#121930;--line:#2A3354;--muted:#8D98C2;--accent:#FFC14A;
+  --bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 11' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h-4zM11 0h4v1h-4zM0 1h6v1h-6zM10 1h6v1h-6zM0 2h2v1h-2zM4 2h3v1h-3zM9 2h3v1h-3zM14 2h2v1h-2zM0 3h2v1h-2zM5 3h6v1h-6zM14 3h2v1h-2zM0 4h2v1h-2zM4 4h8v1h-8zM14 4h2v1h-2zM0 5h6v1h-6zM7 5h2v1h-2zM10 5h6v1h-6zM1 6h4v1h-4zM6 6h4v1h-4zM11 6h4v1h-4zM5 7h2v1h-2zM9 7h2v1h-2zM4 8h2v1h-2zM10 8h2v1h-2zM3 9h3v1h-3zM10 9h3v1h-3zM3 10h2v1h-2zM11 10h2v1h-2z'/%3E%3C/svg%3E");
+  --confetti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' shape-rendering='crispEdges' opacity='.42'%3E%3Cpath fill='%23FFC14A' d='M172 84h4v4h-4z'/%3E%3Cpath fill='%23FF8C2B' d='M208 32h8v4h-8z'/%3E%3Cpath fill='%231FC8DA' d='M44 56h4v4h-4z'/%3E%3Cpath fill='%23FF4FA3' d='M264 116h4v4h-4z'/%3E%3Cpath fill='%238FD14F' d='M228 220h4v4h-4z'/%3E%3Cpath fill='%23A98BFF' d='M40 128h4v8h-4z'/%3E%3Cpath fill='%23FFC14A' d='M52 224h4v4h-4z'/%3E%3Cpath fill='%23FF8C2B' d='M120 36h8v4h-8z'/%3E%3Cpath fill='%231FC8DA' d='M76 156h8v4h-8z'/%3E%3Cpath fill='%23FF4FA3' d='M220 80h8v4h-8z'/%3E%3Cpath fill='%238FD14F' d='M104 196h4v8h-4z'/%3E%3Cpath fill='%23A98BFF' d='M168 244h4v4h-4z'/%3E%3Cpath fill='%23FFC14A' d='M160 132h4v4h-4z'/%3E%3Cpath fill='%23FF8C2B' d='M260 180h4v8h-4z'/%3E%3Cpath fill='%231FC8DA' d='M236 152h4v8h-4z'/%3E%3Cpath fill='%23FF4FA3' d='M168 180h4v8h-4z'/%3E%3Cpath fill='%238FD14F' d='M16 244h4v8h-4z'/%3E%3Cpath fill='%23A98BFF' d='M208 260h8v4h-8z'/%3E%3Cpath fill='%23FFC14A' d='M96 84h4v4h-4z'/%3E%3Cpath fill='%23FF8C2B' d='M152 8h4v4h-4z'/%3E%3Cpath fill='%231FC8DA' d='M72 32h4v4h-4z'/%3E%3Cpath fill='%23FF4FA3' d='M8 84h8v4h-8z'/%3E%3C/svg%3E")}
+html:not(.new-year) [data-new-year]{display:none!important}
+html.new-year nav{background:rgba(10,14,29,.9);border-bottom-color:#7a5f2a}
+html.new-year nav ul a.nav-music{color:#FFD36B;border-color:#FFD36B;box-shadow:0 0 14px rgba(255,193,74,.35);text-shadow:0 0 8px rgba(255,193,74,.5)}
+html.new-year nav ul a.nav-music:hover{background:#FFD36B;color:var(--bg);text-shadow:none}
+html.new-year .games-group{color:#FFD36B}
+@media(max-width:1240px){html.new-year nav ul li a.nav-music{border:0;border-top:1px solid var(--line);border-left:4px solid #FFD36B;box-shadow:none;background:rgba(255,193,74,.1)}}
+
+/* The sky that new-year.js draws behind the greeting on the front page and the top of the free stuff page */
+.ny-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:crisp-edges;image-rendering:pixelated}
+[data-ny-sky]{position:relative;overflow:hidden}
+[data-ny-sky] .wrap{position:relative}
+html.new-year .games-hero[data-ny-sky]{background:#0a0e20;padding-bottom:168px}
+html.new-year .games-hero[data-ny-sky] .eyebrow{color:#FFD36B}
+html.new-year .silly{background:linear-gradient(180deg,rgba(169,139,255,.08),transparent 60%),var(--bg)}
+html.new-year .games-hero[data-ny-sky] .lead,.ny .lead{color:#E3E6F7;text-shadow:0 0 3px #0a0e20,0 0 10px #0a0e20,0 0 18px #0a0e20}
+.ny{padding:92px 0 84px;background:#0a0e20;border-bottom:1px solid #4a3a6e}
+.ny .eyebrow{color:#FFD36B;text-shadow:0 0 6px #0a0e20}
+.ny h2{font-size:clamp(38px,5vw,66px);line-height:1.04;letter-spacing:-.02em;text-transform:uppercase;color:#FFF4D8;text-shadow:0 4px 0 #0a0e20,0 0 26px #0a0e20}
+.ny h2 span{color:#FFC14A;white-space:nowrap}
+.ny .lead{max-width:46ch;margin:14px 0 0;text-wrap:balance}
+.ny .btn{margin-top:24px}
+.ny-count{margin:14px 0 0;font-size:13px;letter-spacing:.04em;color:#C9CEE8;text-shadow:0 0 3px #0a0e20,0 0 8px #0a0e20}
+.ny-count b{color:#FFD36B;font-variant-numeric:tabular-nums}
+html.new-year .ny + .hero{min-height:0;padding:84px 0 76px}
+@media(max-width:700px){.ny{padding:90px 0 176px}.ny h2 span{display:table}.ny .lead{font-size:15px;margin-top:12px}.ny-count{font-size:12px;letter-spacing:0}}
+
+/* The greeting under the menu on the other pages: it scrolls away with the page, which starts lower down to make room for it */
+html.new-year body:not(:has([data-ny-sky])){padding-top:38px}
+.ny-ribbon{position:absolute;z-index:40;top:61px;left:0;right:0;height:38px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:16px;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:#FFE3A3;
+  background:var(--confetti) 0 -72px,linear-gradient(90deg,#0f1530,#2a1f4e 50%,#0f1530);border-bottom:1px solid #7a5f2a}
+.ny-ribbon b{font-weight:700}
+.ny-ribbon .go{color:#0A0E1D;background:#FFC14A;padding:3px 10px}
+.ny-ribbon:hover{color:#fff}.ny-ribbon:hover .go{background:#fff}
+.ny-ribbon i{width:24px;height:16.5px;background:#FFC14A;-webkit-mask:var(--bow) center/contain no-repeat;mask:var(--bow) center/contain no-repeat}
+@media(max-width:560px){.ny-ribbon b,.ny-ribbon i{display:none}.ny-ribbon{gap:12px;letter-spacing:.08em}}
+
+/* The gifts: a row of ordinary game cards on the front page, and the big ones on the free stuff page */
+.ny-gifts{padding:72px 0;background:var(--confetti),radial-gradient(ellipse at 50% 0,rgba(255,193,74,.13),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(169,139,255,.12),transparent 55%),var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ny-gifts .eyebrow{color:#FFD36B}
+.ny-gifts h2{text-wrap:balance}
+.ny-gifts h2 .hl{color:#FFC14A}
+.ny-gifts .lead{margin-top:14px}
+.ny-gifts .game-card{overflow:visible}
+@media(min-width:1001px){.ny-gifts .game-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}    /* a full row, however many there are */
+.ny-gifts .game-card::after,.ny-gift::after{content:"";position:absolute;background:var(--c);-webkit-mask:var(--bow) center/contain no-repeat;mask:var(--bow) center/contain no-repeat;pointer-events:none}
+.ny-gifts .game-card::after{top:-17px;right:14px;width:40px;height:27.5px}
+.ny-gift-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 28px;margin-top:62px}
+.ny-gift{--c:#FFC14A;position:relative;display:flex;flex-direction:column;background:#161e3b;color:var(--text);border:1px solid var(--line);border-top:6px solid var(--c);box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.ny-gift::after{top:-36px;right:26px;width:80px;height:55px;transition:transform .15s}
+.ny-gift img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ny-gift > div{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:20px 24px 24px}
+.ny-gift h3{font-size:clamp(22px,2.6vw,30px);color:#FFF4D8;margin:0 0 10px}
+.ny-gift p{color:#C9CEE8}
+.ny-gift .ny-gift-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin:0 0 8px}
+.ny-gift .btn{margin-top:auto;border-color:var(--c);color:var(--c)}
+.ny-gift:hover{color:var(--text);transform:translateY(-3px);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.ny-gift:hover::after{transform:translateY(-5px)}
+.ny-gift:hover .btn{background:var(--c);color:var(--bg)}
+.ny-gift.big,.ny-gift:last-child:nth-child(even){grid-column:1/-1;flex-direction:row}    /* the second is a last one left on its own */
+.ny-gift.big img,.ny-gift:last-child:nth-child(even) img{width:58%;flex:none}
+.ny-gift.big > div,.ny-gift:last-child:nth-child(even) > div{padding:28px 30px}
+@media(max-width:820px){.ny-gift-grid{grid-template-columns:minmax(0,1fr)}.ny-gift.big,.ny-gift:last-child:nth-child(even){flex-direction:column}.ny-gift.big img,.ny-gift:last-child:nth-child(even) img{width:100%}.ny-gift.big > div,.ny-gift:last-child:nth-child(even) > div{padding:20px 24px 24px}}
 
 /* Christmas song news card */
 .news-song{box-shadow:inset 0 0 0 1px #5a4a22,0 0 40px rgba(232,196,104,.10)}
@@ -760,3 +785,8 @@ nav ul a.nav-music:hover{background:#ff4fa3;color:var(--bg);text-shadow:none}
   .game-card.wide .gc-body{padding:16px}
 }
 .news-item .news-pic{width:100%;height:auto;margin:2px 0 14px;box-shadow:0 0 0 1px var(--line)}
+/* Sea They Are Angry: the gameplay video on the front page (27 December 2026) */
+.sea{padding-top:72px;background:radial-gradient(ellipse at 50% 0,rgba(63,199,176,.13),transparent 62%),var(--bg);border-top:1px solid var(--line)}
+.sea h2 .hl{color:#3FC7B0}
+.sea .lead{margin:14px 0 0;max-width:76ch}
+.sea .video-frame{box-shadow:0 0 0 1px #17454a,0 0 46px rgba(63,199,176,.2)}

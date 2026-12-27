@@ -29,7 +29,8 @@
   else if (/^xmas-(gift|party|lava|joust|ski)$/.test(h)) location.replace('free-stuff.html#'+h);
 })();
 </script>
-<link rel="stylesheet" href="site.css?v=20261225a">
+<script src="new-year.js?v=20261227a"></script>
+<link rel="stylesheet" href="site.css?v=20261227a">
 </head>
 <body>
 
@@ -76,8 +77,20 @@
   </div>
 </nav>
 
+<div id="top"></div>
+<!-- ============ NEW YEAR: the greeting. The night sky behind it is drawn by new-year.js, which also takes it down (its END date) ============ -->
+<section class="ny" data-new-year data-ny-sky aria-label="Happy New Year from 3BL_Indie">
+  <div class="wrap">
+    <p class="eyebrow">From all of us at 3BL_Indie</p>
+    <h2>Happy <span>New Year</span></h2>
+    <p class="lead">Thank you for playing our games in 2026. We've left you some free gifts to start the New Year with.</p>
+    <p class="ny-count" hidden>2027 starts in <b></b></p>
+    <a class="btn solid" href="free-stuff.html#new-year">Open your free gifts</a>
+  </div>
+</section>
+
 <!-- ============ HERO ============ -->
-<header class="hero" id="top">
+<header class="hero">
   <div class="wrap">
     <div>
       <div class="badge-soon"><i></i><span>Out now on Steam</span></div>
@@ -136,24 +149,81 @@
   </div>
 </section>
 
-<!-- ============ CHRISTMAS: a short note; the presents are on free-stuff.html. Takes itself down after Twelfth Night. ============ -->
-<section id="xmas-note" class="xmas" aria-label="Happy Christmas from 3BL" style="padding:40px 0">
+<!-- ============ SEA THEY ARE ANGRY: the gameplay video (27 December 2026). It's in development: no price, date or store link yet ============ -->
+<section id="sea-they-are-angry" class="trailer sea">
   <div class="wrap">
-    <p class="eyebrow">Free presents from the studio</p>
-    <h2>Happy Christmas <span class="hl">from 3BL</span></h2>
-    <p class="lead">Thank you for following 3BL this year. There are free games under the tree for you: A Timeless Christmas Tree, Christmas Day Party, Lava Raid, Voxel Joust and Sleigh the Slopes.</p>
-    <div class="xmas-actions">
-      <a class="btn gold" href="free-stuff.html#christmas">Open your presents</a>
-      <a class="btn" href="christmas/index.html" target="_blank" rel="noopener">Play A Timeless Christmas Tree</a>
+    <p class="eyebrow">New gameplay video · In development</p>
+    <h2>Sea They <span class="hl">Are Angry</span></h2>
+    <p class="lead">North Sea horror for one to four lighthouse keepers. It's October 1987, the harbour light at Kirkhaven has gone out, and a crowd is walking up out of the water. Hold the quay with guns, barricades and a boot in the chest, and keep seven villagers alive. Then take the story out to the rock, where something bigger is waiting.</p>
+    <div class="video-frame">
+      <video controls preload="none" poster="video/sea_they_are_angry_poster.jpg" playsinline>
+        <source src="video/sea_they_are_angry_gameplay.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="video/sea_they_are_angry_gameplay.mp4">Download it</a>.
+      </video>
+    </div>
+    <p class="video-note">Two minutes, recorded in the game in December 2026: Hold the Town, the story, and a bit of fishing off the pier. For Windows and Linux. There's no release date yet.</p>
+  </div>
+</section>
+
+<!-- ============ NEW YEAR GIFTS: the free games on free-stuff.html#new-year. Goes when the New Year look does (new-year.js) ============ -->
+<section id="gifts" class="ny-gifts" data-new-year aria-label="Free gifts for the New Year">
+  <div class="wrap">
+    <p class="eyebrow">Nothing to buy</p>
+    <h2>Free gifts <span class="hl">for the New Year</span></h2>
+    <p class="lead">A wee thank you for following 3BL in 2026. Every one of them is free, from us to you.</p>
+    <div class="game-grid">
+      <div class="game-card" style="--c:#1FC8DA">
+        <a class="gc-shot" href="voxel-joust/" tabindex="-1" aria-hidden="true"><img src="voxel-joust/img/sky-islands_thumb.jpg" alt="Voxel Joust: floating islands and waterfalls high above the clouds" width="640" height="360" loading="lazy"></a>
+        <div class="gc-body">
+          <h3><a href="voxel-joust/">Voxel Joust</a></h3>
+          <p>Knights on flying mounts, and the higher lance wins. Up to 20 of you on your home network.</p>
+          <span class="gc-plat">Free · Windows · Linux</span>
+          <div class="gc-links"><a href="voxel-joust/">Get it</a></div>
+        </div>
+      </div>
+      <div class="game-card" style="--c:#FFC14A" data-until="2027-01-06">
+        <a class="gc-shot" href="christmas-day-party/" tabindex="-1" aria-hidden="true"><img src="christmas-day-party/img/tv-pudding_thumb.jpg" alt="Christmas Day Party: a question on a 1980s telly, with a ladder of money beside it" width="640" height="360" loading="lazy"></a>
+        <div class="gc-body">
+          <h3><a href="christmas-day-party/">Christmas Day Party!</a></h3>
+          <p>A family game show for the telly, played on your phones. Made for a houseful on New Year's Eve.</p>
+          <span class="gc-plat">Windows · Linux · Free until Twelfth Night</span>
+          <div class="gc-links"><a href="christmas-day-party/">Get it</a></div>
+        </div>
+      </div>
+      <div class="game-card" style="--c:#FF6B4A">
+        <a class="gc-shot" href="lava-raid/" tabindex="-1" aria-hidden="true"><img src="lava-raid/lava-raid_thumb.jpg" alt="Lava Raid: a 1980s LCD handheld game with big red buttons" width="640" height="360" loading="lazy"></a>
+        <div class="gc-body">
+          <h3><a href="lava-raid/">Lava Raid</a></h3>
+          <p>A 1980s pocket LCD game. Nick the dinosaur's eggs while she's asleep, and mind the lava.</p>
+          <span class="gc-plat">Free · In your browser</span>
+          <div class="gc-links"><a href="lava-raid/">Play</a></div>
+        </div>
+      </div>
+      <div class="game-card" style="--c:#A98BFF">
+        <a class="gc-shot" href="sleigh-the-slopes/" tabindex="-1" aria-hidden="true"><img src="sleigh-the-slopes/thumb_small.jpg" alt="Sleigh the Slopes: skiing down a snowy slope between candy-cane gates" width="640" height="360" loading="lazy"></a>
+        <div class="gc-body">
+          <h3><a href="sleigh-the-slopes/">Sleigh the Slopes</a></h3>
+          <p>A ski race for your phone, with Krampus on your tail. It works with no signal once it's loaded.</p>
+          <span class="gc-plat">Free · In your browser</span>
+          <div class="gc-links"><a href="sleigh-the-slopes/">Play</a></div>
+        </div>
+      </div>
+      <div class="game-card" style="--c:#8FD14F">
+        <a class="gc-shot" href="christmas/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="christmas/poster_thumb.jpg" alt="A Timeless Christmas Tree: a tree by the fire in an Edwardian parlour" width="640" height="360" loading="lazy"></a>
+        <div class="gc-body">
+          <h3><a href="christmas/index.html" target="_blank" rel="noopener">A Timeless Christmas Tree</a></h3>
+          <p>For anyone not ready to take theirs down. Grow one beneath the Mournes, then dress it.</p>
+          <span class="gc-plat">Free · In your browser</span>
+          <div class="gc-links"><a href="christmas/index.html" target="_blank" rel="noopener">Play</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="itch-actions">
+      <a class="btn solid" href="free-stuff.html#new-year">Open your gifts</a>
+      <a class="btn" href="free-stuff.html">More free games and tools</a>
     </div>
   </div>
 </section>
-<script>
-(function () {
-  // Christmas ends on Twelfth Night, as it does on free-stuff.html.
-  if (new Date() >= new Date(2027, 0, 7)) { var s = document.getElementById('xmas-note'); if (s) s.parentNode.removeChild(s); }
-})();
-</script>
 
 <!-- ============ OUR GAMES: the newest; every game is on games.html (rearranged 8 December 2026) ============ -->
 <section id="games" class="itch">
@@ -196,6 +266,16 @@
 
     <h3 class="games-group">In development</h3>
     <div class="game-grid">
+      <div class="game-card wide" style="--c:#3FC7B0">
+        <a class="gc-shot" href="#sea-they-are-angry" tabindex="-1" aria-hidden="true"><img src="screenshots/sta_lamp_on_the_kraken_thumb.jpg" alt="Sea They Are Angry: the lighthouse turns its beam on a kraken climbing ashore in the rain" loading="lazy"></a>
+        <span class="gc-new">In development</span>
+        <div class="gc-body">
+          <h3><a href="#sea-they-are-angry">Sea They Are Angry</a></h3>
+          <p>North Sea horror, October 1987. The harbour light has gone out, and a crowd is walking up out of the water. Hold the quay, keep seven villagers alive, and turn the light on whatever comes. For one to four keepers.</p>
+          <span class="gc-plat">Windows · Linux · No release date yet</span>
+          <div class="gc-links"><a href="#sea-they-are-angry">Watch the gameplay</a></div>
+        </div>
+      </div>
       <div class="game-card wide" style="--c:#FF7024">
         <a class="gc-shot" href="#drones-and-tunnels" tabindex="-1" aria-hidden="true"><img src="screenshots/dt_robot_tank_thumb.jpg" alt="Drones &amp; Tunnels: a robot tank and two soldiers come round the corner of a ruined city street" loading="lazy"></a>
         <span class="gc-new">In development</span>
@@ -307,6 +387,14 @@
     <p class="eyebrow">Latest news from 3BL_Indie</p>
     <h2>Fresh from <span class="hl">the studio</span></h2>
     <div class="news-grid">
+      <article class="panel cut news-item">
+        <p class="news-date">27 December 2026 · In development</p>
+        <h3>See Sea They Are Angry in action</h3>
+        <img class="news-pic" src="screenshots/sta_kick_it_back_in_thumb.jpg" width="960" height="540" alt="Sea They Are Angry: a lighthouse keeper on the quay kicks two drowned creatures back towards the sea" loading="lazy">
+        <p>There's a new gameplay video of our North Sea horror game: two minutes of holding the quay at Kirkhaven while a crowd walks up out of the water.</p>
+        <p>It's for one to four of you, on a split screen or over your home network. We're still working on it, and there's no release date yet.</p>
+        <div class="news-links"><a class="btn solid" href="#sea-they-are-angry">Watch the gameplay</a></div>
+      </article>
       <article class="panel cut news-item" id="drones-and-tunnels">
         <p class="news-date">25 December 2026 · In development</p>
         <h3>We're making Drones &amp; Tunnels</h3>
@@ -345,6 +433,7 @@
         <p>Our battle game of the Anglo-Zulu War has its Steam page, with a new trailer and new pictures. It comes to Steam Early Access on 22 January 2027, the anniversary of Rorke's Drift. A wishlist is the biggest help you can give a small studio.</p>
         <div class="news-links"><a class="btn solid" href="https://store.steampowered.com/app/5622860/Defend_the_Drift/" target="_blank" rel="noopener">Wishlist Defend the Drift</a><a class="btn" href="defend-the-drift.html">Watch the trailer</a></div>
       </article>
+      <!-- The Christmas song, hidden on 27 December 2026. To bring it back next Christmas, take away this line and the one after the card.
       <article class="panel cut news-item news-song">
         <p class="news-date">Christmas 2026</p>
         <h3>A Christmas song for our followers</h3>
@@ -355,6 +444,7 @@
         </video>
         <p class="video-note">3 minutes. Happy Christmas from all of us at 3BL_Indie.</p>
       </article>
+      (end of the Christmas song) -->
       <article class="panel cut news-item news-planks" id="planks">
         <p class="news-date">17 November 2026 · New</p>
         <h3>Planks &amp; Powder is out now on the Microsoft Store</h3>
