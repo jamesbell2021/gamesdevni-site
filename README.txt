@@ -51,7 +51,14 @@ itch/trailer/SeaTheyAreAngry-gameplay.mp4 in the game's repo. Its section's colo
 site doesn't give one: when it has a page, add the link to the section, both cards and the
 post.
 
-SIZE (27 December 2026): the site is 937 MB, counting a MB as a million bytes, and GitHub
+HIPPO ISLAND'S NEW LOOK (28 December 2026): games.html's #hi section and card have nine new
+pictures (screenshots/hi_new_*.jpg) and the trailer (video/hippo_island_trailer.mp4), all from
+version 0.3.0. The October pictures and gameplay video are in the repo's history. To take the
+pictures again, run tools/site_shots.gd in the game's folder. While itch.io still has 0.2.1,
+the line under the trailer says so: shorten it to "The trailer, filmed in the game, December
+2026." once 0.3.0 is up.
+
+SIZE (28 December 2026): the site is 955 MB, counting a MB as a million bytes, and GitHub
 Pages allows about 1 GB. Carpet Grand Prix's downloads (61 MB) went on 27 December to make
 room for Fire & Fealty.
 
