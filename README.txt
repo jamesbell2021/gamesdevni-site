@@ -302,8 +302,10 @@ the section and point it at the new folder.
               section and its button says Download. downloads/ holds
               NastyFloaters_Windows.zip and NastyFloaters_Linux.tar.gz (each a single
               program plus HOW_TO_PLAY.txt; built by that repo's GitHub workflow, artifacts
-              nasty-floaters-windows / -linux). To update: copy the new builds over them and
-              bump the ?v= number on both download links so browsers fetch the new one.
+              nasty-floaters-windows / -linux) and NastyFloaters.apk (the Android app, signed
+              with a private key that isn't in either repo: phones only accept an update
+              signed with the same key). To update: copy the new builds over them and
+              bump the ?v= number on all three download links so browsers fetch the new one.
               img/ holds the screenshots, thumb.jpg the card picture. Fonts: DotGothic16
               (the game's font, cut down to Latin letters as a woff) and VT323; licence in
               fonts/OFL.txt.
